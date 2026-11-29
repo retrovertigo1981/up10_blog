@@ -245,6 +245,10 @@ type EventSummary = {
       "previousPosition": 3,
       "movement": "up",
       "isNew": false,
+      "isReentry": false,
+      "weeksOnChart": 3,
+      "peakPosition": 1,
+      "weeksAtNo1": 1,
       "title": "Nombre de la canción",
       "artist": "Artista",
       "cover": { "src": "...", "alt": "..." },
@@ -254,15 +258,19 @@ type EventSummary = {
   ],
   "meta": {
     "playlistUrl": "https://open.spotify.com/playlist/3Iq8oHfADX6oHPi8jYs4vH",
-    "embedUrl": "https://open.spotify.com/embed/playlist/3Iq8oHfADX6oHPi8jYs4vH?utm_source=generator&theme=0",
-    "syncedAt": "2026-11-20T12:00:00Z"
+    "syncedAt": "2026-11-27T12:00:00Z",
+    "chartWeek": "2026-11-27"
   }
 }
 ```
 
-- `movement`: `up`, `down`, `same` o `new`.
-- `previousPosition` es `null` cuando la canción entra por primera vez.
-- `embedUrl` se usa en un iframe; la lista se maqueta aparte.
+- `movement`: `up`, `down`, `same`, `new` o `reentry`.
+- `previousPosition` es `null` cuando la canción entra por primera vez o reingresa.
+- `weeksOnChart`: semanas distintas en que apareció, incluida la actual.
+- `peakPosition`: mejor posición histórica (menor número).
+- `weeksAtNo1`: semanas que estuvo en la posición 1.
+- La semana del ranking va de **viernes a jueves** (`chartWeek` es la fecha del viernes en `America/Santiago`).
+- El embed de la playlist se maqueta en la portada; `/top10` devuelve la lista propia.
 - El ID correcto es `3Iq8oHfADX6oHPi8jYs4vH`. El del brief devuelve 404.
 
 ### 2.8 `GET /partners`

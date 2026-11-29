@@ -187,7 +187,9 @@ Meta: autor · fecha · tiempo de lectura, Gelasio 14 px, `ink` al 60 %.
 - Posición 01–10 en Anton 28 px, ancho fijo 48 px.
 - Portada 1:1 de 64 px, radio 6 px.
 - Título Integral CF 18 px, artista Gelasio 15 px al 70 %.
-- Enlace a Spotify con `aria-label` "Escuchar {título} en Spotify".
+- Línea de stats en 11 px: `Ant. 07 · 3 sem · Mejor 02 · 1 en N°1` (solo los datos disponibles).
+- Movimiento: flecha ↑/↓ con diferencia, `—` para igual, badge **NUEVO** o **REINGRESO**.
+- Enlace a Spotify con `aria-label` "Escuchar {título} de {artista} en Spotify".
 - Hover: fondo `cream` al 8 %.
 
 ### 4.11 NewsletterForm

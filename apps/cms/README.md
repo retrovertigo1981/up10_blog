@@ -29,6 +29,7 @@ apps/cms/
 │   │   ├── media.php
 │   │   ├── serializers.php
 │   │   ├── rest.php
+│   │   ├── spotify.php
 │   │   └── hardening.php
 │   ├── assets/
 │   │   └── editor.js
@@ -252,6 +253,52 @@ curl -s -D - -o /dev/null \
 Si falta `access-control-allow-origin` y `x-hcdn-cache-status` es `HIT`, el CDN de Hostinger cacheó una variante sin CORS: purgar la caché desde hPanel. El 26/11 se resolvió así. Si se repite, evaluar `Cache-Control: private` o `no-store` para el endpoint.
 
 No ejecutar comandos `wp` contra producción. En producción, el cron real de WP debe correr cada 5 minutos (`wp cron event run --due-now`). Las pruebas de integración con Meta requieren la cuenta autorizada; los tests locales usan respuestas grabadas y no hacen solicitudes de red.
+
+## Ranking UP10 (Spotify)
+
+El ranking se alimenta de las primeras 10 canciones de la playlist pública. **No reproduce audio**: cada fila enlaza a Spotify. El embed de la playlist se queda en la portada.
+
+### Configuración
+
+- Crear una app en `developer.spotify.com/dashboard` con Client Credentials.
+- La playlist debe ser pública.
+- En `wp-config.php`:
+  ```php
+  define( 'UP10_SPOTIFY_CLIENT_ID', '...' );
+  define( 'UP10_SPOTIFY_CLIENT_SECRET', '...' );
+  define( 'UP10_SPOTIFY_PLAYLIST_ID', '3Iq8oHfADX6oHPi8jYs4vH' );
+  ```
+- La opción **Ajustes UP10 → TOP 10 → URL de la playlist** sobrescribe el ID.
+- Activar **“Activar sync de Spotify”** para el cron; `--force`/`--fixture` lo omiten en desarrollo.
+- En 2026 las apps nuevas en modo desarrollo pueden exigir un owner con Premium. Si la cuenta es Free, usar una cuenta Premium de la agencia: la playlist es pública.
+
+### Sincronización
+
+- Cron cada 30 minutos; endpoint `GET /v1/playlists/{id}/items?limit=10` (2026).
+- La semana va de **viernes a jueves** en `America/Santiago`.
+- Guarda el historial en `up10_top10_snapshots` y calcula: posición anterior, movimiento, nuevo, reingreso, semanas, peak y semanas en el N°1.
+- Actualiza el CPT `track` con `source=spotify`; los tracks que salen del top 10 pasan a borrador. El ranking manual queda como fallback si no hay filas de Spotify.
+- Las portadas se usan desde la URL del álbum de Spotify; no se almacena audio ni imagen.
+- Si la API falla, se conserva el último ranking y el admin muestra el error.
+
+```bash
+pnpm dlx @wordpress/env run cli wp up10 spotify-sync --dry-run
+pnpm dlx @wordpress/env run cli wp up10 spotify-sync --force
+curl -s http://localhost:8888/wp-json/up10/v1/top10
+php plugin/up10-core/tests/spotify-normalize.php
+php plugin/up10-core/tests/spotify-stats.php
+```
+
+### Modo fixture (desarrollo)
+
+Sin credenciales se puede validar el componente con un fixture de la playlist real:
+
+```bash
+pnpm dlx @wordpress/env run cli wp up10 spotify-sync \
+  --fixture=tests/fixtures/spotify/playlist.json --force
+```
+
+El fixture es **solo para desarrollo/demo**; no se usa en producción. La primera semana marca todas las canciones como nuevas. Para ver movimientos/semanas/peak en local, se puede sembrar historial de prueba (no se commitea).
 
 ## Notas
 

@@ -55,6 +55,11 @@ La marquesina de marcas también usa el WebP completo de cada logo (340×144),
 no el `srcset`, para evitar el thumbnail recortado `150×144` que cortaba los
 logos en algunas pantallas.
 
+El **Ranking UP10** vive en `/top10`: lista propia con portada, artistas,
+posición anterior, movimiento, semanas, peak y enlace a Spotify. Consulta la
+API al montar y cada cinco minutos; no reproduce audio. El embed de la playlist
+se mantiene en la portada.
+
 ## Despliegue
 
 El build prerenderiza las rutas de contenido, genera `__spa-fallback.html` para

@@ -123,11 +123,12 @@ El home muestra solo la playlist, no el ranking.
 
 - Fondo completo en `cream`, igual que el resto del sitio.
 - Layout 5/7: texto a la izquierda, ranking a la derecha.
-- Izquierda: eyebrow, `h1` "UP10 TOP 10", descripción y CTA a la playlist. Sticky en desktop.
+- Izquierda: eyebrow, `h1` "RANKING UP10", descripción y CTA a la playlist. Sticky en desktop.
 - Derecha: lista de 10 canciones en una columna, con 12 px de separación.
 - **Cada canción es una tarjeta** con degradado `#000 → #57000B`, radio 10 px, texto `cream`.
-- Cada tarjeta muestra posición, portada, título, artista, movimiento (↑ ↓ —), badge "NUEVO" y botón de Spotify.
-- Bajo la lista: "Datos de Spotify" y fecha del último sync.
+- Cada tarjeta muestra posición, portada, título, artista, movimiento (↑ ↓ —), badge "NUEVO"/"REINGRESO", posición anterior, semanas en el ranking, peak y semanas en el N°1.
+- Bajo el título: "Semana del {viernes}" y, bajo la lista, "Datos de Spotify" con la fecha del último sync.
+- La página consulta la API al montar y cada 5 minutos; no reproduce audio.
 - Móvil: una columna; el texto queda arriba y el ranking debajo.
 - **Vacío:** `ComingSoon` variante `card` en la columna derecha.
 

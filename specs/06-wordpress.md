@@ -161,71 +161,97 @@ El ID que aparece en el brief (`31q8oHfADX60HPi8jYs4vH`) devuelve 404. Hay que c
 
 | Necesidad | Solución |
 |---|---|
-| Reproducir la playlist dentro de la página | iframe oficial de Spotify |
+| Reproducir la playlist dentro de la página | iframe oficial de Spotify (se mantiene en la portada) |
 | Lista con canción, artista, portada, posición | API Web de Spotify + maquetación propia |
-| Posición anterior y nueva entrada | Historial propio en WordPress |
+| Posición anterior, movimiento, semanas, peak | Historial semanal en WordPress |
 | Botón por canción | Enlace a `external_urls.spotify` del track |
 
-**Limitación:** no se puede controlar la reproducción desde la lista propia sin el Web Playback SDK y login Premium. El iframe reproduce; la lista informa y enlaza.
+**Limitación:** no se reproduce audio en la lista propia. Spotify dejó de entregar previews de 30 s a apps nuevas y el Web Playback SDK exige Premium por visitante. Cada canción enlaza a Spotify; el embed de la playlist se queda en la portada.
 
 ### 6.3 Configuración
 
-1. Crear una app en `developer.spotify.com/dashboard`.
-2. Guardar `Client ID` y `Client Secret` como constantes en `wp-config.php`:
+1. Crear una app en `developer.spotify.com/dashboard` con una cuenta de Spotify.
+2. La playlist debe ser **pública**; Client Credentials no lee playlists privadas.
+3. Guardar en `wp-config.php`:
    ```php
    define('UP10_SPOTIFY_CLIENT_ID', '...');
    define('UP10_SPOTIFY_CLIENT_SECRET', '...');
    define('UP10_SPOTIFY_PLAYLIST_ID', '3Iq8oHfADX6oHPi8jYs4vH');
    ```
-3. No se necesita redirect URI: se usa *Client Credentials*.
+4. No se necesita redirect URI: se usa *Client Credentials*.
+5. La opción `top10_playlist_url` puede sobrescribir el ID.
+6. En 2026 las apps nuevas en modo desarrollo pueden exigir un owner con Premium. Si la cuenta es Free, usar una cuenta Premium de la agencia: la playlist es pública y funciona igual.
 
 ### 6.4 Sincronización
 
-```
+```text
 cron cada 30 min
-  → token (cacheado en transient hasta expires_in - 60)
-  → GET /v1/playlists/{id}/tracks?limit=10
-  → comparar con el snapshot anterior
-  → actualizar CPT track: position, previous_position, movement, is_new
-  → guardar snapshot en up10_top10_snapshots
-  → disparar rebuild del frontend
+  → token (transient hasta expires_in - 60)
+  → GET /v1/playlists/{id}/items?limit=10
+  → normalizar track, artistas, portada y URL de Spotify
+  → reemplazar las filas de la semana actual en up10_top10_snapshots
+  → calcular stats contra el historial
+  → actualizar el CPT track (source=spotify)
+  → pasar a borrador los tracks que salieron del top 10
+  → conservar el último ranking si la API falla
 ```
 
-Cálculo:
+- El endpoint `/tracks` está deprecado; se usa **`/items`** (2026).
+- Semana del ranking: **viernes a jueves** en `America/Santiago`; `chart_week` es la fecha del viernes.
+- Si el cliente reordena a mitad de semana, se actualiza la semana actual; “semanas” no sube hasta el viernes siguiente.
 
-| Caso | `movement` | `is_new` |
-|---|---|---|
-| No existía en el snapshot anterior | `new` | `true` |
-| `position < previous_position` | `up` | `false` |
-| `position > previous_position` | `down` | `false` |
-| Igual | `same` | `false` |
+Stats:
+
+| Stat | Cálculo |
+|---|---|
+| `previousPosition` | Posición en la semana anterior; `null` si no existía |
+| `movement` | `new` (sin historial), `reentry` (historial previo pero ausente la semana anterior), `up`, `down` o `same` |
+| `isNew` | No tiene semanas anteriores |
+| `isReentry` | Tiene historial anterior, pero no estaba en la semana anterior |
+| `weeksOnChart` | Semanas distintas en que apareció, incluida la actual |
+| `peakPosition` | Menor posición histórica |
+| `weeksAtNo1` | Semanas en la posición 1 |
 
 Tabla de historial:
 
 ```sql
 CREATE TABLE up10_top10_snapshots (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  playlist_id VARCHAR(64) NOT NULL,
-  track_id VARCHAR(64) NOT NULL,
+  chart_week DATE NOT NULL,
   position TINYINT UNSIGNED NOT NULL,
+  track_id VARCHAR(64) NOT NULL,
   title VARCHAR(255) NOT NULL,
   artist VARCHAR(255) NOT NULL,
   cover_url TEXT NULL,
+  spotify_url TEXT NULL,
   captured_at DATETIME NOT NULL,
-  INDEX (playlist_id, captured_at)
+  UNIQUE KEY week_track (chart_week, track_id),
+  KEY week_position (chart_week, position)
 );
 ```
 
 - Solo se guardan los primeros 10 tracks.
-- Si la API falla, se conserva el último snapshot y se registra el error; el sitio sigue funcionando.
-- Respaldo manual: el CPT `track` se puede editar a mano.
-- Atribución: mostrar "Datos de Spotify" con enlace a la playlist.
+- La primera semana marca todas las canciones como `new`, con 1 semana y peak = posición.
+- Si la API falla, se conserva el último ranking y se registra el error.
+- Fallback manual: si no hay filas de Spotify, `/top10` usa el CPT manual.
+- Portadas: se usa la URL del álbum de Spotify; no se almacena audio ni imagen.
+- Atribución: “Datos de Spotify” con enlace a la playlist.
+- CLI: `wp up10 spotify-sync [--force] [--dry-run] [--fixture=ruta]`.
+- El modo `--fixture` es solo para desarrollo/demo; producción usa la API.
 
 ### 6.5 Cuotas y riesgos
 
-- *Client Credentials* no requiere usuario; el límite es amplio para un cron cada 30 min.
-- En producción Spotify puede exigir *extended quota*; si no se aprueba, el ranking manual sigue operativo.
-- Los cambios de API se monitorean; el fallback está previsto desde el diseño.
+- *Client Credentials* no requiere usuario; una llamada cada 30 min está muy por debajo de los límites.
+- En producción Spotify puede exigir *extended quota*; el ranking manual sigue operativo.
+- Los cambios de API se monitorean; el fallback está previsto.
+- La app de Spotify y su token son independientes de la cuenta del cliente; la playlist pública es la fuente.
+
+### 6.6 Implementación (29/11/2026)
+
+- `includes/spotify.php`, tabla de historial, stats, CLI y endpoint implementados.
+- Fixture de la playlist real ejecutado en WordPress local: 10 canciones, stats de subida/bajada/igual/nuevo/reingreso, semanas, peak y semanas en el N°1.
+- Frontend “Ranking UP10” con badges, stats y refresco al montar/cada 5 min.
+- **Pendiente:** Client ID/Secret de una app de Spotify Developer para validar la playlist real en producción.
 
 ---
 
