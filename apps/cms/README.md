@@ -270,7 +270,11 @@ El ranking se alimenta de las primeras 10 canciones de la playlist pública. **N
   ```
 - La opción **Ajustes UP10 → TOP 10 → URL de la playlist** sobrescribe el ID.
 - Activar **“Activar sync de Spotify”** para el cron; `--force`/`--fixture` lo omiten en desarrollo.
-- En 2026 las apps nuevas en modo desarrollo pueden exigir un owner con Premium. Si la cuenta es Free, usar una cuenta Premium de la agencia: la playlist es pública.
+- La app en modo desarrollo solo puede leer playlists creadas por el dueño de la app o donde sea colaborador. Validar antes de desplegar con:
+  ```bash
+  apps/cms/scripts/spotify-check.sh
+  ```
+  Pregunta Client ID y Secret (no los imprime) y explica los errores 401/403/404/429/503. No pegar credenciales en el repo ni en archivos versionados.
 
 ### Sincronización
 
