@@ -366,6 +366,10 @@ function up10_spotify_normalize_track( $track ) {
 		return null;
 	}
 
+	if ( isset( $track['type'] ) && 'track' !== $track['type'] ) {
+		return null;
+	}
+
 	$id = (string) ( $track['id'] ?? '' );
 
 	if ( '' === $id && ! empty( $track['uri'] ) && 0 === strpos( (string) $track['uri'], 'spotify:track:' ) ) {
