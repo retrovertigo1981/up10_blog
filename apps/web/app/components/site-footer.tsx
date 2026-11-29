@@ -6,7 +6,7 @@ const sections = [
   { label: "Noticias", href: "/noticias" },
   { label: "Entrevistas", href: "/entrevistas" },
   { label: "Eventos", href: "/eventos" },
-  { label: "TOP 10", href: "/top10" },
+  { label: "Ranking", href: "/top10" },
 ];
 
 const institutional = [

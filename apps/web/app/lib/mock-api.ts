@@ -75,7 +75,8 @@ export function createMockApi(): ApiClient {
       data: mockHome.top10,
       meta: {
         playlistUrl: "https://open.spotify.com/playlist/3Iq8oHfADX6oHPi8jYs4vH?si=d633951c19604715",
-        syncedAt: "2026-11-20T12:00:00Z",
+        syncedAt: "2026-11-27T12:00:00Z",
+        chartWeek: "2026-11-27",
       },
     }),
 

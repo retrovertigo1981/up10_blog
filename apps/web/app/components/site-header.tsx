@@ -17,7 +17,7 @@ const primaryNav = [
   { label: "Internacional", href: "/categoria/musica-internacional" },
   { label: "Entrevistas", href: "/entrevistas" },
   { label: "Eventos", href: "/eventos" },
-  { label: "TOP 10", href: "/top10" },
+  { label: "Ranking", href: "/top10" },
 ] as const;
 
 const secondaryNav = [

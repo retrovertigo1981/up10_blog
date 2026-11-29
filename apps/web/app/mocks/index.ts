@@ -234,17 +234,90 @@ const top10Seed: {
   title: string;
   movement: Track["movement"];
   previousPosition: number | null;
+  weeksOnChart: number;
+  peakPosition: number;
+  weeksAtNo1: number;
 }[] = [
-  { title: "Lorem ipsum dolor", movement: "same", previousPosition: 1 },
-  { title: "Consectetur adipiscing", movement: "up", previousPosition: 4 },
-  { title: "Sed do eiusmod", movement: "new", previousPosition: null },
-  { title: "Tempor incididunt", movement: "down", previousPosition: 2 },
-  { title: "Ut labore et dolore", movement: "up", previousPosition: 7 },
-  { title: "Magna aliqua", movement: "down", previousPosition: 3 },
-  { title: "Ut enim ad minim", movement: "same", previousPosition: 7 },
-  { title: "Quis nostrud", movement: "up", previousPosition: 10 },
-  { title: "Exercitation ullamco", movement: "down", previousPosition: 6 },
-  { title: "Laboris nisi", movement: "new", previousPosition: null },
+  {
+    title: "Lorem ipsum dolor",
+    movement: "same",
+    previousPosition: 1,
+    weeksOnChart: 8,
+    peakPosition: 1,
+    weeksAtNo1: 4,
+  },
+  {
+    title: "Consectetur adipiscing",
+    movement: "up",
+    previousPosition: 4,
+    weeksOnChart: 5,
+    peakPosition: 2,
+    weeksAtNo1: 0,
+  },
+  {
+    title: "Sed do eiusmod",
+    movement: "new",
+    previousPosition: null,
+    weeksOnChart: 1,
+    peakPosition: 3,
+    weeksAtNo1: 0,
+  },
+  {
+    title: "Tempor incididunt",
+    movement: "down",
+    previousPosition: 2,
+    weeksOnChart: 6,
+    peakPosition: 1,
+    weeksAtNo1: 2,
+  },
+  {
+    title: "Ut labore et dolore",
+    movement: "up",
+    previousPosition: 7,
+    weeksOnChart: 4,
+    peakPosition: 5,
+    weeksAtNo1: 0,
+  },
+  {
+    title: "Magna aliqua",
+    movement: "down",
+    previousPosition: 3,
+    weeksOnChart: 7,
+    peakPosition: 2,
+    weeksAtNo1: 0,
+  },
+  {
+    title: "Ut enim ad minim",
+    movement: "same",
+    previousPosition: 7,
+    weeksOnChart: 3,
+    peakPosition: 7,
+    weeksAtNo1: 0,
+  },
+  {
+    title: "Quis nostrud",
+    movement: "up",
+    previousPosition: 10,
+    weeksOnChart: 2,
+    peakPosition: 8,
+    weeksAtNo1: 0,
+  },
+  {
+    title: "Exercitation ullamco",
+    movement: "down",
+    previousPosition: 6,
+    weeksOnChart: 5,
+    peakPosition: 6,
+    weeksAtNo1: 0,
+  },
+  {
+    title: "Laboris nisi",
+    movement: "reentry",
+    previousPosition: null,
+    weeksOnChart: 9,
+    peakPosition: 4,
+    weeksAtNo1: 0,
+  },
 ];
 
 const top10: Track[] = top10Seed.map((seed, index) => ({
@@ -252,11 +325,15 @@ const top10: Track[] = top10Seed.map((seed, index) => ({
   previousPosition: seed.previousPosition,
   movement: seed.movement,
   isNew: seed.movement === "new",
+  isReentry: seed.movement === "reentry",
+  weeksOnChart: seed.weeksOnChart,
+  peakPosition: seed.peakPosition,
+  weeksAtNo1: seed.weeksAtNo1,
   title: seed.title,
   artist: `Artista ${String.fromCharCode(65 + index)}`,
   cover: img("/mocks/track-1x1.svg", 400, 400, `Portada de ${seed.title}`),
-  spotifyUrl: "https://open.spotify.com/playlist/3Iq8oHfADX6oHPi8jYs4vH",
-  source: "manual",
+  spotifyUrl: `https://open.spotify.com/track/mock-${index + 1}`,
+  source: "spotify",
 }));
 
 const instagram: InstagramPost[] = Array.from({ length: 10 }, (_, index) => {

@@ -109,14 +109,18 @@ export type Event = EventSummary & {
   seo: Seo;
 };
 
-export type TrackMovement = "up" | "down" | "same" | "new";
+export type TrackMovement = "up" | "down" | "same" | "new" | "reentry";
 
 export type Track = {
   position: number;
-  /** Posición en el snapshot anterior; null si es nueva. */
+  /** Posición en el snapshot anterior; null si es nueva o reingreso. */
   previousPosition?: number | null;
   movement: TrackMovement;
   isNew: boolean;
+  isReentry?: boolean;
+  weeksOnChart?: number;
+  peakPosition?: number;
+  weeksAtNo1?: number;
   title: string;
   artist: string;
   cover: Image;

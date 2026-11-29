@@ -13,6 +13,14 @@ function Movement({ track }: { track: Track }) {
     );
   }
 
+  if (track.movement === "reentry" || track.isReentry) {
+    return (
+      <span className="border-cream/40 text-cream rounded-button border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em]">
+        Reingreso
+      </span>
+    );
+  }
+
   if (track.movement === "same" || track.previousPosition == null) {
     return (
       <span
@@ -42,6 +50,33 @@ function Movement({ track }: { track: Track }) {
   );
 }
 
+function Stats({ track }: { track: Track }) {
+  const stats: string[] = [];
+  const pad = (value: number) => String(value).padStart(2, "0");
+
+  if (track.previousPosition != null) {
+    stats.push(`Ant. ${pad(track.previousPosition)}`);
+  }
+
+  if (track.weeksOnChart && track.weeksOnChart > 0) {
+    stats.push(`${track.weeksOnChart} sem`);
+  }
+
+  if (track.peakPosition && track.peakPosition > 0) {
+    stats.push(`Mejor ${pad(track.peakPosition)}`);
+  }
+
+  if (track.weeksAtNo1 && track.weeksAtNo1 > 0) {
+    stats.push(`${track.weeksAtNo1} en N°1`);
+  }
+
+  if (stats.length === 0) {
+    return null;
+  }
+
+  return <p className="text-cream/45 mt-0.5 truncate text-[11px]">{stats.join(" · ")}</p>;
+}
+
 export function TrackRow({ track }: { track: Track }) {
   return (
     <li
@@ -62,6 +97,7 @@ export function TrackRow({ track }: { track: Track }) {
       <div className="min-w-0 flex-1">
         <p className="font-display text-cream truncate text-base">{track.title}</p>
         <p className="text-cream/60 truncate text-sm">{track.artist}</p>
+        <Stats track={track} />
       </div>
 
       <Movement track={track} />

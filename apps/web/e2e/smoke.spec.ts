@@ -88,11 +88,11 @@ test("el carrusel del hero navega entre las tres noticias", async ({ page }) => 
   await expect(second).toHaveAttribute("aria-current", "true");
 });
 
-test("la página TOP 10 muestra el ranking", async ({ page }) => {
+test("la página Ranking UP10 muestra el ranking", async ({ page }) => {
   await page.goto("/top10");
   await page.waitForSelector("html[data-hydrated]");
 
-  await expect(page.getByRole("heading", { level: 1, name: "UP10 TOP 10" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "RANKING UP10" })).toBeVisible();
   await expect(page.locator("ol > li")).toHaveCount(10);
   await expect(page.getByText("Nuevo").first()).toBeVisible();
 });

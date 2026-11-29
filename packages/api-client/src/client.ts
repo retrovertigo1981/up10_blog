@@ -40,6 +40,7 @@ type Envelope<T> = {
     query?: string;
     playlistUrl?: string;
     syncedAt?: string;
+    chartWeek?: string;
     mode?: "api" | "curated";
   };
 };
