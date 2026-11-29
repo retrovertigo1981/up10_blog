@@ -356,15 +356,36 @@ function up10_serialize_track( $post ) {
 	$previous = up10_field( 'previous_position', $post->ID, null );
 	$movement = up10_field( 'movement', $post->ID, 'same' );
 	$cover_id = (int) get_post_thumbnail_id( $post );
+	$cover    = $cover_id ? up10_serialize_image( $cover_id, get_the_title( $post ) ) : null;
+
+	if ( ! $cover ) {
+		$external = get_post_meta( $post->ID, '_up10_spotify_cover', true );
+
+		if ( is_array( $external ) && ! empty( $external['url'] ) ) {
+			$cover = array(
+				'src'        => esc_url_raw( (string) $external['url'] ),
+				'width'      => (int) ( $external['width'] ?? 640 ) ?: 640,
+				'height'     => (int) ( $external['height'] ?? 640 ) ?: 640,
+				'alt'        => get_the_title( $post ),
+				'srcset'     => '',
+				'focalPoint' => 'center',
+				'mimeType'   => '',
+			);
+		}
+	}
 
 	return array(
 		'position'         => (int) up10_field( 'position', $post->ID, 0 ),
 		'previousPosition' => ( '' === $previous || null === $previous ) ? null : (int) $previous,
 		'movement'         => $movement,
 		'isNew'            => up10_bool_field( 'is_new', $post->ID, false ),
+		'isReentry'        => (bool) get_post_meta( $post->ID, '_up10_is_reentry', true ),
+		'weeksOnChart'     => (int) get_post_meta( $post->ID, '_up10_weeks_on_chart', true ),
+		'peakPosition'     => (int) get_post_meta( $post->ID, '_up10_peak_position', true ),
+		'weeksAtNo1'       => (int) get_post_meta( $post->ID, '_up10_weeks_at_no1', true ),
 		'title'            => get_the_title( $post ),
 		'artist'           => up10_field( 'artist', $post->ID, '' ),
-		'cover'            => up10_serialize_image( $cover_id, get_the_title( $post ) ),
+		'cover'            => $cover,
 		'spotifyUrl'       => up10_field( 'spotify_url', $post->ID, '' ),
 		'source'           => up10_field( 'source', $post->ID, 'manual' ),
 	);

@@ -810,24 +810,42 @@ function up10_rest_event( $request ) {
  * @return WP_REST_Response
  */
 function up10_rest_top10() {
-	$posts = get_posts(
-		array(
-			'post_type'      => 'track',
-			'post_status'    => 'publish',
-			'posts_per_page' => 10,
-			'no_found_rows'  => true,
-			'meta_key'       => 'position',
-			'orderby'        => 'meta_value_num',
-			'order'          => 'ASC',
+	$args = array(
+		'post_type'      => 'track',
+		'post_status'    => 'publish',
+		'posts_per_page' => 10,
+		'no_found_rows'  => true,
+		'meta_key'       => 'position',
+		'orderby'        => 'meta_value_num',
+		'order'          => 'ASC',
+	);
+
+	$spotify = get_posts(
+		array_merge(
+			$args,
+			array(
+				'meta_query' => array(
+					array(
+						'key'   => 'source',
+						'value' => 'spotify',
+					),
+				),
+			)
 		)
 	);
+
+	$posts = $spotify ? $spotify : get_posts( $args );
+
+	$synced   = get_option( 'up10_top10_synced_at', 0 );
+	$synced_at = is_numeric( $synced ) && (int) $synced ? wp_date( DATE_ATOM, (int) $synced ) : (string) $synced;
 
 	return up10_rest_response(
 		up10_serialize_tracks( $posts ),
 		200,
 		array(
-			'playlistUrl' => (string) up10_field( 'top10_playlist_url', 'option', '' ),
-			'syncedAt'    => (string) get_option( 'up10_top10_synced_at', '' ),
+			'playlistUrl' => up10_ranking_playlist_url(),
+			'syncedAt'    => $synced_at,
+			'chartWeek'   => (string) get_option( 'up10_top10_chart_week', '' ),
 		)
 	);
 }

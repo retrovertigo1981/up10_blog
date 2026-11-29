@@ -93,6 +93,68 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	);
 
 	WP_CLI::add_command(
+		'up10 spotify-sync',
+		static function ( $args, $assoc_args ) {
+			$dry_run = isset( $assoc_args['dry-run'] );
+			$fixture = isset( $assoc_args['fixture'] ) ? (string) $assoc_args['fixture'] : null;
+			$force   = isset( $assoc_args['force'] ) || $dry_run || null !== $fixture;
+			$result  = up10_spotify_sync( $force, $dry_run, $fixture );
+
+			if ( is_wp_error( $result ) ) {
+				WP_CLI::error( $result->get_error_message() );
+				return;
+			}
+
+			if ( 'skipped' === $result['status'] ) {
+				WP_CLI::warning( 'El sync de Spotify está desactivado en Ajustes UP10.' );
+				return;
+			}
+
+			if ( 'fresh' === $result['status'] ) {
+				WP_CLI::success( sprintf( 'Ranking vigente. Semana %s.', $result['week'] ) );
+				return;
+			}
+
+			if ( 'locked' === $result['status'] ) {
+				WP_CLI::warning( 'Ya hay una sincronización del ranking en curso.' );
+				return;
+			}
+
+			WP_CLI::success(
+				sprintf(
+					'%s: %d canciones. Semana %s.',
+					$dry_run ? 'Vista previa' : 'Ranking sincronizado',
+					$result['items'],
+					$result['week']
+				)
+			);
+		},
+		array(
+			'shortdesc' => 'Sincroniza el Ranking UP10 desde Spotify o un fixture.',
+			'synopsis'  => array(
+				array(
+					'type'        => 'flag',
+					'name'        => 'dry-run',
+					'description' => 'Consulta y normaliza sin escribir el ranking.',
+					'optional'    => true,
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'force',
+					'description' => 'Omite el límite de frecuencia y el toggle de activación.',
+					'optional'    => true,
+				),
+				array(
+					'type'        => 'assoc',
+					'name'        => 'fixture',
+					'description' => 'Ruta a un JSON de fixture para desarrollo/demo.',
+					'optional'    => true,
+				),
+			),
+		)
+	);
+
+	WP_CLI::add_command(
 		'up10 webp',
 		static function ( $args, $assoc_args ) {
 			if ( ! up10_webp_supported() ) {
