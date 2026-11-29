@@ -34,9 +34,10 @@ describe("TrackRow", () => {
       </ul>,
     );
 
-    expect(screen.getByText(/Ant\. 07/)).toBeInTheDocument();
-    expect(screen.getByText(/3 sem/)).toBeInTheDocument();
-    expect(screen.getByText(/Mejor 02/)).toBeInTheDocument();
+    expect(screen.getByText("Posición anterior")).toBeInTheDocument();
+    expect(screen.getByText("07", { selector: "dd" })).toBeInTheDocument();
+    expect(screen.getByText("3", { selector: "dd" })).toBeInTheDocument();
+    expect(screen.getByText("02", { selector: "dd" })).toBeInTheDocument();
   });
 
   it("marca un reingreso", () => {
@@ -56,7 +57,7 @@ describe("TrackRow", () => {
     );
 
     expect(screen.getByText("Reingreso")).toBeInTheDocument();
-    expect(screen.getByText(/9 sem/)).toBeInTheDocument();
-    expect(screen.getByText(/Mejor 04/)).toBeInTheDocument();
+    expect(screen.getByText("9", { selector: "dd" })).toBeInTheDocument();
+    expect(screen.getByText("04", { selector: "dd" })).toBeInTheDocument();
   });
 });

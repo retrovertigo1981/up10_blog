@@ -182,15 +182,21 @@ Meta: autor · fecha · tiempo de lectura, Gelasio 14 px, `ink` al 60 %.
 - Móvil: fecha horizontal (día + mes), sin rotación.
 - Sin `ticketUrl`: botón deshabilitado con texto "Próximamente".
 
-### 4.10 TrackRow
+### 4.10 TrackRow / TrackChart
 
-- Posición 01–10 en Anton 28 px, ancho fijo 48 px.
-- Portada 1:1 de 64 px, radio 6 px.
-- Título Integral CF 18 px, artista Gelasio 15 px al 70 %.
-- Línea de stats en 11 px: `Ant. 07 · 3 sem · Mejor 02 · 1 en N°1` (solo los datos disponibles).
-- Movimiento: flecha ↑/↓ con diferencia, `—` para igual, badge **NUEVO** o **REINGRESO**.
-- Enlace a Spotify con `aria-label` "Escuchar {título} de {artista} en Spotify".
-- Hover: fondo `cream` al 8 %.
+Variante `chart` usada por `/top10`:
+
+- Tablero con degradado `#000 → #57000B`, radio 10 px y separadores `cream` al 10 %.
+- Posición Anton `clamp(2rem, 2.6vw, 2.75rem)` (32–44 px), `tabular-nums`; el top 3 en `cream` pleno y el resto al 55 %.
+- Portada 1:1 de 64 px (72 px en `lg`, 88 px en `2xl`).
+- Título Anton `clamp(1.125rem, 1.35vw, 1.5rem)` (18–24 px), máximo 2 líneas en móvil y 1 en `2xl`; artista Gelasio 15–18 px al 65 %.
+- Stats 12–14 px al 70 % de `cream` (mínimo 4.5:1).
+- Desktop ≥1536 px: columnas `ANT.`, `MOV.`, `SEM.`, `PEAK` y `N°1` con cabecera; valores centrados y `—` cuando falta el dato. Entre `lg` y 1535 px las stats van en una línea bajo el artista.
+- Móvil: `Ant. 07 · 3 sem · Mejor 02 · 1 en N°1`; los datos ausentes no se muestran.
+- Movimiento: flecha ↑/↓ con diferencia, `—` para igual, badge **NUEVO** o **REINGRESO** de 10–11 px.
+- Enlace a Spotify con `aria-label` "Escuchar {título} de {artista} en Spotify" y objetivo táctil ≥40 px.
+- Hover: fondo `cream` al 5 % y cover `scale(1.03)`.
+- La cabecera de columnas es `aria-hidden`; cada valor conserva su etiqueta `sr-only`. Integral CF queda para el H1 y las portadas editoriales; las filas usan Anton para evitar títulos largos en caps-only.
 
 ### 4.11 NewsletterForm
 

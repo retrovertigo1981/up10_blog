@@ -3,7 +3,7 @@ import type { Route } from "./+types/top10";
 import { useQuery } from "@tanstack/react-query";
 
 import { JsonLd } from "~/components/json-ld";
-import { TrackRow } from "~/components/track-row";
+import { TrackChartHeader, TrackRow } from "~/components/track-row";
 import { ButtonLink } from "~/components/ui/button";
 import { ComingSoon } from "~/components/ui/coming-soon";
 import { api, siteUrl } from "~/lib/api";
@@ -100,11 +100,11 @@ export default function Top10({ loaderData }: Route.ComponentProps) {
       <JsonLd data={jsonLd} />
 
       <section className="container-up10 py-14 lg:py-20">
-        <div className="grid w-full min-w-0 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="grid w-full min-w-0 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14 xl:gap-16">
           <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <p className="font-heading text-wine text-sm uppercase tracking-[0.12em]">/ Ranking</p>
 
-            <h1 className="font-heading text-wine mt-3 text-[clamp(3rem,7vw,6rem)] uppercase leading-none">
+            <h1 className="font-heading text-wine mt-3 text-[clamp(2.5rem,5.5vw,5.5rem)] uppercase leading-none">
               RANKING UP10
             </h1>
 
@@ -112,10 +112,6 @@ export default function Top10({ loaderData }: Route.ComponentProps) {
               Las 10 canciones del momento, ordenadas desde la playlist oficial de UP10. Cada semana
               se actualiza con los movimientos, las nuevas entradas y el historial.
             </p>
-
-            {currentChartWeek ? (
-              <p className="text-ink/50 mt-3 text-sm">Semana del {currentChartWeek}</p>
-            ) : null}
 
             {currentPlaylistUrl ? (
               <ButtonLink to={currentPlaylistUrl} variant="primary" className="mt-8">
@@ -125,19 +121,33 @@ export default function Top10({ loaderData }: Route.ComponentProps) {
           </div>
 
           <div className="min-w-0">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <p className="font-heading text-wine text-base uppercase tracking-[0.1em] lg:text-lg">
+                {currentChartWeek ? `Semana del ${currentChartWeek}` : "Ranking UP10"}
+              </p>
+
+              {currentSyncedAt ? (
+                <p className="text-ink/50 text-xs">
+                  Actualizado el {syncedFormatter.format(new Date(currentSyncedAt))}
+                </p>
+              ) : null}
+            </div>
+
             {currentTracks.length > 0 ? (
               <>
-                <ol className="min-w-0 space-y-3">
-                  {currentTracks.map((track) => (
-                    <TrackRow key={`${track.position}-${track.title}`} track={track} />
-                  ))}
-                </ol>
+                <div className="rounded-card overflow-hidden bg-[linear-gradient(130deg,#000000_0%,#57000B_100%)] shadow-[0_24px_60px_-32px_rgba(87,0,11,0.5)]">
+                  <TrackChartHeader />
 
-                <p className="text-ink/50 mt-6 text-xs">
-                  Datos de Spotify.
-                  {currentSyncedAt
-                    ? ` Actualizado el ${syncedFormatter.format(new Date(currentSyncedAt))}.`
-                    : null}
+                  <ol className="divide-cream/10 divide-y">
+                    {currentTracks.map((track) => (
+                      <TrackRow key={`${track.position}-${track.title}`} track={track} />
+                    ))}
+                  </ol>
+                </div>
+
+                <p className="text-ink/55 mt-4 text-xs">
+                  Datos de Spotify. La posición anterior, las semanas y el peak se actualizan cada
+                  viernes.
                 </p>
               </>
             ) : (

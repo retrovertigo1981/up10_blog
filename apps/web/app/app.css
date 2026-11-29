@@ -77,6 +77,142 @@
     padding-inline: var(--spacing-gutter);
   }
 
+  /* Ranking UP10: tabla editorial */
+  .track-chart-head,
+  .track-chart-row {
+    display: grid;
+    grid-template-columns: 3.5rem 5.5rem minmax(0, 1fr) 4rem 4.5rem 3.5rem 4rem 3.5rem 2.75rem;
+    column-gap: 1rem;
+    align-items: center;
+  }
+
+  .track-chart-row {
+    grid-template-columns: 2.5rem 4rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rank cover song actions"
+      "rank cover stats actions";
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
+    padding: clamp(0.875rem, 1.1vw, 1.25rem) clamp(1rem, 1.2vw, 1.5rem);
+  }
+
+  @media (min-width: 1024px) {
+    .track-chart-row {
+      grid-template-columns: 3rem 4.5rem minmax(0, 1fr) auto;
+      column-gap: 1rem;
+    }
+
+    .track-chart-actions {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .track-chart-row {
+      grid-template-columns: 3.5rem 5.5rem minmax(0, 1fr) 4rem 4.5rem 3.5rem 4rem 3.5rem 2.75rem;
+      grid-template-areas: "rank cover song prev mov sem peak no1 spotify";
+      column-gap: 1rem;
+      row-gap: 0;
+      padding-block: 1.25rem;
+    }
+  }
+
+  .track-chart-rank {
+    grid-area: rank;
+  }
+
+  .track-chart-cover {
+    grid-area: cover;
+  }
+
+  .track-chart-song {
+    grid-area: song;
+  }
+
+  .track-chart-actions {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    justify-self: end;
+    gap: 0.375rem;
+  }
+
+  .track-chart-spotify {
+    justify-self: end;
+  }
+
+  .track-chart-stats {
+    grid-area: stats;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+    row-gap: 0.125rem;
+  }
+
+  .track-chart-stats > div {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+  }
+
+  .track-chart-stats > div:not(.hidden) ~ div:not(.hidden)::before {
+    content: "·";
+    padding-inline-end: 0.5rem;
+    opacity: 0.5;
+  }
+
+  .track-stat-prev {
+    grid-area: prev;
+  }
+
+  .track-stat-sem {
+    grid-area: sem;
+  }
+
+  .track-stat-peak {
+    grid-area: peak;
+  }
+
+  .track-stat-no1 {
+    grid-area: no1;
+  }
+
+  @media (min-width: 1536px) {
+    .track-chart-actions {
+      display: contents;
+    }
+
+    .track-chart-move {
+      grid-area: mov;
+      justify-self: center;
+    }
+
+    .track-chart-spotify {
+      grid-area: spotify;
+      justify-self: end;
+      align-self: center;
+    }
+
+    .track-chart-stats {
+      display: contents;
+    }
+
+    .track-chart-stats > div {
+      display: block;
+      text-align: center;
+    }
+
+    .track-chart-stats > div:not(.hidden) ~ div:not(.hidden)::before {
+      content: none;
+      padding: 0;
+    }
+  }
+
   .article-body {
     @apply font-reading text-ink/85 text-[1.0625rem] leading-[1.75] sm:text-[1.125rem];
   }
