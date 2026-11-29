@@ -140,7 +140,7 @@ Reglas:
 - Nunca exponer `wp/v2` en producción para el frontend.
 - Cada endpoint declara `args` con validación y `permission_callback`.
 - `Cache-Control` según spec 02 y `ETag`.
-- CORS solo para `up10.cl`, `www.up10.cl` y `localhost` en desarrollo.
+- CORS: `*` para `GET` públicos (sin `Allow-Credentials`); lista de orígenes para `POST`/`OPTIONS`.
 
 ---
 

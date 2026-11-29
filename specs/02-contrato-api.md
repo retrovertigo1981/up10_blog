@@ -396,7 +396,7 @@ No se revela si el correo ya existía (evita enumeración).
 - Cada respuesta de lectura incluye `ETag`.
 - Al guardar o publicar contenido se purga la caché del CDN.
 - Si la purga falla, el TTL actúa como red de seguridad.
-- `/instagram` se sirve detrás de hcdn. Si una variante cacheada llega sin `Access-Control-Allow-Origin`, el navegador bloquea el fetch: purgar el CDN. Si se repite, evaluar `private` o `no-store` para ese endpoint.
+- hcdn cachea una sola variante por URL e ignora `Vary: Origin`. Por eso los `GET` públicos responden `Access-Control-Allow-Origin: *` (ver §5) y el bug de variantes sin CORS no puede repetirse. Si se detecta una respuesta vieja, purgar el CDN una vez.
 
 ---
 
@@ -408,7 +408,7 @@ No se revela si el correo ya existía (evita enumeración).
 | `https://www.up10.cl`   | `GET, POST, OPTIONS` | `Content-Type`     |
 | `http://localhost:5173` | `GET, POST, OPTIONS` | Solo en desarrollo |
 
-No se permite `*` en `POST`. Los `GET` públicos pueden responder `*`.
+No se permite `*` en `POST`. Los `GET` públicos responden `Access-Control-Allow-Origin: *` y no envían `Access-Control-Allow-Credentials`; así funcionan todos los orígenes (producción, demo y local) aunque hcdn cachee una sola variante.
 
 ---
 

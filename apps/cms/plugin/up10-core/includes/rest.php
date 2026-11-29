@@ -166,7 +166,25 @@ function up10_rest_response( $data, $status = 200, $meta = null ) {
 function up10_rest_cors_headers( $served, $result, $request, $server ) {
 	unset( $result, $server );
 
-	$origin = isset( $_SERVER['HTTP_ORIGIN'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_ORIGIN'] ) ) : '';
+	$method = strtoupper( (string) $request->get_method() );
+
+	/*
+	 * Los GET públicos usan `*`: hcdn cachea una sola variante por URL e ignora
+	 * `Vary: Origin`, así que devolver el origen de la petición dejaba sin CORS
+	 * a los demás orígenes permitidos. Al no usar cookies, `*` es válido y
+	 * elimina el problema de raíz.
+	 */
+	if ( 'GET' === $method ) {
+		header_remove( 'Access-Control-Allow-Origin' );
+		header_remove( 'Access-Control-Allow-Credentials' );
+		header( 'Access-Control-Allow-Origin: *' );
+		header( 'Access-Control-Allow-Methods: GET, OPTIONS' );
+		header( 'Access-Control-Allow-Headers: Content-Type, Authorization' );
+
+		return $served;
+	}
+
+	$origin  = isset( $_SERVER['HTTP_ORIGIN'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_ORIGIN'] ) ) : '';
 	$allowed = array(
 		'https://up10.cl',
 		'https://www.up10.cl',
@@ -177,6 +195,7 @@ function up10_rest_cors_headers( $served, $result, $request, $server ) {
 	$is_local = $origin && preg_match( '#^http://(localhost|127\.0\.0\.1)(:\d+)?$#', $origin );
 
 	if ( $origin && ( $is_local || in_array( $origin, $allowed, true ) ) ) {
+		header_remove( 'Access-Control-Allow-Origin' );
 		header( 'Access-Control-Allow-Origin: ' . $origin );
 		header( 'Vary: Origin' );
 		header( 'Access-Control-Allow-Methods: GET, POST, OPTIONS' );
@@ -185,7 +204,9 @@ function up10_rest_cors_headers( $served, $result, $request, $server ) {
 
 	return $served;
 }
-add_filter( 'rest_pre_serve_request', 'up10_rest_cors_headers', 10, 4 );
+// Prioridad 99: corre después de rest_send_cors_headers() de WordPress,
+// que se registra en rest_api_init y sobrescribe las cabeceras.
+add_filter( 'rest_pre_serve_request', 'up10_rest_cors_headers', 99, 4 );
 
 /**
  * Ping de salud.
