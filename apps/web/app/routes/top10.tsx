@@ -146,8 +146,8 @@ export default function Top10({ loaderData }: Route.ComponentProps) {
                 </div>
 
                 <p className="text-ink/55 mt-4 text-xs">
-                  Datos de Spotify. La posición anterior, las semanas y el peak se actualizan cada
-                  viernes.
+                  Datos de Spotify. La posición anterior, las semanas y el peak se actualizan
+                  semanalmente.
                 </p>
               </>
             ) : (
