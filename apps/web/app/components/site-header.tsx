@@ -11,6 +11,8 @@ import { Link, NavLink, useNavigate } from "react-router";
 
 import { cn } from "~/lib/cn";
 
+import { SocialLinks } from "./social-links";
+
 const primaryNav = [
   { label: "Actualidad", href: "/noticias" },
   { label: "Música chilena", href: "/categoria/musica-chilena" },
@@ -29,12 +31,6 @@ const secondaryNav = [
   { label: "Awards", href: "/awards" },
   { label: "Nosotros", href: "/nosotros" },
   { label: "Contacto", href: "/contacto" },
-] as const;
-
-const social = [
-  { label: "Instagram", href: "https://www.instagram.com/up10.cl/" },
-  { label: "TikTok", href: "https://www.tiktok.com/@up10.cl" },
-  { label: "YouTube", href: "https://www.youtube.com/@up10" },
 ] as const;
 
 function SearchIcon() {
@@ -359,20 +355,11 @@ export function SiteHeader() {
               Suscribirse al pulso →
             </Link>
 
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
-              {social.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="text-cream/60 hover:text-cream text-sm"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks
+              className="-ml-2 mt-6"
+              label="Redes sociales de UP10"
+              buttonClassName="text-cream/60 hover:text-cream hover:bg-cream/10"
+            />
           </div>
         </div>
       </dialog>
