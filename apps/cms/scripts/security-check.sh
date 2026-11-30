@@ -128,6 +128,7 @@ if [[ "$SCOPE" == "all" ]]; then
 	echo "== Servidor =="
 
 	expect_status "xmlrpc.php bloqueado" "403" "$BASE/xmlrpc.php" "POST"
+	expect_status "wp-cron.php bloqueado" "403" "$BASE/wp-cron.php?cb=$RANDOM"
 	expect_status "readme.html bloqueado" "403 404" "$BASE/readme.html?cb=$RANDOM"
 	expect_status "license.txt bloqueado" "403 404" "$BASE/license.txt?cb=$RANDOM"
 fi
