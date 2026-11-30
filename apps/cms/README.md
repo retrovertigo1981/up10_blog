@@ -304,6 +304,17 @@ pnpm dlx @wordpress/env run cli wp up10 spotify-sync \
 
 El fixture es **solo para desarrollo/demo**; no se usa en producción. La primera semana marca todas las canciones como nuevas. Para ver movimientos/semanas/peak en local, se puede sembrar historial de prueba (no se commitea).
 
+## Verificación de seguridad
+
+El plugin restringe `/wp/v2` a usuarios autenticados, limita CORS a `/up10/v1`, bloquea `?author=`, agrega cabeceras de seguridad y oculta `X-Powered-By`. Para verificar producción:
+
+```bash
+apps/cms/scripts/security-check.sh          # plugin + reglas de servidor
+apps/cms/scripts/security-check.sh plugin   # solo lo que resuelve el plugin
+```
+
+El modo `plugin` no falla si `.htaccess` todavía no bloquea `xmlrpc.php`, `readme.html` o `license.txt`.
+
 ## Notas
 
 - `up10-core` registra CPTs y taxonomías en código.

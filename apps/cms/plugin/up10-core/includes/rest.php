@@ -166,6 +166,13 @@ function up10_rest_response( $data, $status = 200, $meta = null ) {
 function up10_rest_cors_headers( $served, $result, $request, $server ) {
 	unset( $result, $server );
 
+	$route = (string) $request->get_route();
+
+	// Solo el namespace propio define CORS; el resto queda como WordPress lo maneje.
+	if ( 0 !== strpos( $route, '/up10/v1' ) ) {
+		return $served;
+	}
+
 	$method = strtoupper( (string) $request->get_method() );
 
 	/*
@@ -184,6 +191,11 @@ function up10_rest_cors_headers( $served, $result, $request, $server ) {
 		return $served;
 	}
 
+	// WordPress ya pudo haber escrito el origen de la petición; se limpia antes
+	// de decidir, para que un origen no permitido no reciba CORS.
+	header_remove( 'Access-Control-Allow-Origin' );
+	header_remove( 'Access-Control-Allow-Credentials' );
+
 	$origin  = isset( $_SERVER['HTTP_ORIGIN'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_ORIGIN'] ) ) : '';
 	$allowed = array(
 		'https://up10.cl',
@@ -195,11 +207,11 @@ function up10_rest_cors_headers( $served, $result, $request, $server ) {
 	$is_local = $origin && preg_match( '#^http://(localhost|127\.0\.0\.1)(:\d+)?$#', $origin );
 
 	if ( $origin && ( $is_local || in_array( $origin, $allowed, true ) ) ) {
-		header_remove( 'Access-Control-Allow-Origin' );
 		header( 'Access-Control-Allow-Origin: ' . $origin );
 		header( 'Vary: Origin' );
 		header( 'Access-Control-Allow-Methods: GET, POST, OPTIONS' );
 		header( 'Access-Control-Allow-Headers: Content-Type, Authorization' );
+		header( 'Access-Control-Max-Age: 86400' );
 	}
 
 	return $served;
