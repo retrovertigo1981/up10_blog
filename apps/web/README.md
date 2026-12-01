@@ -65,8 +65,16 @@ se mantiene en la portada.
 El build prerenderiza las rutas de contenido, genera `__spa-fallback.html` para
 las rutas que se resuelven en el cliente y escribe `sitemap.xml`, `rss.xml` y
 `robots.txt`. Los archivos estáticos quedan en `build/client`. En Hostinger se
-publican en `public_html` y el fallback SPA de `.htaccess` debe apuntar a
-`__spa-fallback.html` (ver `docs/plan-infraestructura-hostinger.md`).
+publican en `public_html`.
+
+`apps/web/public/.htaccess` se copia automáticamente a `build/client/.htaccess`.
+Ese archivo define el fallback SPA hacia `__spa-fallback.html`, las cabeceras de
+seguridad (`HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`
+y `Permissions-Policy`) y `no-cache` para HTML. Al desplegar en Hostinger hay que
+subir también ese `.htaccess`; Vercel lo ignora porque usa `vercel.json`.
+
+El `up10.cl` actual todavía apunta al sitio WordPress anterior. No reemplazar su
+`public_html` hasta que el contenido y el lanzamiento estén aprobados.
 
 ### Demo en Vercel
 

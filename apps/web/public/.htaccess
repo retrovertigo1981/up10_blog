@@ -1,0 +1,32 @@
+# UP10.CL — frontend estático (React Router)
+# Vive en apps/web/public y se copia a build/client.
+# Al desplegar en Hostinger, subir build/client a ~/domains/up10.cl/public_html.
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+	Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	Header always set Strict-Transport-Security "max-age=31536000"
+
+	<FilesMatch "\.html$">
+		Header set Cache-Control "no-cache"
+	</FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteBase /
+
+	# Archivos y directorios reales: assets, imágenes y rutas prerenderizadas.
+	RewriteCond %{REQUEST_FILENAME} -f [OR]
+	RewriteCond %{REQUEST_FILENAME} -d
+	RewriteRule ^ - [L]
+
+	# Rutas de cliente sin extensión: eventos/:slug, 404, etc.
+	RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
+	RewriteRule ^ /__spa-fallback.html [L]
+</IfModule>
