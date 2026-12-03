@@ -45,18 +45,56 @@ export default function Styleguide() {
           Tipografía
         </h2>
         <div className="mt-6 space-y-6">
-          <p className="font-heading text-[clamp(2.5rem,6vw,5rem)] leading-none">
-            APERTURA DE SECCIÓN
-          </p>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <p className="font-heading text-wine mb-2 text-xs uppercase tracking-[0.12em]">
+                Sección · Montserrat Black (actual)
+              </p>
+              <p className="font-section text-[clamp(2.25rem,4vw,4rem)] font-black uppercase leading-[0.95] tracking-[-0.01em]">
+                Noticias
+              </p>
+            </div>
+            <div>
+              <p className="font-heading text-wine mb-2 text-xs uppercase tracking-[0.12em]">
+                Sección · Anton (anterior)
+              </p>
+              <p className="font-heading text-[clamp(2.25rem,4vw,4rem)] uppercase leading-[0.95]">
+                Noticias
+              </p>
+            </div>
+          </div>
           <p className="font-display text-[2.625rem] leading-[1.05]">
             Titular principal en Integral CF
           </p>
           <p className="font-display text-2xl">Título de tarjeta</p>
           <p className="font-heading text-xl uppercase tracking-[0.05em]">Etiqueta de categoría</p>
+          <div>
+            <p className="font-heading text-wine mb-2 text-xs uppercase tracking-[0.12em]">
+              Bajada · Montserrat
+            </p>
+            <p className="font-dek text-ink/80 max-w-3xl text-xl leading-relaxed">
+              La bajada resume la noticia en una o dos líneas. Se mantiene separada del cuerpo para
+              dar jerarquía sin competir con el titular.
+            </p>
+          </div>
           <p className="max-w-2xl text-xl leading-relaxed">
             Cuerpo de lectura en Gelasio, la alternativa libre más cercana a Georgia. Titulares en
-            Integral CF y secciones en Anton.
+            Integral CF, secciones en Montserrat Black y etiquetas en Anton.
           </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="font-heading text-wine mb-2 text-xs uppercase tracking-[0.12em]">
+                Footer · Montserrat Medium (actual)
+              </p>
+              <p className="font-ui text-[15px] font-medium">Noticias · Entrevistas · Ranking</p>
+            </div>
+            <div>
+              <p className="font-heading text-wine mb-2 text-xs uppercase tracking-[0.12em]">
+                Footer · Gelasio (anterior)
+              </p>
+              <p className="text-[15px]">Noticias · Entrevistas · Ranking</p>
+            </div>
+          </div>
           <p className="text-ink/60 text-sm">Metadatos · Autor · Fecha · 5 min de lectura</p>
         </div>
       </section>

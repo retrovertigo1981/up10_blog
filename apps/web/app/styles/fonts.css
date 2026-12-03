@@ -2,11 +2,13 @@
 
    Integral CF: licencia del cliente. Los OTF originales viven en
    apps/web/font-sources/integral-cf/ y se convierten a WOFF2 para el build.
-   Anton y Gelasio se instalan con Fontsource y Vite les aplica hash. */
+   Anton, Gelasio y Montserrat se instalan con Fontsource y Vite les aplica
+   hash. */
 @import "@fontsource/anton/400.css";
 @import "@fontsource-variable/gelasio/wght.css";
 @import "@fontsource-variable/gelasio/wght-italic.css";
 @import "@fontsource/archivo-black/400.css";
+@import "@fontsource-variable/montserrat/wght.css";
 
 /* Integral CF — pesos licenciados */
 @font-face {

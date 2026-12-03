@@ -141,7 +141,7 @@ export function ArticleCard({
           </Heading>
 
           {variant === "hero" ? (
-            <p className="text-ink/75 mt-4 max-w-[32ch] text-[17px] leading-relaxed lg:text-xl">
+            <p className="font-dek text-ink/75 mt-4 max-w-[34ch] text-[17px] leading-relaxed lg:text-xl">
               {post.dek}
             </p>
           ) : null}

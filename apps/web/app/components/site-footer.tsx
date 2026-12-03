@@ -35,7 +35,7 @@ export function SiteFooter() {
           </p>
           <a
             href="mailto:prensa@up10.cl"
-            className="text-wine mt-6 inline-block text-[15px] underline underline-offset-4"
+            className="font-ui text-wine mt-6 inline-block text-[15px] font-medium underline underline-offset-4"
           >
             prensa@up10.cl
           </a>
@@ -48,7 +48,10 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2">
             {sections.map((item) => (
               <li key={item.href}>
-                <Link to={item.href} className="text-ink/80 hover:text-wine text-[15px]">
+                <Link
+                  to={item.href}
+                  className="font-ui text-ink/80 hover:text-wine text-[15px] font-medium"
+                >
                   {item.label}
                 </Link>
               </li>
@@ -61,7 +64,10 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2">
             {institutional.map((item) => (
               <li key={item.href}>
-                <Link to={item.href} className="text-ink/80 hover:text-wine text-[15px]">
+                <Link
+                  to={item.href}
+                  className="font-ui text-ink/80 hover:text-wine text-[15px] font-medium"
+                >
                   {item.label}
                 </Link>
               </li>
@@ -75,10 +81,10 @@ export function SiteFooter() {
           © {new Date().getFullYear()} UP10. Todos los derechos reservados.
         </p>
         <div className="flex gap-5">
-          <Link to="/privacidad" className="text-ink/60 hover:text-wine">
+          <Link to="/privacidad" className="font-ui text-ink/60 hover:text-wine font-medium">
             Privacidad
           </Link>
-          <Link to="/terminos" className="text-ink/60 hover:text-wine">
+          <Link to="/terminos" className="font-ui text-ink/60 hover:text-wine font-medium">
             Términos
           </Link>
         </div>

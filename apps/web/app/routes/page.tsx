@@ -78,7 +78,7 @@ export default function PageRoute({ loaderData }: Route.ComponentProps) {
           / En preparación
         </p>
 
-        <h1 className="font-heading text-wine mt-3 text-[clamp(3rem,7vw,6rem)] font-normal uppercase leading-none">
+        <h1 className="font-section text-wine mt-3 text-[clamp(2.75rem,6vw,5rem)] font-black uppercase leading-none tracking-[-0.01em]">
           {fallback.title}
         </h1>
 
@@ -117,7 +117,7 @@ export default function PageRoute({ loaderData }: Route.ComponentProps) {
           <header className="mt-6">
             <p className="font-heading text-wine text-sm uppercase tracking-[0.12em]">/ UP10</p>
 
-            <h1 className="font-heading text-wine mt-3 text-[clamp(2.6rem,6vw,5rem)] font-normal leading-[1.02]">
+            <h1 className="font-section text-wine mt-3 text-[clamp(2.4rem,5.5vw,4.25rem)] font-black leading-[1.02] tracking-[-0.01em]">
               {page.hero.title}
             </h1>
 

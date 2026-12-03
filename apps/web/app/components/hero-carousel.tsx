@@ -42,7 +42,7 @@ function HeroSlide({ post, priority }: { post: PostSummary; priority: boolean })
 
         <p
           data-hero-copy
-          className="text-ink/75 mt-5 max-w-[32ch] text-[17px] leading-relaxed lg:text-xl"
+          className="font-dek text-ink/75 mt-5 max-w-[34ch] text-[17px] leading-relaxed lg:text-xl"
         >
           {post.dek}
         </p>

@@ -236,7 +236,7 @@ export function PartnerMarquee({ partners }: { partners: Partner[] }) {
           <p className="font-heading text-cream/75 text-sm uppercase tracking-[0.14em]">/ Marcas</p>
           <h2
             id="partners-title"
-            className="font-heading mt-3 text-[clamp(1.75rem,3.6vw,3rem)] font-normal uppercase leading-[0.95]"
+            className="font-section mt-3 text-[clamp(1.5rem,3vw,2.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em]"
           >
             Marcas que han confiado en UP10
           </h2>

@@ -119,6 +119,12 @@ export function ArticlePage({ post }: { post: Post }) {
               {post.title}
             </h1>
 
+            {post.dek ? (
+              <p className="font-dek text-ink/80 mt-5 max-w-3xl text-[clamp(1.15rem,1.4vw,1.375rem)] leading-relaxed">
+                {post.dek}
+              </p>
+            ) : null}
+
             <p className="text-ink/60 mt-5 text-sm">
               Por {post.author.name} · {formatDate(post.publishedAt)} · {post.readingTime} min de
               lectura

@@ -34,7 +34,7 @@ export function SectionHeading({
         <h2
           id={id}
           className={cn(
-            "font-heading max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-normal uppercase leading-[0.95]",
+            "font-section max-w-[16ch] text-[clamp(2.25rem,5.5vw,4.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em]",
             tone === "wine" ? "text-wine" : "text-cream",
           )}
         >
