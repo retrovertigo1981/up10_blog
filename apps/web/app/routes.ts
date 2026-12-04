@@ -12,7 +12,7 @@ export default [
   route("eventos", "routes/eventos.tsx"),
   route("eventos/:slug", "routes/evento.tsx"),
   route("top10", "routes/top10.tsx"),
-  page("nosotros", "page-nosotros"),
+  route("nosotros", "routes/nosotros.tsx"),
   page("unplugged", "page-unplugged"),
   page("podcast", "page-podcast"),
   page("awards", "page-awards"),

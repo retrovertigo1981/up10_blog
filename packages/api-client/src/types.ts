@@ -149,6 +149,21 @@ export type Stat = {
   animated?: boolean;
 };
 
+export type Plan = {
+  id: number;
+  name: string;
+  /** `null` mientras el cliente no active la publicación de precios. */
+  price: number | null;
+  currency: string;
+  priceNote?: string;
+  description: string;
+  features: string[];
+  featured: boolean;
+  ctaLabel?: string;
+  ctaUrl?: string;
+  image?: Image | null;
+};
+
 export type InstagramPost = {
   id: string;
   image: Image;

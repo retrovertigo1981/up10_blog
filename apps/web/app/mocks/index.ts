@@ -7,6 +7,7 @@ import type {
   InstagramPost,
   Page,
   Partner,
+  Plan,
   Post,
   PostSummary,
   Seo,
@@ -420,6 +421,68 @@ const awards: Page = {
   seo: seo("UP10 Awards"),
 };
 
+const nosotros: Page = {
+  slug: "nosotros",
+  title: "Nosotros",
+  hero: {
+    title: "¿Quiénes somos?",
+    subtitle: "Más música, menos problemas.",
+    image: featureImage,
+  },
+  html: `
+    <ul>
+      <li>UP10 es un medio de comunicación y revista digital especializada en música.</li>
+      <li>También somos productora de eventos y plataforma de creación de contenido sobre artistas y cultura musical.</li>
+      <li>Desde 2018 acercamos la música mediante entrevistas, coberturas, experiencias en vivo y contenido informativo y de entretenimiento.</li>
+      <li>Nuestro lema es <strong>“Más música, menos problemas”</strong>.</li>
+    </ul>
+  `,
+  seo: seo("Nosotros"),
+};
+
+export const mockPlans: Plan[] = [
+  {
+    id: 1,
+    name: "Artista",
+    price: 180000,
+    currency: "CLP",
+    description: "5 publicaciones (entrevista, 3 reels, post noticioso y carrusel)",
+    features: [],
+    featured: false,
+    image: null,
+  },
+  {
+    id: 2,
+    name: "Cobertura evento",
+    price: 260000,
+    currency: "CLP",
+    description: "2 reels (recap del evento y nota con el artista)",
+    features: [],
+    featured: false,
+    image: null,
+  },
+  {
+    id: 3,
+    name: "Socio / mensual",
+    price: 350000,
+    currency: "CLP",
+    description: "Contenido, difusión y asociación de marca",
+    features: [],
+    featured: false,
+    image: null,
+  },
+];
+
+export const mockPlansMeta = {
+  plansPublic: false,
+  showPrices: false,
+  plansTitle: "Planes y servicios",
+  plansIntro:
+    "Trabajamos con artistas, sellos y marcas. Cuéntanos qué necesitas y armamos una propuesta a tu medida.",
+  plansCtaLabel: "Solicita la propuesta",
+  plansCtaUrl: "mailto:prensa@up10.cl",
+};
+
 const events: EventSummary[] = [
   {
     id: 1,
@@ -478,4 +541,4 @@ export const mockHome: HomePayload = {
 };
 
 export const mockCategories = categories;
-export const mockPages = { unplugged, podcast, awards };
+export const mockPages = { nosotros, unplugged, podcast, awards };

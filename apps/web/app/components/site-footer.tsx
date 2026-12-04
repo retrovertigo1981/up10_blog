@@ -1,5 +1,7 @@
 import { Link } from "react-router";
 
+import { CONTACT } from "~/lib/contact";
+
 import { SocialLinks } from "./social-links";
 
 const sections = [
@@ -33,12 +35,19 @@ export function SiteFooter() {
             Revista musical, productora de eventos y plataforma de contenido sobre cultura musical
             chilena y latinoamericana.
           </p>
-          <a
-            href="mailto:prensa@up10.cl"
-            className="font-ui text-wine mt-6 inline-block text-[15px] font-medium underline underline-offset-4"
-          >
-            prensa@up10.cl
-          </a>
+          <div className="font-ui mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium">
+            <a href={CONTACT.emailHref} className="text-wine underline underline-offset-4">
+              {CONTACT.email}
+            </a>
+            <a
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-wine underline underline-offset-4"
+            >
+              {CONTACT.whatsappDisplay}
+            </a>
+          </div>
 
           <SocialLinks className="-ml-2 mt-4" label="Redes sociales de UP10" />
         </div>

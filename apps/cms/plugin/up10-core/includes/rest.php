@@ -115,6 +115,26 @@ function up10_register_rest_routes() {
 
 	register_rest_route(
 		'up10/v1',
+		'/plans',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'up10_rest_plans',
+			'permission_callback' => '__return_true',
+		)
+	);
+
+	register_rest_route(
+		'up10/v1',
+		'/stats',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'up10_rest_stats',
+			'permission_callback' => '__return_true',
+		)
+	);
+
+	register_rest_route(
+		'up10/v1',
 		'/pages/(?P<slug>[a-z0-9-]+)',
 		array(
 			'methods'             => 'GET',
@@ -377,17 +397,7 @@ function up10_rest_home() {
 
 	$partner_posts = up10_get_partner_posts();
 
-	$stat_posts = get_posts(
-		array(
-			'post_type'      => 'stat',
-			'post_status'    => 'publish',
-			'posts_per_page' => 10,
-			'no_found_rows'  => true,
-			'meta_key'       => 'sort_order',
-			'orderby'        => 'meta_value_num',
-			'order'          => 'ASC',
-		)
-	);
+	$stat_posts = up10_get_stat_posts();
 
 	$unplugged = get_page_by_path( 'unplugged', OBJECT, 'page' );
 	if ( $unplugged && 'publish' !== $unplugged->post_status ) {
@@ -932,6 +942,116 @@ function up10_rest_partners() {
 	$posts = up10_get_partner_posts();
 
 	return up10_rest_response( array_values( array_map( 'up10_serialize_partner', $posts ) ) );
+}
+
+/**
+ * Cifras publicadas, ordenadas por el campo Orden.
+ *
+ * @return WP_Post[]
+ */
+function up10_get_stat_posts() {
+	return get_posts(
+		array(
+			'post_type'      => 'stat',
+			'post_status'    => 'publish',
+			'posts_per_page' => 10,
+			'no_found_rows'  => true,
+			'meta_key'       => 'sort_order',
+			'orderby'        => 'meta_value_num',
+			'order'          => 'ASC',
+		)
+	);
+}
+
+/**
+ * Cifras para reutilizar en distintas secciones.
+ *
+ * @return WP_REST_Response
+ */
+function up10_rest_stats() {
+	$posts = up10_get_stat_posts();
+
+	return up10_rest_response( array_values( array_map( 'up10_serialize_stat', $posts ) ) );
+}
+
+/**
+ * Planes publicados, ordenados por el campo Orden.
+ *
+ * @return WP_Post[]
+ */
+function up10_get_plan_posts() {
+	$posts = get_posts(
+		array(
+			'post_type'      => 'plan',
+			'post_status'    => 'publish',
+			'posts_per_page' => 20,
+			'no_found_rows'  => true,
+		)
+	);
+
+	$posts = array_values(
+		array_filter(
+			$posts,
+			static function ( $post ) {
+				return up10_bool_field( 'visible', $post->ID, true );
+			}
+		)
+	);
+
+	usort(
+		$posts,
+		static function ( $a, $b ) {
+			$order_a = get_post_meta( $a->ID, 'sort_order', true );
+			$order_b = get_post_meta( $b->ID, 'sort_order', true );
+			$order_a = '' === $order_a ? PHP_INT_MAX : (int) $order_a;
+			$order_b = '' === $order_b ? PHP_INT_MAX : (int) $order_b;
+
+			if ( $order_a === $order_b ) {
+				return strcasecmp( $a->post_title, $b->post_title );
+			}
+
+			return $order_a <=> $order_b;
+		}
+	);
+
+	return $posts;
+}
+
+/**
+ * Planes y servicios.
+ *
+ * @return WP_REST_Response
+ */
+function up10_rest_plans() {
+	$posts       = up10_get_plan_posts();
+	$show_prices = up10_bool_field( 'plans_show_prices', 'option', false );
+	$data        = array();
+
+	foreach ( $posts as $post ) {
+		$plan = up10_serialize_plan( $post );
+
+		// Los precios no se exponen públicamente hasta que el cliente lo active.
+		if ( ! $show_prices ) {
+			$plan['price']     = null;
+			$plan['priceNote'] = '';
+			$plan['currency']  = '';
+		}
+
+		$data[] = $plan;
+	}
+
+	return up10_rest_response(
+		$data,
+		200,
+		array(
+			'plansPublic'  => up10_bool_field( 'plans_public', 'option', false ),
+			'showPrices'   => $show_prices,
+			'plansTitle'   => up10_field( 'plans_title', 'option', __( 'Planes y servicios', 'up10-core' ) ),
+			'plansIntro'   => up10_field( 'plans_intro', 'option', '' ),
+			'plansCtaLabel' => up10_field( 'plans_cta_label', 'option', __( 'Solicita la propuesta', 'up10-core' ) ),
+			'plansCtaUrl'  => up10_field( 'plans_cta_url', 'option', 'mailto:prensa@up10.cl' ),
+		)
+	);
 }
 
 /**

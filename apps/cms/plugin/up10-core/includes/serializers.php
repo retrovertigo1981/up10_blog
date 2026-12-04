@@ -447,6 +447,43 @@ function up10_serialize_partner( $post ) {
 }
 
 /**
+ * Serializa un plan o servicio.
+ *
+ * @param WP_Post $post Post.
+ * @return array
+ */
+function up10_serialize_plan( $post ) {
+	$image_id = (int) get_post_thumbnail_id( $post );
+	$features = up10_field( 'features', $post->ID, array() );
+	$items    = array();
+
+	if ( is_array( $features ) ) {
+		foreach ( $features as $feature ) {
+			$text = is_array( $feature ) ? ( $feature['text'] ?? '' ) : $feature;
+			$text = trim( wp_strip_all_tags( (string) $text ) );
+
+			if ( '' !== $text ) {
+				$items[] = $text;
+			}
+		}
+	}
+
+	return array(
+		'id'          => (int) $post->ID,
+		'name'        => get_the_title( $post ),
+		'price'       => (float) up10_field( 'price', $post->ID, 0 ),
+		'currency'    => up10_field( 'currency', $post->ID, 'CLP' ),
+		'priceNote'   => up10_field( 'price_note', $post->ID, '' ),
+		'description' => up10_field( 'description', $post->ID, '' ),
+		'features'    => $items,
+		'featured'    => up10_bool_field( 'featured', $post->ID, false ),
+		'ctaLabel'    => up10_field( 'cta_label', $post->ID, '' ),
+		'ctaUrl'      => up10_field( 'cta_url', $post->ID, '' ),
+		'image'       => $image_id ? up10_serialize_image( $image_id, get_the_title( $post ) ) : null,
+	);
+}
+
+/**
  * Serializa una página institucional.
  *
  * @param WP_Post $post Post.

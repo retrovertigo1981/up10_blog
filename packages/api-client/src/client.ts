@@ -8,10 +8,12 @@ import type {
   Page,
   Pagination,
   Partner,
+  Plan,
   Post,
   PostListQuery,
   PostSummary,
   SearchQuery,
+  Stat,
   Track,
 } from "./types";
 
@@ -42,6 +44,12 @@ type Envelope<T> = {
     syncedAt?: string;
     chartWeek?: string;
     mode?: "api" | "curated";
+    plansPublic?: boolean;
+    showPrices?: boolean;
+    plansTitle?: string;
+    plansIntro?: string;
+    plansCtaLabel?: string;
+    plansCtaUrl?: string;
   };
 };
 
@@ -120,6 +128,10 @@ export function createApiClient({ baseUrl, fetchImpl, revalidate }: ClientOption
     top10: () => request<Track[]>("/top10"),
 
     partners: () => request<Partner[]>("/partners"),
+
+    plans: () => request<Plan[]>("/plans"),
+
+    stats: () => request<Stat[]>("/stats"),
 
     page: (slug: string) => request<Page>(`/pages/${encodeURIComponent(slug)}`),
 

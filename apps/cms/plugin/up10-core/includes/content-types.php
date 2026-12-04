@@ -375,6 +375,23 @@ function up10_register_post_types() {
 	);
 
 	register_post_type(
+		'plan',
+		array(
+			'labels'        => array(
+				'name'          => __( 'Planes', 'up10-core' ),
+				'singular_name' => __( 'Plan', 'up10-core' ),
+				'menu_name'     => __( 'Planes', 'up10-core' ),
+			),
+			'public'        => false,
+			'show_ui'       => true,
+			'show_in_rest'  => true,
+			'supports'      => array( 'title', 'editor', 'thumbnail' ),
+			'menu_icon'     => 'dashicons-cart',
+			'map_meta_cap'  => true,
+		)
+	);
+
+	register_post_type(
 		'track',
 		array(
 			'labels'        => array(
@@ -461,4 +478,107 @@ function up10_seed_terms() {
 	if ( $default_category ) {
 		update_option( 'default_category', (int) $default_category->term_id );
 	}
+}
+
+/**
+ * Crea una sola vez la página Nosotros y los planes iniciales.
+ *
+ * El contenido queda editable en el CMS. Si la página o un plan ya existen,
+ * no se tocan.
+ */
+function up10_seed_content() {
+	$about = get_page_by_path( 'nosotros', OBJECT, 'page' );
+
+	if ( ! $about ) {
+		$about_id = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_title'   => 'Nosotros',
+				'post_name'    => 'nosotros',
+				'post_status'  => 'publish',
+				'post_content' => '<ul><li>UP10 es un medio de comunicación y revista digital especializada en música.</li><li>También somos productora de eventos y plataforma de creación de contenido sobre artistas y cultura musical.</li><li>Desde 2018 acercamos la música mediante entrevistas, coberturas, experiencias en vivo y contenido informativo y de entretenimiento.</li><li>Nuestro lema es <strong>“Más música, menos problemas”</strong>.</li></ul>',
+			),
+			true
+		);
+
+		if ( ! is_wp_error( $about_id ) && function_exists( 'update_field' ) ) {
+			update_field(
+				'hero',
+				array(
+					'title'    => '¿Quiénes somos?',
+					'subtitle' => 'Más música, menos problemas.',
+				),
+				$about_id
+			);
+			update_field(
+				'seo',
+				array(
+					'seo_title'       => 'Nosotros',
+					'seo_description' => 'UP10 es un medio de comunicación, revista digital y productora de eventos especializada en música.',
+				),
+				$about_id
+			);
+		}
+	}
+
+	$plans = array(
+		array(
+			'name'        => 'Artista',
+			'price'       => 180000,
+			'description' => '5 publicaciones (entrevista, 3 reels, post noticioso y carrusel)',
+			'order'       => 1,
+		),
+		array(
+			'name'        => 'Cobertura evento',
+			'price'       => 260000,
+			'description' => '2 reels (recap del evento y nota con el artista)',
+			'order'       => 2,
+		),
+		array(
+			'name'        => 'Socio / mensual',
+			'price'       => 350000,
+			'description' => 'Contenido, difusión y asociación de marca',
+			'order'       => 3,
+		),
+	);
+
+	foreach ( $plans as $plan ) {
+		$slug = sanitize_title( $plan['name'] );
+
+		if ( get_page_by_path( $slug, OBJECT, 'plan' ) ) {
+			continue;
+		}
+
+		$plan_id = wp_insert_post(
+			array(
+				'post_type'   => 'plan',
+				'post_title'  => $plan['name'],
+				'post_name'   => $slug,
+				'post_status' => 'publish',
+			),
+			true
+		);
+
+		if ( is_wp_error( $plan_id ) || ! function_exists( 'update_field' ) ) {
+			continue;
+		}
+
+		update_field( 'price', $plan['price'], $plan_id );
+		update_field( 'currency', 'CLP', $plan_id );
+		update_field( 'description', $plan['description'], $plan_id );
+		update_field( 'sort_order', $plan['order'], $plan_id );
+		update_field( 'visible', true, $plan_id );
+	}
+}
+
+/**
+ * Ejecuta la siembra una sola vez cuando alguien entra al admin.
+ */
+function up10_seed_content_once() {
+	if ( get_option( 'up10_seed_content_v1' ) ) {
+		return;
+	}
+
+	up10_seed_content();
+	update_option( 'up10_seed_content_v1', 1 );
 }

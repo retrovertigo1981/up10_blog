@@ -1,6 +1,6 @@
 import { ApiClientError, type ApiClient, type PostListQuery } from "@up10/api-client";
 
-import { mockCategories, mockHome, mockPages, mockPosts } from "../mocks";
+import { mockCategories, mockHome, mockPages, mockPlans, mockPlansMeta, mockPosts } from "../mocks";
 
 /**
  * Implementación de la API sobre fixtures locales.
@@ -81,6 +81,10 @@ export function createMockApi(): ApiClient {
     }),
 
     partners: async () => ({ data: mockHome.partners }),
+
+    plans: async () => ({ data: mockPlans, meta: mockPlansMeta }),
+
+    stats: async () => ({ data: mockHome.stats }),
 
     page: async (slug: string) => {
       const page = Object.values(mockPages).find((item) => item.slug === slug);

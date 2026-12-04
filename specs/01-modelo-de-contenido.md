@@ -11,7 +11,7 @@
 
 1. **Todo contenido editorial vive en `post`**, no en tipos separados. Esto conserva programación, revisiones, autores, feeds y compatibilidad con plugins SEO.
 2. **La diferencia entre noticia, entrevista y reportaje es taxonómica**, no estructural. Se filtra por `tipo_contenido`.
-3. **Los tipos personalizados se reservan para entidades**, no para artículos: eventos, marcas, sesiones, ranking.
+3. **Los tipos personalizados se reservan para entidades**, no para artículos: eventos, marcas, sesiones, ranking, planes y servicios.
 4. **Los campos se declaran en SCF y se exponen por REST** con `show_in_rest`.
 5. **Nada se publica sin los campos obligatorios** (§6).
 
@@ -140,7 +140,25 @@ Regla: los eventos pasados se conservan, pero no aparecen en la portada.
 
 El frontend formatea el número según configuración regional chilena.
 
-### 3.5 `track` — TOP 10
+### 3.5 `plan` — Planes y servicios
+
+| Campo | Nombre | Tipo | Regla |
+|---|---|---|---|
+| Nombre | nativo | — | Ej. "Artista", "Cobertura evento" |
+| Precio | `price` | number | En CLP. No se expone en la API si `plans_show_prices` está desactivado |
+| Moneda | `currency` | text | `CLP` por defecto |
+| Nota del precio | `price_note` | text | "mensual", "por evento", etc. |
+| Descripción | `description` | textarea | — |
+| Incluye | `features` | repeater | Lista de ítems |
+| Destacado | `featured` | true/false | — |
+| Orden | `sort_order` | number | — |
+| Visible | `visible` | true/false | Ocultar sin borrar |
+| CTA | `cta_label` / `cta_url` | text/url | Opcional; si falta, se usa el CTA global |
+| Imagen | `featured_media` | nativo | Opcional; si falta, se muestra un placeholder con el nombre |
+
+Regla: `plans_public` controla si se muestran las tarjetas. `plans_show_prices` controla si se muestran y exponen los precios. Ambos viven en Ajustes UP10 → Planes y por defecto están desactivados.
+
+### 3.6 `track` — TOP 10
 
 | Campo | Nombre | Tipo | Regla |
 |---|---|---|---|
@@ -158,7 +176,7 @@ El frontend formatea el número según configuración regional chilena.
 
 Regla: el sync de Spotify solo sobrescribe filas con `source = spotify`. Las filas manuales nunca se tocan. El historial de posiciones vive en la tabla `up10_top10_snapshots` (spec 06).
 
-### 3.6 `sesion` — UP10 Unplugged
+### 3.7 `sesion` — UP10 Unplugged
 
 | Campo | Nombre | Tipo | Regla |
 |---|---|---|---|
@@ -169,7 +187,7 @@ Regla: el sync de Spotify solo sobrescribe filas con `source = spotify`. Las fil
 | Video | `video_url` | url | YouTube |
 | Descripción | `content` | nativo | — |
 
-### 3.7 `page` (nativa)
+### 3.8 `page` (nativa)
 
 Se usa para Unplugged, Podcast, Awards, Nosotros, Privacidad y Términos.
 

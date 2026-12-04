@@ -43,6 +43,7 @@ function up10_register_field_groups() {
 
 	up10_register_article_fields();
 	up10_register_stat_fields();
+	up10_register_plan_fields();
 	up10_register_event_fields();
 	up10_register_brand_fields();
 	up10_register_track_fields();
@@ -310,6 +311,112 @@ function up10_register_stat_fields() {
 						'param'    => 'post_type',
 						'operator' => '==',
 						'value'    => 'stat',
+					),
+				),
+			),
+			'position' => 'normal',
+			'active'   => true,
+		)
+	);
+}
+
+/**
+ * Grupo de planes y servicios.
+ */
+function up10_register_plan_fields() {
+	acf_add_local_field_group(
+		array(
+			'key'      => 'group_up10_plan',
+			'title'    => __( 'Plan — UP10', 'up10-core' ),
+			'fields'   => array(
+				array(
+					'key'   => 'field_up10_plan_price',
+					'label' => __( 'Precio', 'up10-core' ),
+					'name'  => 'price',
+					'type'  => 'number',
+					'min'   => 0,
+				),
+				array(
+					'key'           => 'field_up10_plan_currency',
+					'label'         => __( 'Moneda', 'up10-core' ),
+					'name'          => 'currency',
+					'type'          => 'text',
+					'default_value' => 'CLP',
+					'maxlength'     => 8,
+				),
+				array(
+					'key'          => 'field_up10_plan_price_note',
+					'label'        => __( 'Nota del precio', 'up10-core' ),
+					'name'         => 'price_note',
+					'type'         => 'text',
+					'instructions' => __( 'Por ejemplo: mensual, por evento, desde.', 'up10-core' ),
+				),
+				array(
+					'key'   => 'field_up10_plan_description',
+					'label' => __( 'Descripción', 'up10-core' ),
+					'name'  => 'description',
+					'type'  => 'textarea',
+					'rows'  => 3,
+				),
+				array(
+					'key'          => 'field_up10_plan_features',
+					'label'        => __( 'Incluye', 'up10-core' ),
+					'name'         => 'features',
+					'type'         => 'repeater',
+					'layout'       => 'table',
+					'button_label' => __( 'Añadir ítem', 'up10-core' ),
+					'sub_fields'   => array(
+						array(
+							'key'   => 'field_up10_plan_feature_text',
+							'label' => __( 'Ítem', 'up10-core' ),
+							'name'  => 'text',
+							'type'  => 'text',
+						),
+					),
+				),
+				array(
+					'key'           => 'field_up10_plan_featured',
+					'label'         => __( 'Destacado', 'up10-core' ),
+					'name'          => 'featured',
+					'type'          => 'true_false',
+					'ui'            => 1,
+					'default_value' => 0,
+				),
+				array(
+					'key'   => 'field_up10_plan_sort_order',
+					'label' => __( 'Orden', 'up10-core' ),
+					'name'  => 'sort_order',
+					'type'  => 'number',
+					'min'   => 1,
+				),
+				array(
+					'key'           => 'field_up10_plan_visible',
+					'label'         => __( 'Visible', 'up10-core' ),
+					'name'          => 'visible',
+					'type'          => 'true_false',
+					'instructions'  => __( 'Desactivar para ocultarlo sin borrarlo.', 'up10-core' ),
+					'ui'            => 1,
+					'default_value' => 1,
+				),
+				array(
+					'key'   => 'field_up10_plan_cta_label',
+					'label' => __( 'Texto del CTA', 'up10-core' ),
+					'name'  => 'cta_label',
+					'type'  => 'text',
+				),
+				array(
+					'key'   => 'field_up10_plan_cta_url',
+					'label' => __( 'URL del CTA', 'up10-core' ),
+					'name'  => 'cta_url',
+					'type'  => 'url',
+				),
+			),
+			'location' => array(
+				array(
+					array(
+						'param'    => 'post_type',
+						'operator' => '==',
+						'value'    => 'plan',
 					),
 				),
 			),
@@ -878,6 +985,57 @@ function up10_register_options_fields() {
 					'name'  => 'newsletter_consent',
 					'type'  => 'textarea',
 					'rows'  => 2,
+				),
+				array(
+					'key'   => 'field_up10_options_tab_plans',
+					'label' => __( 'Planes', 'up10-core' ),
+					'type'  => 'tab',
+				),
+				array(
+					'key'           => 'field_up10_plans_public',
+					'label'         => __( 'Mostrar planes en el sitio', 'up10-core' ),
+					'name'          => 'plans_public',
+					'type'          => 'true_false',
+					'instructions'  => __( 'Si se desactiva, solo se muestra el bloque de contacto para solicitar una propuesta.', 'up10-core' ),
+					'ui'            => 1,
+					'default_value' => 0,
+				),
+				array(
+					'key'           => 'field_up10_plans_show_prices',
+					'label'         => __( 'Mostrar precios', 'up10-core' ),
+					'name'          => 'plans_show_prices',
+					'type'          => 'true_false',
+					'instructions'  => __( 'Requiere que los planes estén visibles. Si se desactiva, se muestran solo nombre y descripción.', 'up10-core' ),
+					'ui'            => 1,
+					'default_value' => 0,
+				),
+				array(
+					'key'           => 'field_up10_plans_title',
+					'label'         => __( 'Título de la sección', 'up10-core' ),
+					'name'          => 'plans_title',
+					'type'          => 'text',
+					'default_value' => __( 'Planes y servicios', 'up10-core' ),
+				),
+				array(
+					'key'   => 'field_up10_plans_intro',
+					'label' => __( 'Bajada de la sección', 'up10-core' ),
+					'name'  => 'plans_intro',
+					'type'  => 'textarea',
+					'rows'  => 2,
+				),
+				array(
+					'key'           => 'field_up10_plans_cta_label',
+					'label'         => __( 'Texto del CTA', 'up10-core' ),
+					'name'          => 'plans_cta_label',
+					'type'          => 'text',
+					'default_value' => __( 'Solicita la propuesta', 'up10-core' ),
+				),
+				array(
+					'key'           => 'field_up10_plans_cta_url',
+					'label'         => __( 'URL del CTA', 'up10-core' ),
+					'name'          => 'plans_cta_url',
+					'type'          => 'url',
+					'default_value' => 'mailto:prensa@up10.cl',
 				),
 				array(
 					'key'   => 'field_up10_options_tab_contact',

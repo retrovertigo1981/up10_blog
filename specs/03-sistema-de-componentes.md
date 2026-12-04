@@ -242,6 +242,16 @@ Variante `chart` usada por `/top10`:
 - `lucide-react` (ISC) para UI: buscar, menú, pausa, flechas, calendario.
 - No se dibujan SVG a mano. Ambas librerías son tree-shakeables.
 
+### 4.17 AboutPage — Nosotros
+
+- Ruta dedicada `/nosotros`; no usa el layout genérico de páginas institucionales.
+- Hero desde la página `nosotros` del CMS (título, bajada, imagen opcional).
+- Intro con el HTML de la página y las cifras (`stat`) reutilizadas del home.
+- Grilla de marcas reutilizando el CPT `marca` con logos; si falta el logo, se muestra el nombre.
+- Planes desde el CPT `plan`. `plans_public` oculta las tarjetas y deja solo el CTA. `plans_show_prices` controla precios, que tampoco se exponen en la API si está apagado.
+- Sin imagen de plan, se muestra un placeholder vino con el nombre.
+- CTA final solo con email (`prensa@up10.cl`) y WhatsApp (`+56 9 8817 7778`).
+
 ## 5. Movimiento
 
 | Token | Valor |

@@ -32,6 +32,7 @@ require_once UP10_CORE_PATH . 'includes/hardening.php';
 
 add_action( 'init', 'up10_register_taxonomies', 5 );
 add_action( 'init', 'up10_register_post_types', 5 );
+add_action( 'admin_init', 'up10_seed_content_once' );
 add_action( 'after_setup_theme', 'up10_setup_image_sizes' );
 add_action( 'acf/init', 'up10_register_options_pages' );
 add_action( 'acf/init', 'up10_register_field_groups' );
@@ -58,6 +59,7 @@ function up10_activate() {
 	up10_register_taxonomies();
 	up10_register_post_types();
 	up10_seed_terms();
+	up10_seed_content();
 	up10_instagram_schedule_events();
 	up10_ranking_install();
 	up10_spotify_schedule_events();

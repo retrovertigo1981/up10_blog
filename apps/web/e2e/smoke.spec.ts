@@ -88,6 +88,21 @@ test("el carrusel del hero navega entre las tres noticias", async ({ page }) => 
   await expect(second).toHaveAttribute("aria-current", "true");
 });
 
+test("la página Nosotros muestra quiénes somos y el CTA de contacto", async ({ page }) => {
+  await page.goto("/nosotros");
+  await page.waitForSelector("html[data-hydrated]");
+
+  await expect(page.getByRole("heading", { level: 1, name: "¿Quiénes somos?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Marcas que confían en nosotros" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Planes y servicios" })).toBeVisible();
+
+  await expect(page.getByRole("link", { name: "prensa@up10.cl" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "+56 9 8817 7778" }).first()).toHaveAttribute(
+    "href",
+    "https://wa.me/56988177778",
+  );
+});
+
 test("la página Ranking UP10 muestra el ranking", async ({ page }) => {
   await page.goto("/top10");
   await page.waitForSelector("html[data-hydrated]");

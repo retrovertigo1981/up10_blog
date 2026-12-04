@@ -1,3 +1,5 @@
+import { CONTACT } from "./contact";
+
 export const institutionalPages = {
   nosotros: {
     title: "Nosotros",
@@ -17,7 +19,7 @@ export const institutionalPages = {
   },
   contacto: {
     title: "Contacto",
-    description: "Escríbenos a prensa@up10.cl o por WhatsApp.",
+    description: `Escríbenos a ${CONTACT.email} o al ${CONTACT.whatsappDisplay}.`,
   },
   privacidad: {
     title: "Política de privacidad",
