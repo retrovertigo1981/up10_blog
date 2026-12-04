@@ -104,7 +104,7 @@ export default function Top10({ loaderData }: Route.ComponentProps) {
           <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <p className="font-heading text-wine text-sm uppercase tracking-[0.12em]">/ Ranking</p>
 
-            <h1 className="font-section text-wine mt-3 text-[clamp(2.5rem,5vw,4.5rem)] font-black uppercase leading-none tracking-[-0.01em]">
+            <h1 className="font-heading text-wine mt-3 text-[clamp(2.5rem,5.5vw,5.5rem)] uppercase leading-none">
               RANKING UP10
             </h1>
 

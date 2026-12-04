@@ -26,7 +26,7 @@ export function ProjectBand({ page }: { page: Page }) {
 
           <h2
             id="unplugged-title"
-            className="font-section text-wine mt-3 text-[clamp(2.25rem,4.5vw,3.5rem)] font-black uppercase leading-none tracking-[-0.01em]"
+            className="font-heading text-wine mt-3 text-[clamp(2.5rem,5vw,4rem)] font-normal uppercase leading-none"
           >
             {page.title}
           </h2>

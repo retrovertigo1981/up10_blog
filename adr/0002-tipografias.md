@@ -85,5 +85,18 @@ Ventajas adicionales:
 - `@fontsource-variable/gelasio` para lectura (variable + itálicas).
 - `@fontsource/anton` para secciones y etiquetas.
 - Integral CF en `/public/fonts/integral-cf/` con `@font-face` manual.
-- Tokens: `--font-display`, `--font-heading`, `--font-reading`.
+- Tokens: `--font-display`, `--font-heading`, `--font-reading`, `--font-dek` y `--font-ui`.
 - Titulares en Integral CF **Bold (700)**; botones en 600; Anton en 400.
+
+## Actualización — diciembre 2026
+
+Se mantiene el sistema original de tres roles y se agrega Montserrat con un alcance acotado:
+
+| Uso | Fuente | Nota |
+|---|---|---|
+| Titulares | Integral CF | Sin cambios |
+| Aperturas de sección, etiquetas y subtítulos | Anton | Sin cambios; incluye LO ÚLTIMO, UP10 PLAYLIST y UP10 UNPLUGGED |
+| Bajadas (`dek`) | **Montserrat** | Referencia visual de Billboard; token `--font-dek` |
+| Links del footer | **Montserrat Medium** | Excepción acordada porque el cliente no quería la serif de los artículos ahí; token `--font-ui` |
+
+Montserrat **no** se usa para títulos de sección. Cualquier cambio en ese rol debe discutirse aparte.

@@ -13,7 +13,7 @@ export function ContactCta() {
           </p>
           <h2
             id="conversemos-title"
-            className="font-section mt-3 max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)] font-black uppercase leading-[0.95] tracking-[-0.01em]"
+            className="font-heading mt-3 max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)] uppercase leading-[0.95]"
           >
             Hablemos de tu próximo proyecto
           </h2>

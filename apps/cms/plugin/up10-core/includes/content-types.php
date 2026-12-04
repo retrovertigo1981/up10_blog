@@ -346,8 +346,9 @@ function up10_register_post_types() {
 			'labels'        => array(
 				'name'          => __( 'Marcas', 'up10-core' ),
 				'singular_name' => __( 'Marca', 'up10-core' ),
-				'menu_name'     => __( 'Marcas', 'up10-core' ),
+				'menu_name'     => __( 'Marcas / Logos', 'up10-core' ),
 			),
+			'description'   => __( 'Logos compartidos por la marquesina del home y la sección Nosotros.', 'up10-core' ),
 			'public'        => false,
 			'show_ui'       => true,
 			'show_in_rest'  => true,

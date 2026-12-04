@@ -226,6 +226,22 @@ function up10_brand_custom_column( $column, $post_id ) {
 add_action( 'manage_marca_posts_custom_column', 'up10_brand_custom_column', 10, 2 );
 
 /**
+ * Explica que los logos se comparten entre el home y Nosotros.
+ */
+function up10_brand_shared_notice() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+	if ( ! $screen || 'edit-marca' !== $screen->id ) {
+		return;
+	}
+
+	echo '<div class="notice notice-info"><p>';
+	echo esc_html__( 'Estos logos se usan automáticamente en la marquesina del home y en la sección Nosotros. Agrega, ordena o elimina marcas solo aquí; no hay que duplicarlas en otra parte.', 'up10-core' );
+	echo '</p></div>';
+}
+add_action( 'admin_notices', 'up10_brand_shared_notice' );
+
+/**
  * Permite ordenar el listado de marcas por el campo Orden.
  *
  * @param array $columns Columnas ordenables.

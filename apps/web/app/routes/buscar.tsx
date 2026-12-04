@@ -36,7 +36,7 @@ export default function Buscar({ loaderData }: Route.ComponentProps) {
     <section className="container-up10 py-14 lg:py-20">
       <header className="border-wine/15 border-b pb-8">
         <p className="font-heading text-wine text-sm uppercase tracking-[0.12em]">/ Buscador</p>
-        <h1 className="font-section text-wine mt-3 text-[clamp(2.75rem,6vw,5rem)] font-black uppercase leading-none tracking-[-0.01em]">
+        <h1 className="font-heading text-wine mt-3 text-[clamp(3rem,7vw,6rem)] font-normal uppercase leading-none">
           Buscar
         </h1>
         <p className="text-ink/70 mt-4 max-w-2xl text-lg leading-relaxed">

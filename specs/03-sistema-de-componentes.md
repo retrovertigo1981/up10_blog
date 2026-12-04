@@ -18,7 +18,7 @@ Define las primitivas visuales reutilizables, la cabecera con su menú, el pie y
 | Paleta de cabecera | **Fondo vino `#57000B` con logo blanco** (ver §4.1) |
 | Navegación primaria | 6 ítems visibles en desktop |
 | Ítems secundarios | Menú hamburguesa animado |
-| Tipografías | Integral CF (display), Anton (secciones/etiquetas), Gelasio (texto) |
+| Tipografías | Integral CF (titulares), Anton (secciones/etiquetas), Gelasio (texto), Montserrat (bajadas y links del footer) |
 | Radios | 10 px |
 
 ---

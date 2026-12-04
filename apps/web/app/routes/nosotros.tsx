@@ -154,7 +154,7 @@ export default function NosotrosRoute({ loaderData }: Route.ComponentProps) {
             <div className="mt-6">
               <p className="font-heading text-wine text-sm uppercase tracking-[0.12em]">/ UP10</p>
 
-              <h1 className="font-section text-wine mt-3 text-[clamp(2.4rem,5.5vw,4.25rem)] font-black leading-[1.02] tracking-[-0.01em]">
+              <h1 className="font-heading text-wine mt-3 text-[clamp(2.6rem,6vw,5rem)] font-normal leading-[1.02]">
                 {page.hero.title}
               </h1>
 
@@ -191,7 +191,7 @@ export default function NosotrosRoute({ loaderData }: Route.ComponentProps) {
           </div>
         </section>
 
-        <section className="container-up10 py-14 lg:py-20">
+        <section aria-labelledby="marcas-title" className="container-up10 py-14 lg:py-20">
           <SectionHeading id="marcas-title" eyebrow="/ Marcas">
             Marcas que confían en nosotros
           </SectionHeading>

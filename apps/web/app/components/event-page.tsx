@@ -62,7 +62,7 @@ export function EventPage({ event }: { event: Event }) {
           <header className="mt-6">
             <p className="font-heading text-wine text-sm uppercase tracking-[0.12em]">/ Evento</p>
 
-            <h1 className="font-section text-wine mt-3 text-[clamp(2.25rem,4.5vw,4rem)] font-black leading-[1.03] tracking-[-0.01em]">
+            <h1 className="font-heading text-wine mt-3 text-[clamp(2.4rem,5vw,4.5rem)] font-normal leading-[1.03]">
               {event.title}
             </h1>
 

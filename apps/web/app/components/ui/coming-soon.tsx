@@ -62,7 +62,7 @@ export function ComingSoon({
       <section className={cn("bg-wine text-cream py-16 lg:py-24", className)}>
         <div className="container-up10 flex flex-col items-start gap-5">
           <Badge />
-          <p className="font-section max-w-[20ch] text-[clamp(2.25rem,4.5vw,3.5rem)] font-black uppercase leading-none tracking-[-0.01em]">
+          <p className="font-heading max-w-[18ch] text-[clamp(2.5rem,5vw,4rem)] uppercase leading-none">
             {title}
           </p>
           <p className="text-cream/80 max-w-xl text-base leading-relaxed">{description}</p>

@@ -9,7 +9,7 @@ export function AboutStats({ stats }: { stats: Stat[] }) {
     <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
       {stats.map((stat) => (
         <div key={stat.id} className="bg-wine text-cream rounded-card px-6 py-5">
-          <p className="font-section text-[clamp(2rem,5vw,3rem)] font-black leading-none tracking-[-0.02em]">
+          <p className="font-heading text-[clamp(2rem,5vw,3rem)] leading-none">
             <AnimatedCounter
               value={stat.value}
               prefix={stat.prefix}
@@ -18,7 +18,7 @@ export function AboutStats({ stats }: { stats: Stat[] }) {
               animate={stat.animated ?? true}
             />
           </p>
-          <p className="font-dek text-cream/75 mt-2 text-sm leading-snug">{stat.label}</p>
+          <p className="text-cream/75 mt-2 text-sm leading-snug">{stat.label}</p>
         </div>
       ))}
     </div>

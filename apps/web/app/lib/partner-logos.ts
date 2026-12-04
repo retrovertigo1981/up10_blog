@@ -65,6 +65,16 @@ export function localPartnerLogo(name: string): PartnerLogo | null {
     : null;
 }
 
+/**
+ * Devuelve las marcas del CMS o el catálogo local si la API viene vacía.
+ *
+ * El home y Nosotros deben usar esta misma función para que agregar o eliminar
+ * una marca en el CMS se refleje en ambos lugares.
+ */
+export function resolvePartners(partners: Partner[]): Partner[] {
+  return partners.length > 0 ? partners : FALLBACK_PARTNERS;
+}
+
 /** Catálogo de respaldo para que la sección nunca quede vacía. */
 export const FALLBACK_PARTNERS: Partner[] = [
   "Warner Music Group",

@@ -88,6 +88,15 @@ test("el carrusel del hero navega entre las tres noticias", async ({ page }) => 
   await expect(second).toHaveAttribute("aria-current", "true");
 });
 
+test("los títulos de sección usan Anton", async ({ page }) => {
+  await gotoHome(page);
+
+  const heading = page.getByRole("heading", { name: "LO ÚLTIMO" });
+  const fontFamily = await heading.evaluate((element) => getComputedStyle(element).fontFamily);
+
+  expect(fontFamily).toContain("Anton");
+});
+
 test("la página Nosotros muestra quiénes somos y el CTA de contacto", async ({ page }) => {
   await page.goto("/nosotros");
   await page.waitForSelector("html[data-hydrated]");
@@ -101,6 +110,10 @@ test("la página Nosotros muestra quiénes somos y el CTA de contacto", async ({
     "href",
     "https://wa.me/56988177778",
   );
+
+  const marcas = page.getByRole("region", { name: "Marcas que confían en nosotros" });
+  await expect(marcas.locator('img[alt="Warner Music Group"]')).toBeVisible();
+  await expect(marcas.locator('img[alt="Premios Musa"]')).toBeVisible();
 });
 
 test("la página Ranking UP10 muestra el ranking", async ({ page }) => {

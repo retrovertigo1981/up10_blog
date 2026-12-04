@@ -45,23 +45,13 @@ export default function Styleguide() {
           Tipografía
         </h2>
         <div className="mt-6 space-y-6">
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div>
-              <p className="font-heading text-wine mb-2 text-xs uppercase tracking-[0.12em]">
-                Sección · Montserrat Black (actual)
-              </p>
-              <p className="font-section text-[clamp(2.25rem,4vw,4rem)] font-black uppercase leading-[0.95] tracking-[-0.01em]">
-                Noticias
-              </p>
-            </div>
-            <div>
-              <p className="font-heading text-wine mb-2 text-xs uppercase tracking-[0.12em]">
-                Sección · Anton (anterior)
-              </p>
-              <p className="font-heading text-[clamp(2.25rem,4vw,4rem)] uppercase leading-[0.95]">
-                Noticias
-              </p>
-            </div>
+          <div>
+            <p className="font-heading text-wine mb-2 text-xs uppercase tracking-[0.12em]">
+              Apertura de sección · Anton
+            </p>
+            <p className="font-heading text-[clamp(2.5rem,6vw,5rem)] uppercase leading-[0.95]">
+              Noticias
+            </p>
           </div>
           <p className="font-display text-[2.625rem] leading-[1.05]">
             Titular principal en Integral CF
@@ -79,7 +69,7 @@ export default function Styleguide() {
           </div>
           <p className="max-w-2xl text-xl leading-relaxed">
             Cuerpo de lectura en Gelasio, la alternativa libre más cercana a Georgia. Titulares en
-            Integral CF, secciones en Montserrat Black y etiquetas en Anton.
+            Integral CF, aperturas y etiquetas en Anton, y bajadas en Montserrat.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>

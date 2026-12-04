@@ -9,7 +9,7 @@ export function NewsletterSection() {
 
           <h2
             id="newsletter-title"
-            className="font-section text-wine mt-3 text-[clamp(2.25rem,5vw,4.25rem)] font-black uppercase leading-none tracking-[-0.01em]"
+            className="font-heading text-wine mt-3 text-[clamp(2.5rem,6vw,5rem)] font-normal uppercase leading-none"
           >
             Suscríbete al pulso
           </h2>

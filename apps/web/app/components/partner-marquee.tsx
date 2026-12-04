@@ -3,7 +3,9 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { FALLBACK_PARTNERS, localPartnerLogo } from "~/lib/partner-logos";
+import { resolvePartners } from "~/lib/partner-logos";
+
+import { PartnerLogo } from "./partner-logo";
 
 const ROW_A_SPEED = 34; // px/s
 const ROW_B_SPEED = 24; // px/s
@@ -19,46 +21,6 @@ function splitRows(partners: Partner[]): [Partner[], Partner[]] {
   });
 
   return [first, second];
-}
-
-function PartnerLogo({ partner }: { partner: Partner }) {
-  const remote = partner.logo;
-  const local = remote ? null : localPartnerLogo(partner.name);
-  const src = remote?.src ?? local?.src;
-  const width = remote?.width ?? local?.width ?? 340;
-  const height = remote?.height ?? local?.height ?? 144;
-
-  if (!src) {
-    return (
-      <span className="font-heading text-cream/80 inline-block text-xl uppercase tracking-wide">
-        {partner.name}
-      </span>
-    );
-  }
-
-  const webp = remote?.webp;
-
-  return (
-    <picture>
-      {webp ? (
-        <source
-          type="image/webp"
-          // Usar el WebP completo: el srcset de WordPress incluye un
-          // thumbnail recortado (150x144) que corta los logos anchos.
-          srcSet={webp.src}
-        />
-      ) : null}
-      <img
-        src={src}
-        alt={partner.name}
-        width={width}
-        height={height}
-        loading="lazy"
-        decoding="async"
-        className="h-10 w-[104px] object-contain opacity-80 transition-opacity duration-300 hover:opacity-100 sm:h-12 sm:w-[132px] lg:h-14 lg:w-[156px]"
-      />
-    </picture>
-  );
 }
 
 function MarqueeRow({
@@ -95,7 +57,11 @@ function MarqueeRow({
             aria-hidden={copy > 0 ? true : undefined}
             className="shrink-0 pr-10 sm:pr-14 lg:pr-20"
           >
-            <PartnerLogo partner={partner} />
+            <PartnerLogo
+              partner={partner}
+              imgClassName="h-10 w-[104px] opacity-80 transition-opacity duration-300 hover:opacity-100 sm:h-12 sm:w-[132px] lg:h-14 lg:w-[156px]"
+              nameClassName="text-cream/80 inline-block"
+            />
           </li>
         ))}
       </ul>
@@ -112,7 +78,7 @@ export function PartnerMarquee({ partners }: { partners: Partner[] }) {
   const [inView, setInView] = useState(true);
   const [documentVisible, setDocumentVisible] = useState(true);
 
-  const list = partners.length > 0 ? partners : FALLBACK_PARTNERS;
+  const list = resolvePartners(partners);
   const [rowA, rowB] = useMemo(() => splitRows(list), [list]);
   const listKey = useMemo(
     () => list.map((partner) => `${partner.id}:${partner.name}`).join("|"),
@@ -236,7 +202,7 @@ export function PartnerMarquee({ partners }: { partners: Partner[] }) {
           <p className="font-heading text-cream/75 text-sm uppercase tracking-[0.14em]">/ Marcas</p>
           <h2
             id="partners-title"
-            className="font-section mt-3 text-[clamp(1.5rem,3vw,2.5rem)] font-black uppercase leading-[0.95] tracking-[-0.01em]"
+            className="font-heading mt-3 text-[clamp(1.75rem,3.6vw,3rem)] font-normal uppercase leading-[0.95]"
           >
             Marcas que han confiado en UP10
           </h2>

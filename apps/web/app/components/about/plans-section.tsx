@@ -32,7 +32,7 @@ function PlanImagePlaceholder({ name }: { name: string }) {
   return (
     <div aria-hidden="true" className="bg-wine relative aspect-[4/3] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(250,227,185,0.22),transparent_60%)]" />
-      <span className="font-section text-cream/85 absolute inset-0 flex items-center justify-center px-6 text-center text-2xl font-black uppercase leading-[0.95] tracking-[-0.01em]">
+      <span className="font-heading text-cream/85 absolute inset-0 flex items-center justify-center px-6 text-center text-2xl uppercase leading-none">
         {name}
       </span>
     </div>
@@ -71,7 +71,7 @@ export function PlansSection({ plans, meta }: { plans: Plan[]; meta: PlansMeta }
               )}
 
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-section text-wine text-2xl font-black uppercase leading-none tracking-[-0.01em]">
+                <h3 className="font-heading text-wine text-2xl font-normal uppercase leading-none">
                   {plan.name}
                 </h3>
 
@@ -91,7 +91,7 @@ export function PlansSection({ plans, meta }: { plans: Plan[]; meta: PlansMeta }
                 ) : null}
 
                 {plan.features.length > 0 ? (
-                  <ul className="font-dek text-ink/70 mt-4 space-y-2 text-sm">
+                  <ul className="text-ink/70 mt-4 space-y-2 text-sm">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex gap-2">
                         <span aria-hidden="true" className="text-wine">
@@ -110,7 +110,7 @@ export function PlansSection({ plans, meta }: { plans: Plan[]; meta: PlansMeta }
 
       <div className="bg-wine text-cream rounded-card mt-10 flex flex-col gap-6 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl">
-          <p className="font-section text-2xl font-black uppercase leading-[0.95] tracking-[-0.01em] sm:text-3xl">
+          <p className="font-heading text-2xl uppercase leading-none sm:text-3xl">
             ¿Necesitas una propuesta?
           </p>
           <p className="font-dek text-cream/75 mt-2 text-sm leading-relaxed">
