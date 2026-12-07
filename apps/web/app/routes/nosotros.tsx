@@ -3,7 +3,6 @@ import type { Route } from "./+types/nosotros";
 import { ApiClientError, type Page } from "@up10/api-client";
 
 import { AboutStats } from "~/components/about/about-stats";
-import { ContactCta } from "~/components/about/contact-cta";
 import { PartnerGrid } from "~/components/about/partner-grid";
 import { PlansSection, type PlansMeta } from "~/components/about/plans-section";
 import { ArticleBody } from "~/components/article-body";
@@ -26,7 +25,7 @@ const DEFAULT_ABOUT_PAGE: Page = {
     subtitle: "Más música, menos problemas.",
   },
   html: `
-    <ul>
+    <ul className="font-dek">
       <li>UP10 es un medio de comunicación y revista digital especializada en música.</li>
       <li>También somos productora de eventos y plataforma de creación de contenido sobre artistas y cultura musical.</li>
       <li>Desde 2018 acercamos la música mediante entrevistas, coberturas, experiencias en vivo y contenido informativo y de entretenimiento.</li>
@@ -167,7 +166,7 @@ export default function NosotrosRoute({ loaderData }: Route.ComponentProps) {
           </div>
 
           {page.hero.image ? (
-            <div className="mx-auto mt-10 max-w-5xl">
+            <div className="font-dek mx-auto mt-10 max-w-5xl">
               <Image
                 data={page.hero.image}
                 ratio="16:9"
@@ -178,11 +177,12 @@ export default function NosotrosRoute({ loaderData }: Route.ComponentProps) {
           ) : null}
         </header>
 
-        <section className="container-up10 py-6 lg:py-10">
+        <section className="container-up10 font-dek py-6 lg:py-10">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
             <div className="mx-auto w-full max-w-3xl lg:mx-0">
               <ArticleBody
                 html={page.html}
+                className="font-dek"
                 emptyMessage="El contenido de esta página aún no está disponible."
               />
             </div>
@@ -191,17 +191,26 @@ export default function NosotrosRoute({ loaderData }: Route.ComponentProps) {
           </div>
         </section>
 
-        <section aria-labelledby="marcas-title" className="container-up10 py-14 lg:py-20">
-          <SectionHeading id="marcas-title" eyebrow="/ Marcas">
-            Marcas que confían en nosotros
-          </SectionHeading>
+        <section
+          aria-labelledby="marcas-title"
+          className="bg-wine text-cream font-dek py-14 lg:py-20"
+        >
+          <div className="container-up10">
+            <SectionHeading
+              id="marcas-title"
+              eyebrow="/ Marcas"
+              tone="cream"
+              eyebrowClassName="font-dek tracking-[0.14em]"
+              headingClassName="lg:max-w-none lg:whitespace-nowrap"
+            >
+              Marcas que confían en nosotros
+            </SectionHeading>
 
-          <PartnerGrid partners={partners} className="mt-8" />
+            <PartnerGrid partners={partners} className="mt-10 lg:mt-14" />
+          </div>
         </section>
 
         <PlansSection plans={plans} meta={plansMeta} />
-
-        <ContactCta />
       </article>
     </>
   );

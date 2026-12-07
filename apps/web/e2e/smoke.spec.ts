@@ -105,15 +105,74 @@ test("la página Nosotros muestra quiénes somos y el CTA de contacto", async ({
   await expect(page.getByRole("heading", { name: "Marcas que confían en nosotros" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Planes y servicios" })).toBeVisible();
 
-  await expect(page.getByRole("link", { name: "prensa@up10.cl" }).first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "+56 9 8817 7778" }).first()).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /Solicita la propuesta/ })).toHaveAttribute(
     "href",
-    "https://wa.me/56988177778",
+    "mailto:prensa@up10.cl",
   );
+  await expect(
+    page.getByRole("link", { name: /WhatsApp al \+56 9 8817 7778/ }),
+  ).toHaveAttribute("href", "https://wa.me/56988177778");
 
   const marcas = page.getByRole("region", { name: "Marcas que confían en nosotros" });
   await expect(marcas.locator('img[alt="Warner Music Group"]')).toBeVisible();
   await expect(marcas.locator('img[alt="Premios Musa"]')).toBeVisible();
+});
+
+test("la página Contacto envía una solicitud de propuesta por WhatsApp", async ({ page }) => {
+  await page.goto("/contacto");
+  await page.waitForSelector("html[data-hydrated]");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Hablemos de tu próximo proyecto" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "prensa@up10.cl" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /\+56 9 8817 7778/ }).first()).toHaveAttribute(
+    "href",
+    "https://wa.me/56988177778",
+  );
+
+  await page.getByRole("button", { name: /Continuar/ }).click();
+  await expect(page.getByText("Escribe tu nombre artístico.")).toBeVisible();
+
+  await page.getByLabel("Nombre artístico").fill("La Prueba");
+  await page.getByRole("radio", { name: "Artista" }).check({ force: true });
+  await page.getByRole("button", { name: /Continuar/ }).click();
+
+  await page
+    .getByLabel("Breve descripción")
+    .fill("Proyecto musical de prueba con una descripción suficientemente larga.");
+  await page.getByLabel("Titular de la noticia").fill("Nuevo single de prueba");
+  await page.getByLabel("Link de tu música").fill("open.spotify.com/track/abc");
+  await page.getByLabel("Fotografías y/o videos").fill("drive.google.com/drive/folders/abc");
+  await page.getByRole("radio", { name: "Solo en UP10" }).check({ force: true });
+  await page.getByRole("button", { name: /Continuar/ }).click();
+
+  const future = new Date();
+  future.setDate(future.getDate() + 30);
+  const date = [
+    future.getFullYear(),
+    String(future.getMonth() + 1).padStart(2, "0"),
+    String(future.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  await page.getByLabel(/Fecha ideal de publicación/).fill(date);
+  await page.getByLabel(/Acepto el tratamiento/).check({ force: true });
+
+  await page
+    .context()
+    .route("https://wa.me/**", (route) =>
+      route.fulfill({ status: 200, contentType: "text/html", body: "<html>ok</html>" }),
+    );
+
+  const popupPromise = page.waitForEvent("popup");
+  await page.getByRole("button", { name: /Enviar por WhatsApp/ }).click();
+  const popup = await popupPromise;
+
+  await expect.poll(() => popup.url()).toContain("https://wa.me/56988177778");
+  expect(decodeURIComponent(popup.url())).toContain("Nombre artístico: La Prueba");
+  expect(decodeURIComponent(popup.url())).toContain("Servicio: Artista");
+
+  await expect(page.getByText("Revisa WhatsApp")).toBeVisible();
 });
 
 test("la página Ranking UP10 muestra el ranking", async ({ page }) => {

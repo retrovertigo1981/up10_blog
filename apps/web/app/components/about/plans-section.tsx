@@ -1,4 +1,5 @@
 import type { Plan } from "@up10/api-client";
+import { SiWhatsapp } from "@icons-pack/react-simple-icons";
 
 import { SectionHeading } from "~/components/ui/section-heading";
 import { Image } from "~/components/ui/image";
@@ -129,9 +130,11 @@ export function PlansSection({ plans, meta }: { plans: Plan[]; meta: PlansMeta }
             href={CONTACT.whatsappHref}
             target="_blank"
             rel="noreferrer noopener"
-            className="border-cream/40 text-cream rounded-button font-display hover:bg-cream/10 inline-flex min-h-11 items-center border px-5 text-[12px] font-semibold uppercase tracking-[0.08em] transition-colors"
+            aria-label={`Escríbenos por WhatsApp al ${CONTACT.whatsappDisplay}`}
+            title="WhatsApp"
+            className="bg-cream text-wine hover:bg-cream/90 inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors"
           >
-            WhatsApp
+            <SiWhatsapp size={20} aria-hidden="true" />
           </a>
         </div>
       </div>

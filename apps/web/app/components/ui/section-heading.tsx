@@ -10,6 +10,8 @@ export function SectionHeading({
   id,
   className,
   tone = "wine",
+  eyebrowClassName,
+  headingClassName,
 }: {
   children: ReactNode;
   eyebrow?: string;
@@ -17,6 +19,8 @@ export function SectionHeading({
   id?: string;
   className?: string;
   tone?: "wine" | "cream";
+  eyebrowClassName?: string;
+  headingClassName?: string;
 }) {
   return (
     <div data-reveal className={cn("flex items-end justify-between gap-6", className)}>
@@ -26,6 +30,7 @@ export function SectionHeading({
             className={cn(
               "font-heading mb-2 text-sm uppercase tracking-[0.12em]",
               tone === "wine" ? "text-wine" : "text-cream/80",
+              eyebrowClassName,
             )}
           >
             {eyebrow}
@@ -36,6 +41,7 @@ export function SectionHeading({
           className={cn(
             "font-heading max-w-[14ch] text-[clamp(2.5rem,6vw,5rem)] font-normal uppercase leading-[0.95]",
             tone === "wine" ? "text-wine" : "text-cream",
+            headingClassName,
           )}
         >
           {children}

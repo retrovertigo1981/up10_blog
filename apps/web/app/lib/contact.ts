@@ -8,6 +8,7 @@
 export const CONTACT = {
   email: "prensa@up10.cl",
   emailHref: "mailto:prensa@up10.cl",
+  whatsappNumber: "56988177778",
   whatsappDisplay: "+56 9 8817 7778",
   whatsappHref: "https://wa.me/56988177778",
 } as const;

@@ -17,7 +17,7 @@ export default [
   page("podcast", "page-podcast"),
   page("awards", "page-awards"),
   route("buscar", "routes/buscar.tsx"),
-  page("contacto", "page-contacto"),
+  route("contacto", "routes/contacto.tsx"),
   page("privacidad", "page-privacidad"),
   page("terminos", "page-terminos"),
 

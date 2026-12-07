@@ -477,8 +477,7 @@ export const mockPlansMeta = {
   plansPublic: false,
   showPrices: false,
   plansTitle: "Planes y servicios",
-  plansIntro:
-    "Trabajamos con artistas, sellos y marcas. Cuéntanos qué necesitas y armamos una propuesta a tu medida.",
+  plansIntro: "Trabajamos con artistas, sellos y marcas.",
   plansCtaLabel: "Solicita la propuesta",
   plansCtaUrl: "mailto:prensa@up10.cl",
 };
