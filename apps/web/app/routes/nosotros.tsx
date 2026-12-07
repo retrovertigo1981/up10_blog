@@ -196,15 +196,17 @@ export default function NosotrosRoute({ loaderData }: Route.ComponentProps) {
           className="bg-wine text-cream font-dek py-14 lg:py-20"
         >
           <div className="container-up10">
-            <SectionHeading
-              id="marcas-title"
-              eyebrow="/ Marcas"
-              tone="cream"
-              eyebrowClassName="font-dek tracking-[0.14em]"
-              headingClassName="lg:max-w-none lg:whitespace-nowrap"
-            >
-              Marcas que confían en nosotros
-            </SectionHeading>
+            <div className="w-full lg:flex lg:justify-center">
+              <SectionHeading
+                id="marcas-title"
+                eyebrow="/ Marcas"
+                tone="cream"
+                eyebrowClassName="font-dek tracking-[0.14em] lg:text-center lg:pb-4"
+                headingClassName="mx-auto lg:max-w-none lg:whitespace-nowrap"
+              >
+                Marcas que confían en nosotros
+              </SectionHeading>
+            </div>
 
             <PartnerGrid partners={partners} className="mt-10 lg:mt-14" />
           </div>
