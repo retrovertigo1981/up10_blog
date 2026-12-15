@@ -96,8 +96,10 @@ if ( false === strpos( $page, 'https://up10.cl' ) ) {
 
 $events = array(
 	'unsubscribed' => 'unsubscribed',
+	'unsubscribe'  => 'unsubscribed',
 	'hard_bounce'  => 'bounced',
 	'spam'         => 'complained',
+	'complaint'    => 'complained',
 	'delivered'    => '',
 	'open'         => '',
 );

@@ -94,8 +94,10 @@ function up10_subscribers_now() {
 function up10_subscribers_status_for_event( $event ) {
 	$map = array(
 		'unsubscribed' => 'unsubscribed',
+		'unsubscribe'  => 'unsubscribed',
 		'hard_bounce'  => 'bounced',
 		'spam'         => 'complained',
+		'complaint'    => 'complained',
 	);
 
 	return $map[ (string) $event ] ?? '';
