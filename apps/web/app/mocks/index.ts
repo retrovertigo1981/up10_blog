@@ -8,6 +8,8 @@ import type {
   Page,
   Partner,
   Plan,
+  PodcastEpisode,
+  PodcastEpisodeSummary,
   Post,
   PostSummary,
   Seo,
@@ -229,6 +231,116 @@ export const mockPosts: Post[] = posts.map((post) => ({
   updatedAt: post.publishedAt,
 }));
 
+export const mockPodcastEpisodes: PodcastEpisode[] = [
+  {
+    id: 101,
+    slug: "como-se-construye-una-escena-productores-sellos-y-autogestion",
+    title: "Cómo se construye una escena: productores, sellos y autogestión",
+    dek: "Conversamos sobre los engranajes que sostienen la música chilena cuando no hay una gran industria detrás.",
+    episodeNumber: 3,
+    season: 1,
+    publishedAt: "2026-12-10T15:00:00.000Z",
+    duration: "48:20",
+    durationSeconds: 2900,
+    durationIso: "PT48M20S",
+    thumbnail: standard[0]!,
+    video: { provider: "youtube", id: "M7lc1UVf-VE" },
+    guests: [
+      {
+        name: "Camila Rojas",
+        role: "Periodista musical",
+        bio: "Cubre la escena local y los festivales del sur de Chile.",
+        image: authors[1]!.avatar,
+        url: "https://example.com/camila-rojas",
+      },
+      {
+        name: "Ignacio Fuentes",
+        role: "Productor y crítico",
+        bio: "Trabaja entre la producción independiente y la industria.",
+        image: authors[2]!.avatar,
+      },
+    ],
+    descriptionHtml:
+      "<p>En este episodio hablamos de cómo se arma una escena musical independiente: desde la primera maqueta hasta la gira, pasando por la gestión de derechos, la prensa y las redes.</p><h2>Lo que conversamos</h2><p>También revisamos el rol de los sellos pequeños, las productoras y los espacios de conciertos que sostienen la escena.</p>",
+    related: posts.slice(0, 3),
+    seo: {
+      ...seo("Cómo se construye una escena"),
+      description:
+        "Conversamos sobre productores, sellos y autogestión en la música chilena en un nuevo episodio de UP10 Podcast.",
+    },
+    updatedAt: "2026-12-10T15:00:00.000Z",
+    source: "manual",
+  },
+  {
+    id: 102,
+    slug: "el-arte-de-la-portada-diseno-grafico-y-musica",
+    title: "El arte de la portada: diseño gráfico y música",
+    dek: "El diseño de portadas define la identidad visual de un disco antes de que suene la primera canción.",
+    episodeNumber: 2,
+    season: 1,
+    publishedAt: "2026-11-26T15:00:00.000Z",
+    duration: "37:45",
+    durationSeconds: 2265,
+    durationIso: "PT37M45S",
+    thumbnail: standard[1]!,
+    video: { provider: "youtube", id: "M7lc1UVf-VE" },
+    guests: [
+      {
+        name: "Camila Rojas",
+        role: "Periodista musical",
+        image: authors[1]!.avatar,
+      },
+    ],
+    descriptionHtml:
+      "<p>Una conversación sobre portadas, tipografías y la relación entre diseño gráfico y música.</p><p>Revisamos discos recientes de la escena chilena y el proceso de trabajo detrás de sus imágenes.</p>",
+    related: posts.slice(1, 4),
+    seo: seo("El arte de la portada"),
+    updatedAt: "2026-11-26T15:00:00.000Z",
+    source: "manual",
+  },
+  {
+    id: 103,
+    slug: "primer-episodio-conversaciones-sobre-musica-y-cultura",
+    title: "Primer episodio: conversaciones sobre música y cultura",
+    dek: "Estrenamos UP10 Podcast con una conversación sobre lo que viene para la música y la cultura.",
+    episodeNumber: 1,
+    season: 1,
+    publishedAt: "2026-11-12T15:00:00.000Z",
+    duration: "42:10",
+    durationSeconds: 2530,
+    durationIso: "PT42M10S",
+    thumbnail: standard[2]!,
+    video: { provider: "youtube", id: "M7lc1UVf-VE" },
+    guests: [],
+    descriptionHtml:
+      "<p>Primer capítulo de UP10 Podcast, el espacio de conversación de la revista UP10.</p>",
+    related: posts.slice(2, 5),
+    seo: seo("Primer episodio de UP10 Podcast"),
+    updatedAt: "2026-11-12T15:00:00.000Z",
+    source: "manual",
+  },
+];
+
+export const mockPodcastSummaries: PodcastEpisodeSummary[] = mockPodcastEpisodes.map((episode) => ({
+  id: episode.id,
+  slug: episode.slug,
+  title: episode.title,
+  dek: episode.dek,
+  episodeNumber: episode.episodeNumber,
+  season: episode.season,
+  publishedAt: episode.publishedAt,
+  duration: episode.duration,
+  durationSeconds: episode.durationSeconds,
+  durationIso: episode.durationIso,
+  thumbnail: episode.thumbnail,
+  video: episode.video,
+  guests: episode.guests.map((guest) => ({
+    name: guest.name,
+    ...(guest.role ? { role: guest.role } : {}),
+  })),
+  source: episode.source,
+}));
+
 const interviews = posts.filter((post) => post.tipo === "entrevista").slice(0, 3);
 
 const top10Seed: {
@@ -407,10 +519,15 @@ const podcast: Page = {
   title: "UP10 Podcast",
   hero: {
     title: "UP10 Podcast",
-    subtitle: "Conversaciones sobre música, creatividad e industria.",
+    subtitle:
+      "Conversaciones sobre música, creatividad, cultura e industria con quienes hacen que la escena suene.",
   },
-  html: html("Próximamente"),
-  seo: seo("UP10 Podcast"),
+  html: "",
+  seo: {
+    ...seo("UP10 Podcast"),
+    description:
+      "Conversaciones sobre música, creatividad, cultura e industria. Todos los episodios de UP10 Podcast.",
+  },
 };
 
 const awards: Page = {
@@ -537,6 +654,7 @@ export const mockHome: HomePayload = {
   partners,
   unplugged,
   projects: [podcast, awards],
+  latestPodcastEpisode: mockPodcastSummaries[0] ?? null,
 };
 
 export const mockCategories = categories;

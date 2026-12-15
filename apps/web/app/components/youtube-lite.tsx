@@ -1,7 +1,16 @@
+import type { Image as ImageData } from "@up10/api-client";
 import { Play } from "lucide-react";
 import { useState } from "react";
 
-export function YouTubeLite({ id, title }: { id: string; title: string }) {
+export function YouTubeLite({
+  id,
+  title,
+  poster,
+}: {
+  id: string;
+  title: string;
+  poster?: ImageData | null;
+}) {
   const [playing, setPlaying] = useState(false);
 
   if (playing) {
@@ -26,7 +35,7 @@ export function YouTubeLite({ id, title }: { id: string; title: string }) {
       className="rounded-card group relative aspect-video w-full overflow-hidden bg-black"
     >
       <img
-        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        src={poster?.src ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
         alt=""
         loading="lazy"
         className="h-full w-full object-cover opacity-80 transition-opacity duration-300 group-hover:opacity-100"

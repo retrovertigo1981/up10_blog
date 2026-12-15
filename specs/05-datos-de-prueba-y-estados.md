@@ -122,7 +122,7 @@ Reglas:
 | Entrevistas | Skeleton 3 tarjetas | Ocultar | Ocultar |
 | Instagram | Skeleton 10 piezas | `ComingSoon inline` con CTA | `ComingSoon inline` |
 | Unplugged | Skeleton banda | `ComingSoon band` | Ocultar |
-| Podcast/Awards | Skeleton 2 tarjetas | Siempre `ComingSoon card` | No aplica |
+| Podcast/Awards | Skeleton 2 tarjetas | Podcast: galería + modal; sin episodios, `ComingSoon card`. Awards: `ComingSoon card` | No aplica |
 | Marcas | Skeleton marquesina | Ocultar | Ocultar |
 | Newsletter | Sin skeleton | Siempre visible | Error del formulario |
 
@@ -141,7 +141,7 @@ Para que la navegación no lleve a 404 durante el desarrollo:
 | `/top10` | Ranking con fixtures |
 | `/nosotros` | `ComingSoon band` |
 | `/unplugged` | `ComingSoon band` |
-| `/podcast` | `ComingSoon card` |
+| `/podcast` | Galería de episodios + modal + página `/podcast/:slug` (vacío: `ComingSoon card`) |
 | `/awards` | `ComingSoon card` |
 | `/buscar` | Input deshabilitado + copy |
 | `/contacto` | Enlaces a correo y WhatsApp |

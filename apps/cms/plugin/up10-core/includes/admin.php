@@ -349,6 +349,98 @@ function up10_publish_checklist_meta_box( $post ) {
 }
 
 /**
+ * Columnas útiles del listado de episodios de podcast.
+ *
+ * @param array $columns Columnas.
+ * @return array
+ */
+function up10_podcast_columns( $columns ) {
+	$new = array();
+
+	foreach ( $columns as $key => $label ) {
+		$new[ $key ] = $label;
+
+		if ( 'title' === $key ) {
+			$new['up10_podcast_thumb']    = __( 'Miniatura', 'up10-core' );
+			$new['up10_podcast_episode']  = __( 'Episodio', 'up10-core' );
+			$new['up10_podcast_duration'] = __( 'Duración', 'up10-core' );
+			$new['up10_podcast_youtube']  = __( 'YouTube', 'up10-core' );
+		}
+	}
+
+	return $new;
+}
+add_filter( 'manage_podcast_episode_posts_columns', 'up10_podcast_columns' );
+
+/**
+ * Pinta las columnas de podcast.
+ *
+ * @param string $column  Columna.
+ * @param int    $post_id ID del post.
+ */
+function up10_podcast_custom_column( $column, $post_id ) {
+	if ( 'podcast_episode' !== get_post_type( $post_id ) ) {
+		return;
+	}
+
+	switch ( $column ) {
+		case 'up10_podcast_thumb':
+			if ( has_post_thumbnail( $post_id ) ) {
+				echo get_the_post_thumbnail(
+					$post_id,
+					array( 80, 45 ),
+					array(
+						'style' => 'width:80px;height:45px;object-fit:cover;border-radius:4px;',
+					)
+				);
+			} else {
+				echo '<span style="color:#646970">' . esc_html__( 'YouTube', 'up10-core' ) . '</span>';
+			}
+			break;
+
+		case 'up10_podcast_episode':
+			$number = up10_field( 'episode_number', $post_id, '' );
+			$season = up10_field( 'season', $post_id, '' );
+			$parts  = array();
+
+			if ( '' !== $number && null !== $number ) {
+				$parts[] = 'EP. ' . (int) $number;
+			}
+
+			if ( '' !== $season && null !== $season ) {
+				$parts[] = 'T' . (int) $season;
+			}
+
+			echo $parts ? esc_html( implode( ' · ', $parts ) ) : '—';
+			break;
+
+		case 'up10_podcast_duration':
+			$duration = trim( (string) up10_field( 'duration', $post_id, '' ) );
+			echo '' !== $duration ? esc_html( $duration ) : '—';
+			break;
+
+		case 'up10_podcast_youtube':
+			$video_id = up10_youtube_video_id( up10_field( 'video_url', $post_id, '' ) );
+
+			if ( '' === $video_id ) {
+				$video_id = up10_youtube_video_id( (string) get_post_meta( $post_id, 'youtube_video_id', true ) );
+			}
+
+			if ( '' !== $video_id ) {
+				printf(
+					'<a href="%1$s" target="_blank" rel="noreferrer noopener"><code>%2$s</code></a>',
+					esc_url( 'https://www.youtube.com/watch?v=' . $video_id ),
+					esc_html( $video_id )
+				);
+			} else {
+				echo '<span style="color:#b32d2e;font-weight:600">' . esc_html__( 'Falta', 'up10-core' ) . '</span>';
+			}
+			break;
+	}
+}
+add_action( 'manage_podcast_episode_posts_custom_column', 'up10_podcast_custom_column', 10, 2 );
+
+/**
  * Encola el script del editor de bloques.
  */
 function up10_enqueue_editor_assets() {

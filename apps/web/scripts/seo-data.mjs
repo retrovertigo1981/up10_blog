@@ -40,6 +40,14 @@ const MOCK_POSTS = [
   },
 ];
 
+const MOCK_PODCAST = [
+  {
+    slug: "como-se-construye-una-escena-productores-sellos-y-autogestion",
+    title: "Cómo se construye una escena: productores, sellos y autogestión",
+    publishedAt: "2026-12-10T15:00:00.000Z",
+  },
+];
+
 export const INSTITUTIONAL_PATHS = [
   "nosotros",
   "unplugged",
@@ -86,21 +94,33 @@ async function getPage(slug) {
   }
 }
 
+async function getPodcastEpisodes() {
+  try {
+    const payload = await getJson("/podcast?perPage=100");
+    return payload.data ?? [];
+  } catch {
+    // Si el plugin aún no expone /podcast, el build sigue con las rutas base.
+    return [];
+  }
+}
+
 export async function getSeoData() {
   if (USE_MOCKS) {
     return {
       posts: MOCK_POSTS,
       categories: MOCK_CATEGORY_SLUGS.map((slug, index) => ({ id: index + 1, slug })),
       events: [],
+      podcast: MOCK_PODCAST,
       pages: [],
       siteUrl: SITE_URL,
     };
   }
 
-  const [posts, categories, events, pages] = await Promise.all([
+  const [posts, categories, events, podcast, pages] = await Promise.all([
     getAllPosts(),
     getJson("/categories"),
     getJson("/events?scope=all"),
+    getPodcastEpisodes(),
     Promise.all(INSTITUTIONAL_PATHS.map(getPage)),
   ]);
 
@@ -108,12 +128,19 @@ export async function getSeoData() {
     posts,
     categories: categories.data ?? [],
     events: events.data ?? [],
+    podcast,
     pages: pages.filter(Boolean),
     siteUrl: SITE_URL,
   };
 }
 
 export function getPrerenderPaths(data) {
+  const podcastPaths =
+    data.podcast.length > 0
+      ? data.podcast.map((episode) => `/podcast/${episode.slug}`)
+      : // Ruta de relleno: mantiene prerenderizable la ruta dinámica aunque aún no haya episodios.
+        ["/podcast/sin-episodios"];
+
   const paths = [
     "/",
     "/noticias",
@@ -124,6 +151,7 @@ export function getPrerenderPaths(data) {
     ...INSTITUTIONAL_PATHS.map((slug) => `/${slug}`),
     ...data.categories.map((category) => `/categoria/${category.slug}`),
     ...data.posts.map((post) => `/noticias/${post.slug}`),
+    ...podcastPaths,
     // Los detalles de evento se agregan cuando existan eventos y su loader.
   ];
 

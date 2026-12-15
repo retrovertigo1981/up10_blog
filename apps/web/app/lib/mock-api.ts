@@ -1,6 +1,15 @@
 import { ApiClientError, type ApiClient, type PostListQuery } from "@up10/api-client";
 
-import { mockCategories, mockHome, mockPages, mockPlans, mockPlansMeta, mockPosts } from "../mocks";
+import {
+  mockCategories,
+  mockHome,
+  mockPages,
+  mockPlans,
+  mockPlansMeta,
+  mockPodcastEpisodes,
+  mockPodcastSummaries,
+  mockPosts,
+} from "../mocks";
 
 /**
  * Implementación de la API sobre fixtures locales.
@@ -69,6 +78,36 @@ export function createMockApi(): ApiClient {
           status: 404,
         });
       return { data: { ...event, lineup: [], descriptionHtml: "", seo: mockPages.podcast.seo } };
+    },
+
+    podcast: async (query = {}) => {
+      const perPage = query.perPage ?? 24;
+      const page = query.page ?? 1;
+      const start = (page - 1) * perPage;
+      const data = mockPodcastSummaries.slice(start, start + perPage);
+
+      return {
+        data,
+        meta: {
+          pagination: {
+            page,
+            perPage,
+            total: mockPodcastSummaries.length,
+            totalPages: Math.max(1, Math.ceil(mockPodcastSummaries.length / perPage)),
+          },
+        },
+      };
+    },
+
+    podcastEpisode: async (slug: string) => {
+      const episode = mockPodcastEpisodes.find((item) => item.slug === slug);
+      if (!episode)
+        throw new ApiClientError({
+          code: "not_found",
+          message: "Episodio no encontrado",
+          status: 404,
+        });
+      return { data: episode };
     },
 
     top10: async () => ({

@@ -95,6 +95,26 @@ function up10_register_rest_routes() {
 
 	register_rest_route(
 		'up10/v1',
+		'/podcast',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'up10_rest_podcast',
+			'permission_callback' => '__return_true',
+		)
+	);
+
+	register_rest_route(
+		'up10/v1',
+		'/podcast/(?P<slug>[a-z0-9-]+)',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'up10_rest_podcast_episode',
+			'permission_callback' => '__return_true',
+		)
+	);
+
+	register_rest_route(
+		'up10/v1',
 		'/top10',
 		array(
 			'methods'             => 'GET',
@@ -412,20 +432,51 @@ function up10_rest_home() {
 		}
 	}
 
+	$latest_podcast = up10_get_latest_podcast_episode();
+
 	return up10_rest_response(
 		array(
-			'hero'       => $hero,
-			'latest'     => $latest,
-			'interviews' => up10_serialize_post_list( $interview_posts ),
-			'events'     => up10_serialize_events( $events ),
-			'top10'      => up10_serialize_tracks( $top10_posts ),
-			'instagram'  => up10_serialize_instagram(),
-			'stats'      => array_values( array_map( 'up10_serialize_stat', $stat_posts ) ),
-			'partners'   => array_values( array_map( 'up10_serialize_partner', $partner_posts ) ),
-			'unplugged'  => $unplugged ? up10_serialize_page( $unplugged ) : null,
-			'projects'   => $projects,
+			'hero'                 => $hero,
+			'latest'               => $latest,
+			'interviews'           => up10_serialize_post_list( $interview_posts ),
+			'events'               => up10_serialize_events( $events ),
+			'top10'                => up10_serialize_tracks( $top10_posts ),
+			'instagram'            => up10_serialize_instagram(),
+			'stats'                => array_values( array_map( 'up10_serialize_stat', $stat_posts ) ),
+			'partners'             => array_values( array_map( 'up10_serialize_partner', $partner_posts ) ),
+			'unplugged'            => $unplugged ? up10_serialize_page( $unplugged ) : null,
+			'projects'             => $projects,
+			'latestPodcastEpisode' => $latest_podcast,
 		)
 	);
+}
+
+/**
+ * Devuelve el resumen del último episodio público de podcast.
+ *
+ * @return array|null
+ */
+function up10_get_latest_podcast_episode() {
+	$posts = get_posts(
+		array(
+			'post_type'      => 'podcast_episode',
+			'post_status'    => 'publish',
+			'posts_per_page' => 5,
+			'no_found_rows'  => true,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+
+	foreach ( $posts as $post ) {
+		$episode = up10_serialize_podcast_episode_summary( $post );
+
+		if ( $episode ) {
+			return $episode;
+		}
+	}
+
+	return null;
 }
 
 /**
@@ -845,6 +896,64 @@ function up10_rest_event( $request ) {
 	);
 
 	return up10_rest_response( $event );
+}
+
+/**
+ * Episodios de podcast publicados, del más reciente al más antiguo.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response
+ */
+function up10_rest_podcast( $request ) {
+	$page     = max( 1, (int) $request->get_param( 'page' ) );
+	$per_page = min( 100, max( 1, (int) ( $request->get_param( 'perPage' ) ?: 24 ) ) );
+
+	$query = new WP_Query(
+		array(
+			'post_type'      => 'podcast_episode',
+			'post_status'    => 'publish',
+			'paged'          => $page,
+			'posts_per_page' => $per_page,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+
+	return up10_rest_response(
+		up10_serialize_podcast_episodes( $query->posts ),
+		200,
+		array(
+			'pagination' => array(
+				'page'       => $page,
+				'perPage'    => $per_page,
+				'total'      => (int) $query->found_posts,
+				'totalPages' => max( 1, (int) $query->max_num_pages ),
+			),
+		)
+	);
+}
+
+/**
+ * Episodio de podcast por slug.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response
+ */
+function up10_rest_podcast_episode( $request ) {
+	$slug = sanitize_title( $request->get_param( 'slug' ) );
+	$post = get_page_by_path( $slug, OBJECT, 'podcast_episode' );
+
+	if ( ! $post || 'publish' !== $post->post_status ) {
+		return new WP_REST_Response( array( 'error' => array( 'code' => 'not_found', 'message' => __( 'Episodio no encontrado.', 'up10-core' ) ) ), 404 );
+	}
+
+	$episode = up10_serialize_podcast_episode( $post );
+
+	if ( ! $episode ) {
+		return new WP_REST_Response( array( 'error' => array( 'code' => 'missing_video', 'message' => __( 'El episodio no tiene un video de YouTube válido.', 'up10-core' ) ) ), 500 );
+	}
+
+	return up10_rest_response( $episode );
 }
 
 /**

@@ -130,7 +130,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </div>
       </div>
 
-      <ProjectCards projects={home.projects} />
+      <ProjectCards
+        projects={home.projects}
+        latestPodcastEpisode={home.latestPodcastEpisode ?? null}
+      />
 
       <PartnerMarquee partners={home.partners} />
 

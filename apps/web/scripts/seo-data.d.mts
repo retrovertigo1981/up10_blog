@@ -19,6 +19,12 @@ export type SeoEvent = {
   date: string;
 };
 
+export type SeoPodcastEpisode = {
+  slug: string;
+  title: string;
+  publishedAt: string;
+};
+
 export type SeoPage = {
   slug: string;
   title: string;
@@ -28,6 +34,7 @@ export type SeoData = {
   posts: SeoPost[];
   categories: SeoCategory[];
   events: SeoEvent[];
+  podcast: SeoPodcastEpisode[];
   pages: SeoPage[];
   siteUrl: string;
 };

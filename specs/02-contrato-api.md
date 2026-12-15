@@ -102,7 +102,8 @@ Devuelve todo lo necesario para la portada en **una sola petición**. Existe par
     "stats": [],
     "partners": [],
     "unplugged": {},
-    "projects": []
+    "projects": [],
+    "latestPodcastEpisode": null
   }
 }
 ```
@@ -119,6 +120,7 @@ Devuelve todo lo necesario para la portada en **una sola petición**. Existe par
 | `partners`   | Marcas                                    | 10                   |
 | `unplugged`  | Página + última sesión                    | 1                    |
 | `projects`   | Podcast y Awards                          | 2                    |
+| `latestPodcastEpisode` | Último episodio de podcast (`PodcastEpisodeSummary`) o `null` | 1 |
 
 Regla: `latest` sale de la consulta ordenada por fecha. `hero` toma primero la noticia con `isBreaking` activa más reciente, si existe, y completa con las más recientes hasta 3. Sin última hora, son las 3 más recientes. Si hay menos de 3 artículos, devuelve los disponibles. El bento excluye las que ya están en el hero.
 
@@ -235,7 +237,57 @@ type EventSummary = {
 
 `EventSummary` + `lineup: { name, url? }[]`, `descriptionHtml`, `seo`.
 
-### 2.7 `GET /top10`
+### 2.7 `GET /podcast`
+
+| Parámetro | Tipo | Default | Descripción |
+| --------- | ---- | ------- | ----------- |
+| `page`    | int  | 1       | Página      |
+| `perPage` | int  | 24      | Máx. 100    |
+
+Devuelve episodios publicados con video de YouTube válido, ordenados por fecha descendente, y `meta.pagination`.
+
+```ts
+type PodcastGuest = {
+  name: string;
+  role?: string;
+  bio?: string;
+  image?: Image | null;
+  url?: string;
+};
+
+type PodcastEpisodeSummary = {
+  id: number;
+  slug: string;
+  title: string;
+  dek: string;
+  episodeNumber: number | null;
+  season: number | null;
+  publishedAt: string;
+  duration: string;
+  durationSeconds: number | null;
+  durationIso: string;
+  thumbnail: Image;
+  video: { provider: "youtube"; id: string };
+  guests: PodcastGuest[];
+  source: "manual" | "youtube";
+};
+```
+
+### 2.8 `GET /podcast/{slug}`
+
+```ts
+type PodcastEpisode = PodcastEpisodeSummary & {
+  descriptionHtml: string;
+  guests: PodcastGuest[];
+  related: PostSummary[];
+  seo: Seo;
+  updatedAt: string;
+};
+```
+
+`404 not_found` si no existe o no está publicado. `500 missing_video` si el episodio no tiene un video de YouTube válido. La imagen de `thumbnail` usa la destacada o el thumbnail de YouTube como respaldo.
+
+### 2.9 `GET /top10`
 
 ```json
 {
@@ -273,7 +325,7 @@ type EventSummary = {
 - El embed de la playlist se maqueta en la portada; `/top10` devuelve la lista propia.
 - El ID correcto es `3Iq8oHfADX6oHPi8jYs4vH`. El del brief devuelve 404.
 
-### 2.8 `GET /partners`
+### 2.10 `GET /partners`
 
 ```json
 {
@@ -281,7 +333,7 @@ type EventSummary = {
 }
 ```
 
-### 2.9 `GET /pages/{slug}`
+### 2.11 `GET /pages/{slug}`
 
 ```ts
 type Page = {
@@ -293,7 +345,7 @@ type Page = {
 };
 ```
 
-### 2.10 `GET /search`
+### 2.12 `GET /search`
 
 | Parámetro | Tipo   | Regla                          |
 | --------- | ------ | ------------------------------ |
@@ -305,7 +357,7 @@ Busca en título, extracto, `dek` y etiquetas. Devuelve `PostSummary[]` con `met
 
 `400` si `q` tiene menos de 3 caracteres.
 
-### 2.11 `GET /preview`
+### 2.13 `GET /preview`
 
 | Parámetro | Tipo   | Regla                         |
 | --------- | ------ | ----------------------------- |
@@ -314,7 +366,7 @@ Busca en título, extracto, `dek` y etiquetas. Devuelve `PostSummary[]` con `met
 
 Devuelve un `Post` en borrador. Requiere el secreto compartido entre WordPress y GitHub Actions.
 
-### 2.12 `GET /instagram`
+### 2.14 `GET /instagram`
 
 Devuelve hasta 10 publicaciones reales de Instagram o el contenido curado como fallback.
 
@@ -385,7 +437,8 @@ No se revela si el correo ya existía (evita enumeración).
 | Recurso                 | `Cache-Control`                                                |
 | ----------------------- | -------------------------------------------------------------- |
 | `GET /home`             | `public, max-age=60, s-maxage=300, stale-while-revalidate=600` |
-| `GET /posts`, `/events` | `public, max-age=60, s-maxage=300`                             |
+| `GET /posts`, `/events`, `/podcast` | `public, max-age=60, s-maxage=300`                  |
+| `GET /podcast/{slug}`   | `public, max-age=60`                                           |
 | `GET /posts/{slug}`     | `public, max-age=120, s-maxage=600`                            |
 | `GET /top10`            | `public, max-age=60, s-maxage=300`                             |
 | `GET /instagram`        | `public, max-age=300`                                          |

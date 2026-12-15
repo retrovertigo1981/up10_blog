@@ -510,3 +510,265 @@ function up10_serialize_page( $post ) {
 		),
 	);
 }
+
+/**
+ * Serializa los invitados de un episodio.
+ *
+ * En el resumen solo se envían nombre y rol; en el detalle se agregan bio,
+ * foto y link.
+ *
+ * @param WP_Post $post Post.
+ * @param bool    $full Si incluye los campos completos.
+ * @return array
+ */
+function up10_serialize_podcast_guests( $post, $full = true ) {
+	$rows = up10_field( 'guests', $post->ID, array() );
+
+	if ( ! is_array( $rows ) ) {
+		return array();
+	}
+
+	$guests = array();
+
+	foreach ( $rows as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+
+		$name = trim( wp_strip_all_tags( (string) ( $row['name'] ?? '' ) ) );
+
+		if ( '' === $name ) {
+			continue;
+		}
+
+		$guest = array( 'name' => $name );
+
+		$role = trim( wp_strip_all_tags( (string) ( $row['role'] ?? '' ) ) );
+
+		if ( '' !== $role ) {
+			$guest['role'] = $role;
+		}
+
+		if ( $full ) {
+			$bio = trim( wp_strip_all_tags( (string) ( $row['bio'] ?? '' ) ) );
+
+			if ( '' !== $bio ) {
+				$guest['bio'] = $bio;
+			}
+
+			$image_id = up10_image_id( $row['image'] ?? 0 );
+
+			if ( $image_id ) {
+				$image = up10_serialize_image( $image_id, $name );
+
+				if ( $image ) {
+					$guest['image'] = $image;
+				}
+			}
+
+			$url = trim( (string) ( $row['url'] ?? '' ) );
+
+			if ( '' !== $url ) {
+				$guest['url'] = esc_url_raw( $url );
+			}
+		}
+
+		$guests[] = $guest;
+	}
+
+	return $guests;
+}
+
+/**
+ * Miniatura del episodio: imagen destacada o thumbnail de YouTube.
+ *
+ * @param WP_Post $post     Post.
+ * @param string  $video_id ID de YouTube.
+ * @return array
+ */
+function up10_podcast_thumbnail( $post, $video_id ) {
+	$image_id = (int) get_post_thumbnail_id( $post );
+
+	if ( $image_id > 0 ) {
+		$image = up10_serialize_image( $image_id, get_the_title( $post ) );
+
+		if ( $image ) {
+			return $image;
+		}
+	}
+
+	return up10_podcast_youtube_image( $video_id, get_the_title( $post ) );
+}
+
+/**
+ * Serializa el resumen de un episodio de podcast.
+ *
+ * Devuelve null si el episodio no tiene un video de YouTube válido: sin video
+ * no se muestra en la galería ni en la portada.
+ *
+ * @param WP_Post $post Post.
+ * @return array|null
+ */
+function up10_serialize_podcast_episode_summary( $post ) {
+	$video_id = up10_youtube_video_id( up10_field( 'video_url', $post->ID, '' ) );
+
+	if ( '' === $video_id ) {
+		$video_id = up10_youtube_video_id( (string) get_post_meta( $post->ID, 'youtube_video_id', true ) );
+	}
+
+	if ( '' === $video_id ) {
+		return null;
+	}
+
+	$title = get_the_title( $post );
+	$dek   = (string) up10_field( 'dek', $post->ID, '' );
+
+	if ( '' === trim( $dek ) ) {
+		$dek = up10_derive_dek( $post, 240 );
+	}
+
+	$dek = up10_trim_text( wp_strip_all_tags( $dek ), 240 );
+
+	$episode_number_raw = up10_field( 'episode_number', $post->ID, '' );
+	$episode_number     = ( null === $episode_number_raw || '' === $episode_number_raw ) ? null : (int) $episode_number_raw;
+
+	if ( null !== $episode_number && $episode_number <= 0 ) {
+		$episode_number = null;
+	}
+
+	$season_raw = up10_field( 'season', $post->ID, '' );
+	$season     = ( null === $season_raw || '' === $season_raw ) ? null : (int) $season_raw;
+
+	if ( null !== $season && $season <= 0 ) {
+		$season = null;
+	}
+
+	$duration_raw     = trim( (string) up10_field( 'duration', $post->ID, '' ) );
+	$duration_seconds = up10_parse_podcast_duration( $duration_raw );
+	$duration         = $duration_seconds > 0 ? up10_format_podcast_duration( $duration_seconds ) : $duration_raw;
+	$duration_iso     = $duration_seconds > 0 ? up10_podcast_duration_iso( $duration_seconds ) : '';
+
+	$source = (string) up10_field( 'source', $post->ID, 'manual' );
+	$source = in_array( $source, array( 'manual', 'youtube' ), true ) ? $source : 'manual';
+
+	return array(
+		'id'              => (int) $post->ID,
+		'slug'            => $post->post_name,
+		'title'           => $title,
+		'dek'             => $dek,
+		'episodeNumber'   => $episode_number,
+		'season'          => $season,
+		'publishedAt'     => get_post_time( 'c', true, $post ),
+		'duration'        => $duration,
+		'durationSeconds' => $duration_seconds > 0 ? $duration_seconds : null,
+		'durationIso'     => $duration_iso,
+		'thumbnail'       => up10_podcast_thumbnail( $post, $video_id ),
+		'video'           => array(
+			'provider' => 'youtube',
+			'id'       => $video_id,
+		),
+		'guests'          => up10_serialize_podcast_guests( $post, false ),
+		'source'          => $source,
+	);
+}
+
+/**
+ * Serializa un episodio completo (página propia y modal).
+ *
+ * @param WP_Post $post Post.
+ * @return array|null
+ */
+function up10_serialize_podcast_episode( $post ) {
+	$summary = up10_serialize_podcast_episode_summary( $post );
+
+	if ( ! $summary ) {
+		return null;
+	}
+
+	$related      = array();
+	$related_ids  = up10_field( 'related', $post->ID, array() );
+
+	if ( is_array( $related_ids ) && ! empty( $related_ids ) ) {
+		foreach ( $related_ids as $related_id ) {
+			$related_post = get_post( (int) $related_id );
+
+			if ( $related_post && 'publish' === $related_post->post_status ) {
+				$item = up10_serialize_post_summary( $related_post );
+
+				if ( $item ) {
+					$related[] = $item;
+				}
+			}
+		}
+	}
+
+	if ( empty( $related ) ) {
+		$fallback_posts = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'posts_per_page' => 3,
+				'no_found_rows'  => true,
+			)
+		);
+
+		foreach ( $fallback_posts as $fallback_post ) {
+			$item = up10_serialize_post_summary( $fallback_post );
+
+			if ( $item ) {
+				$related[] = $item;
+			}
+		}
+	}
+
+	$seo = up10_field( 'seo', $post->ID, array() );
+
+	$seo_description = is_array( $seo ) && ! empty( $seo['seo_description'] ) ? $seo['seo_description'] : $summary['dek'];
+	$seo_description = up10_trim_text( wp_strip_all_tags( (string) $seo_description ), 160 );
+
+	$og_image_id = is_array( $seo ) && ! empty( $seo['seo_og_image'] ) ? up10_image_id( $seo['seo_og_image'] ) : (int) get_post_thumbnail_id( $post );
+	$og_image    = $og_image_id ? up10_serialize_og_image( $og_image_id, $summary['title'] ) : null;
+
+	if ( ! $og_image ) {
+		$og_image = $summary['thumbnail'];
+	}
+
+	$seo_data = array(
+		'title'       => is_array( $seo ) && ! empty( $seo['seo_title'] ) ? $seo['seo_title'] : $summary['title'],
+		'description' => $seo_description,
+		'ogImage'     => $og_image,
+		'canonical'   => is_array( $seo ) && ! empty( $seo['seo_canonical'] ) ? $seo['seo_canonical'] : '',
+		'noindex'     => is_array( $seo ) && ! empty( $seo['seo_noindex'] ),
+	);
+
+	return array_merge(
+		$summary,
+		array(
+			'descriptionHtml' => apply_filters( 'the_content', $post->post_content ),
+			'guests'          => up10_serialize_podcast_guests( $post, true ),
+			'related'         => $related,
+			'seo'             => $seo_data,
+			'updatedAt'       => get_post_modified_time( 'c', true, $post ),
+		)
+	);
+}
+
+/**
+ * Serializa una lista de episodios omitiendo los que no tienen video válido.
+ *
+ * @param WP_Post[] $posts Posts.
+ * @return array
+ */
+function up10_serialize_podcast_episodes( $posts ) {
+	$data = array();
+
+	foreach ( $posts as $post ) {
+		$episode = up10_serialize_podcast_episode_summary( $post );
+
+		if ( $episode ) {
+			$data[] = $episode;
+		}
+	}
+
+	return $data;
+}

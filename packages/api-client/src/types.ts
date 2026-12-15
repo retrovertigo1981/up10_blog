@@ -181,6 +181,41 @@ export type Page = {
   seo: Seo;
 };
 
+export type PodcastGuest = {
+  name: string;
+  role?: string;
+  bio?: string;
+  image?: Image | null;
+  url?: string;
+};
+
+export type PodcastEpisodeSummary = {
+  id: number;
+  slug: string;
+  title: string;
+  dek: string;
+  episodeNumber: number | null;
+  season: number | null;
+  publishedAt: string;
+  /** Duración visible, por ejemplo `42:10` o `1:02:03`. */
+  duration: string;
+  durationSeconds: number | null;
+  /** Duración ISO 8601 para JSON-LD, por ejemplo `PT42M10S`. */
+  durationIso: string;
+  thumbnail: Image;
+  video: { provider: "youtube"; id: string };
+  guests: PodcastGuest[];
+  source: "manual" | "youtube";
+};
+
+export type PodcastEpisode = PodcastEpisodeSummary & {
+  descriptionHtml: string;
+  guests: PodcastGuest[];
+  related: PostSummary[];
+  seo: Seo;
+  updatedAt: string;
+};
+
 export type HomePayload = {
   /** Las 3 noticias más recientes, en orden. */
   hero: PostSummary[];
@@ -194,6 +229,13 @@ export type HomePayload = {
   partners: Partner[];
   unplugged: Page | null;
   projects: Page[];
+  /** Último episodio de podcast; null mientras no haya episodios publicados. */
+  latestPodcastEpisode: PodcastEpisodeSummary | null;
+};
+
+export type PodcastListQuery = {
+  page?: number;
+  perPage?: number;
 };
 
 export type PostListQuery = {

@@ -426,6 +426,29 @@ function up10_register_post_types() {
 			'map_meta_cap'  => true,
 		)
 	);
+
+	register_post_type(
+		'podcast_episode',
+		array(
+			'labels'        => array(
+				'name'          => __( 'Podcast', 'up10-core' ),
+				'singular_name' => __( 'Episodio', 'up10-core' ),
+				'menu_name'     => __( 'Podcast', 'up10-core' ),
+				'add_new_item'  => __( 'Nuevo episodio', 'up10-core' ),
+				'edit_item'     => __( 'Editar episodio', 'up10-core' ),
+				'search_items'  => __( 'Buscar episodios', 'up10-core' ),
+				'not_found'     => __( 'No hay episodios todavía.', 'up10-core' ),
+			),
+			'description'   => __( 'Episodios del podcast de UP10 con video de YouTube.', 'up10-core' ),
+			'public'        => false,
+			'show_ui'       => true,
+			'show_in_rest'  => true,
+			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail' ),
+			'menu_icon'     => 'dashicons-microphone',
+			'map_meta_cap'  => true,
+			'show_in_menu'  => true,
+		)
+	);
 }
 
 /**

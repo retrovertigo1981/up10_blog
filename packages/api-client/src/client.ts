@@ -11,6 +11,9 @@ import type {
   Pagination,
   Partner,
   Plan,
+  PodcastEpisode,
+  PodcastEpisodeSummary,
+  PodcastListQuery,
   Post,
   PostListQuery,
   PostSummary,
@@ -126,6 +129,12 @@ export function createApiClient({ baseUrl, fetchImpl, revalidate }: ClientOption
     events: (query: EventListQuery = {}) => request<EventSummary[]>(`/events${buildQuery(query)}`),
 
     event: (slug: string) => request<Event>(`/events/${encodeURIComponent(slug)}`),
+
+    podcast: (query: PodcastListQuery = {}) =>
+      request<PodcastEpisodeSummary[]>(`/podcast${buildQuery(query)}`),
+
+    podcastEpisode: (slug: string) =>
+      request<PodcastEpisode>(`/podcast/${encodeURIComponent(slug)}`),
 
     top10: () => request<Track[]>("/top10"),
 

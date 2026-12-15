@@ -189,13 +189,31 @@ Regla: el sync de Spotify solo sobrescribe filas con `source = spotify`. Las fil
 
 ### 3.8 `page` (nativa)
 
-Se usa para Unplugged, Podcast, Awards, Nosotros, Privacidad y Términos.
+Se usa para Unplugged, Podcast, Awards, Nosotros, Privacidad y Términos. En Podcast aporta el hero y el texto de presentación/estado vacío; los episodios viven en `podcast_episode`.
 
 | Campo | Nombre | Tipo |
 |---|---|---|
 | Hero | `hero` | group (imagen + titular + bajada) |
 | Cuerpo | `content` | nativo |
 | Grupo SEO | `seo` | group |
+
+### 3.9 `podcast_episode` — UP10 Podcast
+
+| Campo | Nombre | Tipo | Obligatorio | Notas |
+|---|---|---|---|---|
+| Título | nativo | — | Sí | Titular del episodio |
+| Descripción | `content` | nativo | No | Descripción larga del episodio |
+| Bajada | `dek` | textarea | No | Si falta se deriva del contenido |
+| Imagen | `featured_media` | nativo | No | Si falta, thumbnail de YouTube |
+| Video YouTube | `video_url` | url | Sí | Se extrae el ID para el embed |
+| Número | `episode_number` | number | No | `EP. 01` |
+| Temporada | `season` | number | No | `T1` |
+| Duración | `duration` | text | No | `mm:ss` o `hh:mm:ss` |
+| Invitados | `guests` | repeater | No | Nombre obligatorio; rol, bio, foto y link opcionales |
+| Relacionados | `related` | relationship → post | No | Máx. 3; si falta se sugieren las últimas notas |
+| SEO | `seo` | group | No | Igual que artículo |
+
+Metadatos internos: `youtube_video_id` (derivado) y `source` (`manual` / `youtube`, reservado para el sync futuro). Detalle en `specs/08-podcast.md`.
 
 ---
 

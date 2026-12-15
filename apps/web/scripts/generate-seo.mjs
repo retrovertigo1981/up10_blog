@@ -23,7 +23,7 @@ function absolute(path) {
 }
 
 async function generate() {
-  const { posts, categories, events, pages } = await getSeoData();
+  const { posts, categories, events, podcast, pages } = await getSeoData();
 
   const latestPost = posts[0]?.publishedAt;
   const urls = [
@@ -38,6 +38,10 @@ async function generate() {
       .map((category) => ({ path: `/categoria/${category.slug}` })),
     ...posts.map((post) => ({ path: `/noticias/${post.slug}`, lastmod: post.publishedAt })),
     ...events.map((event) => ({ path: `/eventos/${event.slug}`, lastmod: event.date })),
+    ...podcast.map((episode) => ({
+      path: `/podcast/${episode.slug}`,
+      lastmod: episode.publishedAt,
+    })),
   ];
 
   const unique = new Map();

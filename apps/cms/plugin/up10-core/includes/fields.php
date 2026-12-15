@@ -48,6 +48,7 @@ function up10_register_field_groups() {
 	up10_register_brand_fields();
 	up10_register_track_fields();
 	up10_register_session_fields();
+	up10_register_podcast_fields();
 	up10_register_page_fields();
 	up10_register_options_fields();
 }
@@ -749,6 +750,204 @@ function up10_register_session_fields() {
 						'param'    => 'post_type',
 						'operator' => '==',
 						'value'    => 'sesion',
+					),
+				),
+			),
+			'position' => 'normal',
+			'active'   => true,
+		)
+	);
+}
+
+/**
+ * Grupo de episodios de podcast.
+ *
+ * Solo pide lo necesario para presentar el episodio: video, título (nativo),
+ * bajada y descripción (nativa). El resto es opcional.
+ */
+function up10_register_podcast_fields() {
+	acf_add_local_field_group(
+		array(
+			'key'      => 'group_up10_podcast',
+			'title'    => __( 'Episodio de podcast — UP10', 'up10-core' ),
+			'fields'   => array(
+				array(
+					'key'       => 'field_up10_podcast_intro',
+					'label'     => '',
+					'type'      => 'message',
+					'message'   => __( 'Para publicar un episodio solo necesitas el título y el link de YouTube. La bajada, la descripción, los invitados y la imagen son opcionales: si no subes imagen, se usa la miniatura de YouTube.', 'up10-core' ),
+					'new_lines' => 'wpautop',
+					'esc_html'  => 1,
+				),
+				array(
+					'key'          => 'field_up10_podcast_video_url',
+					'label'        => __( 'Link de YouTube', 'up10-core' ),
+					'name'         => 'video_url',
+					'type'         => 'url',
+					'required'     => 1,
+					'instructions' => __( 'Pega el link del video (youtube.com/watch?v=... o youtu.be/...). Es lo único obligatorio además del título.', 'up10-core' ),
+				),
+				array(
+					'key'          => 'field_up10_podcast_dek',
+					'label'        => __( 'Bajada (opcional)', 'up10-core' ),
+					'name'         => 'dek',
+					'type'         => 'textarea',
+					'instructions' => __( 'Una o dos frases que expliquen de qué va el episodio. Si la dejas vacía, se usa el primer párrafo de la descripción.', 'up10-core' ),
+					'rows'         => 2,
+					'maxlength'    => 240,
+				),
+				array(
+					'key'           => 'field_up10_podcast_episode_number',
+					'label'         => __( 'Número de episodio (opcional)', 'up10-core' ),
+					'name'          => 'episode_number',
+					'type'          => 'number',
+					'min'           => 1,
+					'wrapper'       => array( 'width' => '33' ),
+				),
+				array(
+					'key'           => 'field_up10_podcast_season',
+					'label'         => __( 'Temporada (opcional)', 'up10-core' ),
+					'name'          => 'season',
+					'type'          => 'number',
+					'min'           => 1,
+					'wrapper'       => array( 'width' => '33' ),
+				),
+				array(
+					'key'           => 'field_up10_podcast_duration',
+					'label'         => __( 'Duración (opcional)', 'up10-core' ),
+					'name'          => 'duration',
+					'type'          => 'text',
+					'placeholder'   => '42:10',
+					'instructions'  => __( 'Formato mm:ss o hh:mm:ss.', 'up10-core' ),
+					'wrapper'       => array( 'width' => '34' ),
+				),
+				array(
+					'key'          => 'field_up10_podcast_guests',
+					'label'        => __( 'Invitados (opcional)', 'up10-core' ),
+					'name'         => 'guests',
+					'type'         => 'repeater',
+					'instructions' => __( 'Solo el nombre es necesario. Rol, bio, foto y link se muestran si los completas.', 'up10-core' ),
+					'max'          => 6,
+					'layout'       => 'block',
+					'button_label' => __( 'Añadir invitado', 'up10-core' ),
+					'sub_fields'   => array(
+						array(
+							'key'      => 'field_up10_podcast_guest_name',
+							'label'    => __( 'Nombre', 'up10-core' ),
+							'name'     => 'name',
+							'type'     => 'text',
+							'required' => 1,
+						),
+						array(
+							'key'   => 'field_up10_podcast_guest_role',
+							'label' => __( 'Rol', 'up10-core' ),
+							'name'  => 'role',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'field_up10_podcast_guest_bio',
+							'label' => __( 'Bio corta', 'up10-core' ),
+							'name'  => 'bio',
+							'type'  => 'textarea',
+							'rows'  => 2,
+						),
+						array(
+							'key'           => 'field_up10_podcast_guest_image',
+							'label'         => __( 'Foto', 'up10-core' ),
+							'name'          => 'image',
+							'type'          => 'image',
+							'return_format' => 'id',
+							'preview_size'  => 'medium',
+						),
+						array(
+							'key'   => 'field_up10_podcast_guest_url',
+							'label' => __( 'Link', 'up10-core' ),
+							'name'  => 'url',
+							'type'  => 'url',
+						),
+					),
+				),
+				array(
+					'key'           => 'field_up10_podcast_related',
+					'label'         => __( 'Notas relacionadas (opcional)', 'up10-core' ),
+					'name'          => 'related',
+					'type'          => 'relationship',
+					'instructions'  => __( 'Máximo 3 notas. Si queda vacío, se sugieren las últimas publicadas.', 'up10-core' ),
+					'post_type'     => array( 'post' ),
+					'filters'       => array( 'search' ),
+					'return_format' => 'id',
+					'max'           => 3,
+				),
+				array(
+					'key'   => 'field_up10_podcast_tab_seo',
+					'label' => __( 'SEO (opcional — automático)', 'up10-core' ),
+					'type'  => 'tab',
+				),
+				array(
+					'key'       => 'field_up10_podcast_seo_message',
+					'label'     => '',
+					'type'      => 'message',
+					'message'   => __( 'Todo es opcional. Si dejas los campos vacíos, se usan el título, la bajada y la imagen del episodio.', 'up10-core' ),
+					'new_lines' => 'wpautop',
+					'esc_html'  => 1,
+				),
+				array(
+					'key'        => 'field_up10_podcast_seo',
+					'label'      => __( 'Metadatos SEO', 'up10-core' ),
+					'name'       => 'seo',
+					'type'       => 'group',
+					'layout'     => 'block',
+					'sub_fields' => array(
+						array(
+							'key'          => 'field_up10_podcast_seo_title',
+							'label'        => __( 'Título SEO', 'up10-core' ),
+							'name'         => 'seo_title',
+							'type'         => 'text',
+							'instructions' => __( 'Si se deja vacío, se usa el título del episodio.', 'up10-core' ),
+							'maxlength'    => 60,
+						),
+						array(
+							'key'          => 'field_up10_podcast_seo_description',
+							'label'        => __( 'Descripción SEO', 'up10-core' ),
+							'name'         => 'seo_description',
+							'type'         => 'textarea',
+							'instructions' => __( 'Si se deja vacío, se usa la bajada.', 'up10-core' ),
+							'rows'         => 2,
+							'maxlength'    => 160,
+						),
+						array(
+							'key'           => 'field_up10_podcast_seo_og_image',
+							'label'         => __( 'Imagen OG', 'up10-core' ),
+							'name'          => 'seo_og_image',
+							'type'          => 'image',
+							'instructions'  => __( 'Si se deja vacío, se usa la imagen destacada o el thumbnail de YouTube.', 'up10-core' ),
+							'return_format' => 'id',
+							'preview_size'  => 'medium',
+						),
+						array(
+							'key'          => 'field_up10_podcast_seo_canonical',
+							'label'        => __( 'Canonical', 'up10-core' ),
+							'name'         => 'seo_canonical',
+							'type'         => 'url',
+							'instructions' => __( 'Normalmente no hace falta: el frontend usa la URL del episodio.', 'up10-core' ),
+						),
+						array(
+							'key'          => 'field_up10_podcast_seo_noindex',
+							'label'        => __( 'No indexar', 'up10-core' ),
+							'name'         => 'seo_noindex',
+							'type'         => 'true_false',
+							'instructions' => __( 'Actívalo solo si el episodio no debe aparecer en buscadores.', 'up10-core' ),
+							'ui'           => 1,
+						),
+					),
+				),
+			),
+			'location' => array(
+				array(
+					array(
+						'param'    => 'post_type',
+						'operator' => '==',
+						'value'    => 'podcast_episode',
 					),
 				),
 			),

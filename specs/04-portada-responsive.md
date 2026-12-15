@@ -159,8 +159,9 @@ El home muestra solo la playlist, no el ranking.
 
 - 2 tarjetas de 6 columnas, imagen 16:9 arriba, copy debajo.
 - Badge "Próximamente" en `wine` sobre `cream`.
-- Son páginas de presentación: el CTA lleva a `/podcast` y `/awards`.
-- **Vacío:** no aplica; siempre muestran el estado próximamente hasta el lanzamiento.
+- **Podcast con episodios:** badge "Nuevo episodio", título del último episodio y CTA "Ver episodios →" a `/podcast`; Awards sigue en "Próximamente".
+- El CTA lleva a `/podcast` y `/awards`.
+- **Vacío (Podcast sin episodios):** la tarjeta se mantiene en "Próximamente".
 
 ### 3.11 Marcas
 
