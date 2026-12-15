@@ -11,6 +11,7 @@
 | 04 | `04-portada-responsive.md` | Aprobado | Composición de la portada bloque por bloque |
 | 05 | `05-datos-de-prueba-y-estados.md` | Aprobado | Mocks, estados vacíos, skeletons y rutas stub |
 | 06 | `06-wordpress.md` | Borrador | Plugin propio, SCF, API, Spotify, cron, seguridad y despliegue |
+| 07 | `07-newsletter.md` | Aprobado | Selección automática de 10 notas, edición, cron y envío por Brevo |
 
 **Documentos relacionados**
 

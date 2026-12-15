@@ -352,7 +352,7 @@ export function SiteHeader() {
               onClick={() => closeMenu({ immediate: true })}
               className="bg-cream text-wine rounded-button font-display inline-flex min-h-11 items-center px-5 text-[12px] font-semibold uppercase tracking-[0.08em]"
             >
-              Suscribirse al pulso →
+              Suscribirse al universo up10 →
             </Link>
 
             <SocialLinks

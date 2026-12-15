@@ -354,11 +354,15 @@ Si el modo es `api` pero la caché está vacía, el serializador cae automática
 
 ## 8. Newsletter
 
+La edición automática (selección de 10 notas, render y cron) y el envío por Brevo se definen en **`specs/07-newsletter.md`**.
+
+La suscripción sigue estas reglas:
+
 - Endpoint `POST /newsletter` con honeypot, rate limit por IP y validación de consentimiento.
 - Tabla `up10_subscribers` (email único, consent, source, status, token, created_at, confirmed_at).
 - Doble opt-in por correo con enlace firmado.
 - Export CSV desde el admin.
-- SMTP autenticado del correo de Hostinger; si el volumen crece, migrar a un ESP.
+- Envío de campañas por Brevo; SMTP de Hostinger solo para correo operativo.
 - Ley 21.719: guardar evidencia de consentimiento y permitir baja.
 
 ---

@@ -7,6 +7,7 @@ export default [
 
   route("noticias", "routes/noticias.tsx"),
   route("noticias/:slug", "routes/noticia.tsx"),
+  route("newsletter/:number", "routes/newsletter.tsx"),
   route("categoria/:slug", "routes/categoria.tsx"),
   route("entrevistas", "routes/entrevistas.tsx"),
   route("eventos", "routes/eventos.tsx"),

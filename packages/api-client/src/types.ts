@@ -227,3 +227,37 @@ export type NewsletterPayload = {
   source?: string;
   website?: string;
 };
+
+export type NewsletterIssueItem = {
+  id: number;
+  slug: string;
+  title: string;
+  dek: string;
+  url: string;
+  cover?: Image | null;
+  category?: {
+    id?: number;
+    name?: string;
+    slug?: string;
+    count?: number;
+  } | null;
+  tipo?: string;
+  publishedAt?: string;
+  reason?: string;
+  position?: number;
+};
+
+export type NewsletterIssue = {
+  number: number;
+  status: string;
+  subject: string;
+  preheader: string;
+  period: {
+    start: number;
+    end: number;
+  };
+  sentAt: number;
+  recipients: number;
+  items: NewsletterIssueItem[];
+  html: string;
+};

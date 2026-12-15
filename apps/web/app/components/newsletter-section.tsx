@@ -11,7 +11,7 @@ export function NewsletterSection() {
             id="newsletter-title"
             className="font-heading text-wine mt-3 text-[clamp(2.5rem,6vw,5rem)] font-normal uppercase leading-none"
           >
-            Suscríbete al pulso
+            Suscríbete al universo up10
           </h2>
 
           <p className="text-ink/70 mx-auto mt-5 max-w-xl text-base leading-relaxed">

@@ -5,6 +5,7 @@ import type {
   EventSummary,
   HomePayload,
   InstagramPost,
+  NewsletterIssue,
   Page,
   Pagination,
   Partner,
@@ -134,6 +135,9 @@ export function createApiClient({ baseUrl, fetchImpl, revalidate }: ClientOption
     stats: () => request<Stat[]>("/stats"),
 
     page: (slug: string) => request<Page>(`/pages/${encodeURIComponent(slug)}`),
+
+    newsletterIssue: (number: number) =>
+      request<NewsletterIssue>(`/newsletter/issues/${encodeURIComponent(String(number))}`),
 
     search: (query: SearchQuery) => request<PostSummary[]>(`/search${buildQuery(query)}`),
   };

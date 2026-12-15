@@ -97,6 +97,32 @@ export function createMockApi(): ApiClient {
       return { data: page };
     },
 
+    newsletterIssue: async (number: number) => {
+      if (number !== 1) {
+        throw new ApiClientError({
+          code: "not_found",
+          message: "Edición no encontrada",
+          status: 404,
+        });
+      }
+
+      const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Newsletter #1 — UP10</title></head><body style="margin:0;background:#fae3b9;font-family:Georgia,serif;"><main style="max-width:600px;margin:0 auto;padding:48px 24px;text-align:center;"><p style="font-family:Arial Narrow,Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#57000b;">UP10</p><h1 style="font-family:'Arial Black',Arial,sans-serif;color:#57000b;font-size:30px;">Las 10 de UP10</h1><p style="color:#3a3a3a;">Vista previa de ejemplo en modo mocks.</p></main></body></html>`;
+
+      return {
+        data: {
+          number: 1,
+          status: "sent",
+          subject: "Las 10 de UP10",
+          preheader: "",
+          period: { start: 0, end: 0 },
+          sentAt: 0,
+          recipients: 0,
+          items: [],
+          html,
+        },
+      };
+    },
+
     search: async (query) => {
       const term = query.q.toLowerCase().trim();
       const perPage = query.perPage ?? 10;
