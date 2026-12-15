@@ -97,6 +97,8 @@ export function createMockApi(): ApiClient {
       return { data: page };
     },
 
+    newsletterSubscribe: async () => ({ data: { status: "pending" } }),
+
     newsletterIssue: async (number: number) => {
       if (number !== 1) {
         throw new ApiClientError({

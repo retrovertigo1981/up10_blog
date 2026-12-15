@@ -358,12 +358,13 @@ La edición automática (selección de 10 notas, render y cron) y el envío por 
 
 La suscripción sigue estas reglas:
 
-- Endpoint `POST /newsletter` con honeypot, rate limit por IP y validación de consentimiento.
-- Tabla `up10_subscribers` (email único, consent, source, status, token, created_at, confirmed_at).
-- Doble opt-in por correo con enlace firmado.
-- Export CSV desde el admin.
+- Endpoint `POST /newsletter` con honeypot, rate limit por IP (5/min), validación de consentimiento y MX.
+- Tabla `up10_subscribers` (email único, consent, source, status, token, ip, created_at, confirmed_at, unsubscribed_at, token_expires_at, last_sent_at, brevo_synced_at).
+- Doble opt-in por correo con enlace de token de 64 hex y vigencia de 7 días; confirmación y baja con páginas HTML propias.
+- Confirmación sincroniza el contacto con la lista de Brevo; reintento horario si falla. El webhook de Brevo actualiza bajas, rebotes y spam.
+- Export CSV desde **Newsletters → Suscriptores** (solo administradores).
 - Envío de campañas por Brevo; SMTP de Hostinger solo para correo operativo.
-- Ley 21.719: guardar evidencia de consentimiento y permitir baja.
+- Ley 21.719: guardar evidencia de consentimiento (fecha, IP, origen) y permitir baja.
 
 ---
 

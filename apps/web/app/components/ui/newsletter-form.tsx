@@ -1,14 +1,21 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router";
+import { ApiClientError } from "@up10/api-client";
 
+import { api } from "~/lib/api";
 import { Button } from "./button";
 
 type State = "idle" | "sending" | "success" | "error";
 
-export function NewsletterForm() {
+type NewsletterFormProps = {
+  source?: string;
+};
+
+export function NewsletterForm({ source = "home" }: NewsletterFormProps) {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState("");
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
 
@@ -30,17 +37,48 @@ export function NewsletterForm() {
 
     setState("sending");
 
-    // Placeholder hasta conectar el endpoint /newsletter de WordPress.
-    await new Promise((resolve) => setTimeout(resolve, 600));
-
-    setState("success");
-    setMessage("Revisa tu correo para confirmar la suscripción.");
-    setEmail("");
-    setConsent(false);
+    try {
+      await api.newsletterSubscribe({ email, consent, source, website });
+      setState("success");
+      setMessage("Revisa tu correo para confirmar la suscripción.");
+      setEmail("");
+      setConsent(false);
+      setWebsite("");
+    } catch (error) {
+      setState("error");
+      setMessage(
+        error instanceof ApiClientError
+          ? error.message
+          : "No pudimos procesar tu suscripción. Intenta nuevamente.",
+      );
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full" noValidate>
+    <form onSubmit={handleSubmit} className="relative w-full" noValidate>
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: "-9999px",
+          top: "auto",
+          width: 1,
+          height: 1,
+          overflow: "hidden",
+        }}
+      >
+        <label htmlFor="newsletter-website">No completar este campo</label>
+        <input
+          id="newsletter-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+        />
+      </div>
+
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="flex-1">
           <label htmlFor="newsletter-email" className="sr-only">

@@ -25,6 +25,7 @@ require_once UP10_CORE_PATH . 'includes/instagram.php';
 require_once UP10_CORE_PATH . 'includes/spotify.php';
 require_once UP10_CORE_PATH . 'includes/serializers.php';
 require_once UP10_CORE_PATH . 'includes/newsletter.php';
+require_once UP10_CORE_PATH . 'includes/subscribers.php';
 require_once UP10_CORE_PATH . 'includes/brands.php';
 require_once UP10_CORE_PATH . 'includes/rest.php';
 require_once UP10_CORE_PATH . 'includes/admin.php';
@@ -66,6 +67,8 @@ function up10_activate() {
 	up10_spotify_schedule_events();
 	up10_newsletter_install();
 	up10_newsletter_schedule_events();
+	up10_subscribers_install();
+	up10_subscribers_schedule_events();
 	flush_rewrite_rules();
 }
 register_activation_hook( __FILE__, 'up10_activate' );
@@ -77,6 +80,7 @@ function up10_deactivate() {
 	up10_instagram_clear_scheduled_events();
 	up10_spotify_clear_scheduled_events();
 	up10_newsletter_clear_scheduled_events();
+	up10_subscribers_clear_scheduled_events();
 	flush_rewrite_rules();
 }
 register_deactivation_hook( __FILE__, 'up10_deactivate' );

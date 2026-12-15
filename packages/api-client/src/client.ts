@@ -6,6 +6,7 @@ import type {
   HomePayload,
   InstagramPost,
   NewsletterIssue,
+  NewsletterPayload,
   Page,
   Pagination,
   Partner,
@@ -138,6 +139,13 @@ export function createApiClient({ baseUrl, fetchImpl, revalidate }: ClientOption
 
     newsletterIssue: (number: number) =>
       request<NewsletterIssue>(`/newsletter/issues/${encodeURIComponent(String(number))}`),
+
+    newsletterSubscribe: (payload: NewsletterPayload) =>
+      request<{ status: string }>("/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }),
 
     search: (query: SearchQuery) => request<PostSummary[]>(`/search${buildQuery(query)}`),
   };

@@ -2319,20 +2319,27 @@ function up10_rest_brevo_webhook( $request ) {
 	$events  = isset( $payload['event'] ) ? array( $payload ) : ( is_array( $payload ) ? $payload : array() );
 
 	global $wpdb;
-	$table = $wpdb->prefix . 'up10_subscribers';
+	$table = function_exists( 'up10_subscribers_table' ) ? up10_subscribers_table() : $wpdb->prefix . 'up10_subscribers';
 	$has   = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table;
 
 	foreach ( $events as $event ) {
 		$type  = (string) ( $event['event'] ?? '' );
 		$email = sanitize_email( (string) ( $event['email'] ?? '' ) );
+		$status = function_exists( 'up10_subscribers_status_for_event' ) ? up10_subscribers_status_for_event( $type ) : '';
 
-		if ( '' === $email || ! in_array( $type, array( 'unsubscribed', 'hard_bounce', 'spam' ), true ) ) {
+		if ( '' === $email || '' === $status ) {
 			continue;
 		}
 
 		if ( $has ) {
-			$status = 'unsubscribed';
-			$wpdb->update( $table, array( 'status' => $status ), array( 'email' => $email ), array( '%s' ), array( '%s' ) );
+			$data = array( 'status' => $status );
+
+			if ( 'unsubscribed' === $status ) {
+				$data['unsubscribed_at'] = gmdate( 'Y-m-d H:i:s' );
+			}
+
+			$formats = array_fill( 0, count( $data ), '%s' );
+			$wpdb->update( $table, $data, array( 'email' => $email ), $formats, array( '%s' ) );
 		}
 
 		update_option( 'up10_newsletter_last_webhook', $type . ':' . $email, false );

@@ -16,7 +16,7 @@
     "format:check": "prettier --check .",
     "test": "pnpm --filter @up10/web test",
     "test:e2e": "pnpm --filter @up10/web test:e2e",
-    "test:php": "php apps/cms/plugin/up10-core/tests/instagram-normalize.php && php apps/cms/plugin/up10-core/tests/instagram-cache-failure.php && php apps/cms/plugin/up10-core/tests/instagram-refresh.php && php apps/cms/plugin/up10-core/tests/spotify-normalize.php && php apps/cms/plugin/up10-core/tests/spotify-stats.php && php apps/cms/plugin/up10-core/tests/newsletter-select.php && php apps/cms/plugin/up10-core/tests/newsletter-brevo-payload.php && php apps/cms/plugin/up10-core/tests/newsletter-render.php"
+    "test:php": "php apps/cms/plugin/up10-core/tests/instagram-normalize.php && php apps/cms/plugin/up10-core/tests/instagram-cache-failure.php && php apps/cms/plugin/up10-core/tests/instagram-refresh.php && php apps/cms/plugin/up10-core/tests/spotify-normalize.php && php apps/cms/plugin/up10-core/tests/spotify-stats.php && php apps/cms/plugin/up10-core/tests/newsletter-select.php && php apps/cms/plugin/up10-core/tests/newsletter-brevo-payload.php && php apps/cms/plugin/up10-core/tests/newsletter-render.php && php apps/cms/plugin/up10-core/tests/newsletter-subscribers.php"
   },
   "devDependencies": {
     "prettier": "^3.6.2",

@@ -278,6 +278,24 @@ Luego `POST /v3/emailCampaigns/{id}/sendNow`.
 
 La vista previa nunca crea registros ni envía correos. El HTML para el iframe del admin se sirve por `admin-post.php?action=up10_newsletter_preview_html` con nonce y capacidad `edit_posts`.
 
+### 9.1 Suscripción y doble opt-in
+
+Tabla `up10_subscribers` (`includes/subscribers.php`): `email` único, `consent`, `source`, `status`, `token`, `ip`, `created_at`, `confirmed_at`, `unsubscribed_at`, `token_expires_at`, `last_sent_at`, `brevo_synced_at`. Estados: `pending`, `confirmed`, `unsubscribed`, `bounced`, `complained`.
+
+| Ruta | Acceso | Comportamiento |
+|---|---|---|
+| `POST /wp-json/up10/v1/newsletter` | público | Alta: valida email + MX, consentimiento, honeypot `website`, rate limit 5/min por IP. Responde `202 { data: { status: "pending" } }`; duplicados y honeypot no revelan si el correo existe |
+| `GET /wp-json/up10/v1/newsletter/confirm?token=...` | público | Página HTML de confirmación; pasa `pending` a `confirmed`, guarda `confirmed_at` y sincroniza el contacto a la lista de Brevo |
+| `GET /wp-json/up10/v1/newsletter/unsubscribe?token=...` | público | Página HTML de baja; marca `unsubscribed` y bloquea el contacto en Brevo |
+
+- El correo de confirmación sale por Brevo transaccional (`/smtp/email`) con el remitente de la newsletter, enlace con token de 64 hex y vigencia de 7 días.
+- Si el correo ya está confirmado no se reenvía; si está pendiente se reenvía solo cuando pasaron 10 minutos o el token venció.
+- Un suscriptor `unsubscribed`, `bounced` o `complained` puede volver a suscribirse: se genera token nuevo y estado `pending`.
+- La sincronización con Brevo ocurre al confirmar; si falla, un cron horario (`up10_subscribers_sync`) reintenta los confirmados con `brevo_synced_at IS NULL`.
+- El webhook de Brevo traduce eventos: `unsubscribed` → `unsubscribed`, `hard_bounce` → `bounced`, `spam` → `complained`.
+- Admin **Newsletters → Suscriptores**: totales por estado, últimos 200 suscriptores y export CSV (solo `manage_options`).
+- El formulario del frontend llama al endpoint real con honeypot y `source: "home"`.
+
 ---
 
 ## 10. WP-CLI
@@ -347,6 +365,13 @@ wp up10 newsletter-reset-schedule    # recalcula la próxima fecha
 - Redes y contacto en el pie.
 - Con GD disponible: se generan PNG de texto en uploads y el HTML usa esas imágenes con `alt`.
 
+`apps/cms/plugin/up10-core/tests/newsletter-subscribers.php`:
+
+- Token aleatorio de 64 hex.
+- Payload de confirmación: remitente, destinatario, `replyTo` objeto, enlace con token y logo.
+- Página HTML de confirmación/baja.
+- Mapeo de eventos de Brevo (`unsubscribed`, `hard_bounce`, `spam`).
+
 También se valida `php -l` sobre el plugin y los campos.
 
 ---
@@ -361,6 +386,7 @@ También se valida `php -l` sobre el plugin y los campos.
 - [ ] Generar la API key v3 en **Settings → API Keys** y guardarla en `wp-config.php`.
 - [ ] Definir `UP10_BREVO_WEBHOOK_TOKEN`.
 - [ ] Configurar el webhook en **Settings → Webhooks** con la URL y los eventos de baja/rebote/spam.
+- [ ] Probar el alta desde el formulario y confirmar el doble opt-in.
 - [ ] Cargar remitente, responder a y correo de prueba en Ajustes UP10.
 - [ ] Revisar `Newsletters → Vista previa` (modo últimas 10 notas) y aprobar diseño.
 - [ ] Ejecutar `wp up10 newsletter-preview`.
@@ -373,7 +399,6 @@ También se valida `php -l` sobre el plugin y los campos.
 
 ## 15. Pendientes
 
-- [ ] Implementar `POST /newsletter` y el doble opt-in (spec 06 §8) para que la lista crezca desde el sitio. Mientras tanto, la lista se gestiona en Brevo.
 - [ ] Guardar métricas de Brevo (aperturas, clics) en la edición.
 - [ ] Sync automático de bajas si el webhook no cubre todos los eventos.
 - [ ] Revisar la selección después de las primeras 3 ediciones reales.
