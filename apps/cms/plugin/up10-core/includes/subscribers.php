@@ -556,6 +556,7 @@ function up10_subscribers_send_html( $title, $message, $status = 200 ) {
 		nocache_headers();
 		header_remove( 'Content-Type' );
 		header( 'Content-Type: text/html; charset=utf-8' );
+		header( 'Cache-Control: no-store, no-cache, must-revalidate, max-age=0' );
 		header( 'X-Robots-Tag: noindex, nofollow' );
 	}
 
