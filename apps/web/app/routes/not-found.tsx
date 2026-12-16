@@ -1,10 +1,14 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/not-found";
 
-export const meta: Route.MetaFunction = () => [
-  { title: "Página no encontrada — UP10" },
-  { name: "robots", content: "noindex" },
-];
+import { pageMeta } from "~/lib/seo";
+
+export const meta: Route.MetaFunction = () =>
+  pageMeta({
+    title: "Página no encontrada",
+    description: "La página que buscas no existe o cambió de dirección.",
+    noindex: true,
+  });
 
 export default function NotFound() {
   return (

@@ -48,6 +48,12 @@ const MOCK_PODCAST = [
   },
 ];
 
+const MOCK_PAGES = ["nosotros", "unplugged", "podcast", "awards"].map((slug) => ({
+  slug,
+  title: slug,
+  seo: { noindex: false },
+}));
+
 export const INSTITUTIONAL_PATHS = [
   "nosotros",
   "unplugged",
@@ -111,7 +117,7 @@ export async function getSeoData() {
       categories: MOCK_CATEGORY_SLUGS.map((slug, index) => ({ id: index + 1, slug })),
       events: [],
       podcast: MOCK_PODCAST,
-      pages: [],
+      pages: MOCK_PAGES,
       siteUrl: SITE_URL,
     };
   }
@@ -141,18 +147,25 @@ export function getPrerenderPaths(data) {
       : // Ruta de relleno: mantiene prerenderizable la ruta dinámica aunque aún no haya episodios.
         ["/podcast/sin-episodios"];
 
+  const eventPaths =
+    data.events.length > 0
+      ? data.events.map((event) => `/eventos/${event.slug}`)
+      : // Ruta de relleno equivalente para eventos.
+        ["/eventos/sin-eventos"];
+
   const paths = [
     "/",
     "/noticias",
     "/top10",
     "/entrevistas",
     "/eventos",
+    "/buscar",
     "/styleguide",
     ...INSTITUTIONAL_PATHS.map((slug) => `/${slug}`),
     ...data.categories.map((category) => `/categoria/${category.slug}`),
     ...data.posts.map((post) => `/noticias/${post.slug}`),
+    ...eventPaths,
     ...podcastPaths,
-    // Los detalles de evento se agregan cuando existan eventos y su loader.
   ];
 
   return [...new Set(paths)];

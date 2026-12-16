@@ -724,6 +724,15 @@ function up10_serialize_podcast_episode( $post ) {
 	$seo = up10_field( 'seo', $post->ID, array() );
 
 	$seo_description = is_array( $seo ) && ! empty( $seo['seo_description'] ) ? $seo['seo_description'] : $summary['dek'];
+
+	if ( '' === trim( (string) $seo_description ) ) {
+		$seo_description = sprintf(
+			/* translators: %s: episode title. */
+			__( 'Episodio de UP10 Podcast: %s.', 'up10-core' ),
+			$summary['title']
+		);
+	}
+
 	$seo_description = up10_trim_text( wp_strip_all_tags( (string) $seo_description ), 160 );
 
 	$og_image_id = is_array( $seo ) && ! empty( $seo['seo_og_image'] ) ? up10_image_id( $seo['seo_og_image'] ) : (int) get_post_thumbnail_id( $post );

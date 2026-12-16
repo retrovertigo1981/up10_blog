@@ -18,7 +18,16 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "icon", href: "/favicon.ico", sizes: "any" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  { rel: "manifest", href: "/site.webmanifest" },
+  {
+    rel: "alternate",
+    type: "application/rss+xml",
+    title: "UP10 — RSS",
+    href: "/rss.xml",
+  },
   {
     rel: "preload",
     href: "/fonts/integral-cf/IntegralCF-DemiBold.woff2",

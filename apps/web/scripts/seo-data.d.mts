@@ -28,6 +28,11 @@ export type SeoPodcastEpisode = {
 export type SeoPage = {
   slug: string;
   title: string;
+  seo?: {
+    title?: string;
+    description?: string;
+    noindex?: boolean;
+  };
 };
 
 export type SeoData = {

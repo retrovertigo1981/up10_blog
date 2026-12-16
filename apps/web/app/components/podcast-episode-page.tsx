@@ -1,6 +1,7 @@
 import type { PodcastEpisode } from "@up10/api-client";
 
 import { siteUrl } from "~/lib/api";
+import { siteLogoUrl } from "~/lib/seo";
 
 import { ArticleCard } from "./article-card";
 import { JsonLd } from "./json-ld";
@@ -63,6 +64,12 @@ export function PodcastEpisodePage({ episode }: { episode: PodcastEpisode }) {
           "@type": "Organization",
           name: "UP10",
           url: siteUrl,
+          logo: {
+            "@type": "ImageObject",
+            url: siteLogoUrl,
+            width: 512,
+            height: 512,
+          },
         },
         inLanguage: "es-CL",
       },

@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 
-import { getSeoData, SITE_URL } from "./seo-data.mjs";
+import { getSeoData, INSTITUTIONAL_PATHS, SITE_URL } from "./seo-data.mjs";
 
 function escapeXml(value) {
   return String(value ?? "")
@@ -26,13 +26,38 @@ async function generate() {
   const { posts, categories, events, podcast, pages } = await getSeoData();
 
   const latestPost = posts[0]?.publishedAt;
+  const pageBySlug = new Map(pages.map((page) => [page.slug, page]));
+  const institutionalUrls = [];
+
+  for (const slug of INSTITUTIONAL_PATHS) {
+    const page = pageBySlug.get(slug);
+
+    if (slug === "contacto") {
+      institutionalUrls.push({ path: `/${slug}` });
+      continue;
+    }
+
+    if (slug === "nosotros" || slug === "podcast") {
+      // Tienen contenido de respaldo en el frontend; solo se excluyen si el CMS los marca noindex.
+      if (!page?.seo?.noindex) {
+        institutionalUrls.push({ path: `/${slug}` });
+      }
+      continue;
+    }
+
+    // El resto usa la página genérica: sin página publicada queda noindex.
+    if (page && !page.seo?.noindex) {
+      institutionalUrls.push({ path: `/${slug}` });
+    }
+  }
+
   const urls = [
     { path: "/", lastmod: latestPost },
     { path: "/noticias", lastmod: latestPost },
     { path: "/top10" },
     { path: "/entrevistas", lastmod: latestPost },
     { path: "/eventos" },
-    ...pages.map((page) => ({ path: `/${page.slug}` })),
+    ...institutionalUrls,
     ...categories
       .filter((category) => (category.count ?? 0) > 0)
       .map((category) => ({ path: `/categoria/${category.slug}` })),
@@ -86,7 +111,7 @@ async function generate() {
     `${SITE_URL}/rss.xml`,
   )}" rel="self" type="application/rss+xml" />\n${rssItems}\n  </channel>\n</rss>\n`;
 
-  const robots = `User-agent: *\nAllow: /\nDisallow: /buscar\nDisallow: /styleguide\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  const robots = `User-agent: *\nAllow: /\nDisallow: /buscar\nDisallow: /styleguide\nDisallow: /__spa-fallback.html\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 
   await Promise.all([
     writeFile(new URL("../public/sitemap.xml", import.meta.url), sitemap, "utf8"),

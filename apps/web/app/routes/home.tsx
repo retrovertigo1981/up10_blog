@@ -13,7 +13,7 @@ import { PlaylistSection } from "~/components/playlist-section";
 import { ComingSoon } from "~/components/ui/coming-soon";
 import { SectionHeading } from "~/components/ui/section-heading";
 import { api, siteUrl } from "~/lib/api";
-import { defaultOgMetadata } from "~/lib/seo";
+import { pageMeta, siteLogoUrl } from "~/lib/seo";
 
 const PLAYLIST_ID = "3Iq8oHfADX6oHPi8jYs4vH";
 const PLAYLIST_URL = `https://open.spotify.com/playlist/${PLAYLIST_ID}`;
@@ -38,17 +38,7 @@ export const meta: Route.MetaFunction = () => {
   const description =
     "Noticias, entrevistas, rankings y eventos de la música chilena y latinoamericana. Más música, menos problemas.";
 
-  return [
-    { title },
-    { name: "description", content: description },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: siteUrl },
-    { property: "og:locale", content: "es_CL" },
-    ...defaultOgMetadata(),
-    { tagName: "link", rel: "canonical", href: siteUrl },
-  ];
+  return pageMeta({ title, description, path: "/", siteNameSuffix: false });
 };
 
 export default function Home({ loaderData }: Route.ComponentProps) {
@@ -61,8 +51,15 @@ export default function Home({ loaderData }: Route.ComponentProps) {
     "@graph": [
       {
         "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
         name: "UP10",
         url: siteUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: siteLogoUrl,
+          width: 512,
+          height: 512,
+        },
         sameAs: [
           "https://www.instagram.com/up10.cl/",
           "https://www.tiktok.com/@up10.cl",
@@ -72,9 +69,21 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       },
       {
         "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
         name: "UP10",
         url: siteUrl,
         inLanguage: "es-CL",
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${siteUrl}/buscar?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
     ],
   };

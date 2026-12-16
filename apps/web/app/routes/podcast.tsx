@@ -13,7 +13,7 @@ import { ComingSoon } from "~/components/ui/coming-soon";
 import { Image } from "~/components/ui/image";
 import { api, siteUrl } from "~/lib/api";
 import { institutionalPage } from "~/lib/institutional";
-import { defaultOgMetadata } from "~/lib/seo";
+import { defaultOgImage, pageMeta } from "~/lib/seo";
 
 const YOUTUBE_URL = "https://www.youtube.com/@up10";
 
@@ -89,19 +89,14 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
   const fallback = institutionalPage("podcast");
   const title = page?.seo.title || page?.hero.title || fallback.title;
   const description = page?.seo.description || page?.hero.subtitle || fallback.description;
-  const canonical = `${siteUrl}/podcast`;
 
-  return [
-    { title: `${title} — UP10` },
-    { name: "description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:url", content: canonical },
-    ...defaultOgMetadata(),
-    ...(page?.seo.noindex ? [{ name: "robots", content: "noindex" }] : []),
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
+  return pageMeta({
+    title,
+    description,
+    path: "/podcast",
+    image: page?.hero.image,
+    noindex: page?.seo.noindex,
+  });
 };
 
 export default function Podcast({ loaderData }: Route.ComponentProps) {
@@ -144,8 +139,14 @@ export default function Podcast({ loaderData }: Route.ComponentProps) {
       "@type": "Organization",
       name: "UP10",
       url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
     },
-    ...(page?.hero.image ? { image: page.hero.image.src } : {}),
+    image: page?.hero.image?.src ?? defaultOgImage,
     ...(episodes.length > 0
       ? {
           hasPart: episodes.slice(0, 30).map((episode) => ({

@@ -13,6 +13,7 @@ import { CategoryLabel } from "./ui/category-label";
 import { Image } from "./ui/image";
 import { SectionHeading } from "./ui/section-heading";
 import { siteUrl } from "~/lib/api";
+import { siteLogoUrl } from "~/lib/seo";
 
 const dateFormatter = new Intl.DateTimeFormat("es-CL", {
   dateStyle: "long",
@@ -45,6 +46,12 @@ export function ArticlePage({ post }: { post: Post }) {
           "@type": "Organization",
           name: "UP10",
           url: siteUrl,
+          logo: {
+            "@type": "ImageObject",
+            url: siteLogoUrl,
+            width: 512,
+            height: 512,
+          },
         },
         mainEntityOfPage: {
           "@type": "WebPage",

@@ -7,7 +7,7 @@ import { TrackChartHeader, TrackRow } from "~/components/track-row";
 import { ButtonLink } from "~/components/ui/button";
 import { ComingSoon } from "~/components/ui/coming-soon";
 import { api, siteUrl } from "~/lib/api";
-import { defaultOgMetadata } from "~/lib/seo";
+import { pageMeta } from "~/lib/seo";
 
 const syncedFormatter = new Intl.DateTimeFormat("es-CL", {
   dateStyle: "long",
@@ -49,16 +49,13 @@ export async function clientLoader() {
 }
 clientLoader.hydrate = import.meta.env.VITE_LIVE_CONTENT !== "false";
 
-export const meta: Route.MetaFunction = () => [
-  { title: "Ranking UP10 — Las 10 canciones del momento" },
-  {
-    name: "description",
-    content:
+export const meta: Route.MetaFunction = () =>
+  pageMeta({
+    title: "Ranking UP10 — Las 10 canciones del momento",
+    description:
       "El Ranking UP10 con las 10 canciones del momento, ordenadas desde la playlist oficial de Spotify. Posiciones, movimientos, semanas y peak.",
-  },
-  ...defaultOgMetadata(),
-  { tagName: "link", rel: "canonical", href: `${siteUrl}/top10` },
-];
+    path: "/top10",
+  });
 
 export default function Top10({ loaderData }: Route.ComponentProps) {
   const { tracks, playlistUrl, syncedAt, chartWeek } = loaderData;

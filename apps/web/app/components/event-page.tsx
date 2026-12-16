@@ -1,5 +1,7 @@
 import type { Event } from "@up10/api-client";
 
+import { siteUrl } from "~/lib/api";
+
 import { ArticleBody } from "./article-body";
 import { JsonLd } from "./json-ld";
 import { ButtonLink } from "./ui/button";
@@ -20,6 +22,7 @@ export function EventPage({ event }: { event: Event }) {
     "@context": "https://schema.org",
     "@type": "Event",
     name: event.title,
+    url: `${siteUrl}/eventos/${event.slug}`,
     startDate: event.date,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -33,6 +36,11 @@ export function EventPage({ event }: { event: Event }) {
         addressLocality: event.city,
         addressCountry: "CL",
       },
+    },
+    organizer: {
+      "@type": "Organization",
+      name: "UP10",
+      url: siteUrl,
     },
     ...(event.ticketUrl
       ? {

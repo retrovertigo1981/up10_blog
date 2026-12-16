@@ -4,8 +4,8 @@ import { ApiClientError } from "@up10/api-client";
 
 import { PodcastEpisodePage } from "~/components/podcast-episode-page";
 import { ButtonLink } from "~/components/ui/button";
-import { api, siteUrl } from "~/lib/api";
-import { imageMimeType } from "~/lib/seo";
+import { api } from "~/lib/api";
+import { pageMeta } from "~/lib/seo";
 
 /** Ruta de relleno para que el build prerenderice aunque no haya episodios aún. */
 const EMPTY_SLUG = "sin-episodios";
@@ -40,34 +40,26 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
   const episode = loaderData?.episode;
 
   if (!episode) {
-    return [{ title: "Episodio — UP10" }, { name: "robots", content: "noindex" }];
+    return pageMeta({
+      title: "Episodio no encontrado",
+      description: "El episodio que buscas no existe o no está disponible.",
+      noindex: true,
+    });
   }
 
-  const canonical = episode.seo.canonical || `${siteUrl}/podcast/${episode.slug}`;
-  const ogImage = episode.seo.ogImage ?? episode.thumbnail;
-
-  return [
-    { title: `${episode.seo.title} — UP10` },
-    { name: "description", content: episode.seo.description },
-    { property: "og:type", content: "article" },
-    { property: "og:title", content: episode.seo.title },
-    { property: "og:description", content: episode.seo.description },
-    { property: "og:url", content: canonical },
-    { property: "og:image", content: ogImage.src },
-    { property: "og:image:width", content: String(ogImage.width) },
-    { property: "og:image:height", content: String(ogImage.height) },
-    { property: "og:image:type", content: imageMimeType(ogImage) },
-    { property: "og:image:alt", content: ogImage.alt },
-    { property: "article:published_time", content: episode.publishedAt },
-    { property: "article:modified_time", content: episode.updatedAt },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: episode.seo.title },
-    { name: "twitter:description", content: episode.seo.description },
-    { name: "twitter:image", content: ogImage.src },
-    { name: "twitter:image:alt", content: ogImage.alt },
-    ...(episode.seo.noindex ? [{ name: "robots", content: "noindex" }] : []),
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
+  return pageMeta({
+    title: episode.seo.title,
+    description:
+      episode.seo.description || episode.dek || `Episodio de UP10 Podcast: ${episode.title}.`,
+    path: `/podcast/${episode.slug}`,
+    canonical: episode.seo.canonical || undefined,
+    image: episode.seo.ogImage ?? episode.thumbnail,
+    type: "article",
+    noindex: episode.seo.noindex,
+    publishedTime: episode.publishedAt,
+    modifiedTime: episode.updatedAt,
+    section: "Podcast",
+  });
 };
 
 export default function PodcastEpisodeRoute({ loaderData }: Route.ComponentProps) {

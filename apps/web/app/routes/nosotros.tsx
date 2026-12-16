@@ -11,7 +11,7 @@ import { Breadcrumbs } from "~/components/ui/breadcrumbs";
 import { Image } from "~/components/ui/image";
 import { SectionHeading } from "~/components/ui/section-heading";
 import { api, siteUrl } from "~/lib/api";
-import { defaultOgMetadata } from "~/lib/seo";
+import { pageMeta } from "~/lib/seo";
 
 /**
  * Contenido de respaldo mientras la página `nosotros` no exista en el CMS.
@@ -116,18 +116,14 @@ clientLoader.hydrate = import.meta.env.VITE_LIVE_CONTENT !== "false";
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   const page = loaderData?.page ?? DEFAULT_ABOUT_PAGE;
-  const canonical = `${siteUrl}/nosotros`;
 
-  return [
-    { title: `${page.seo.title} — UP10` },
-    { name: "description", content: page.seo.description },
-    { property: "og:type", content: "website" },
-    { property: "og:title", content: page.seo.title },
-    { property: "og:description", content: page.seo.description },
-    { property: "og:url", content: canonical },
-    ...defaultOgMetadata(),
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
+  return pageMeta({
+    title: page.seo.title,
+    description: page.seo.description,
+    path: "/nosotros",
+    image: page.hero.image,
+    noindex: page.seo.noindex,
+  });
 };
 
 export default function NosotrosRoute({ loaderData }: Route.ComponentProps) {

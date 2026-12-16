@@ -6,7 +6,7 @@ import { EventCard } from "~/components/event-card";
 import { JsonLd } from "~/components/json-ld";
 import { EmptyState } from "~/components/ui/empty-state";
 import { api, siteUrl } from "~/lib/api";
-import { defaultOgMetadata } from "~/lib/seo";
+import { pageMeta } from "~/lib/seo";
 import { cn } from "~/lib/cn";
 
 function getScope(request: Request): "upcoming" | "past" {
@@ -30,21 +30,15 @@ clientLoader.hydrate = import.meta.env.VITE_LIVE_CONTENT !== "false";
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   const past = loaderData?.scope === "past";
-  const title = past ? "Eventos pasados — UP10" : "Eventos — UP10";
+  const title = past ? "Eventos pasados" : "Eventos";
   const description =
     "Próximos conciertos, festivales y fechas de la escena musical chilena y latinoamericana.";
-  const canonical = `${siteUrl}/eventos${past ? "?scope=past" : ""}`;
 
-  return [
-    { title },
-    { name: "description", content: description },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: canonical },
-    ...defaultOgMetadata(),
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
+  return pageMeta({
+    title,
+    description,
+    path: `/eventos${past ? "?scope=past" : ""}`,
+  });
 };
 
 export default function Eventos({ loaderData }: Route.ComponentProps) {

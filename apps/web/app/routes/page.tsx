@@ -9,12 +9,14 @@ import { JsonLd } from "~/components/json-ld";
 import { Breadcrumbs } from "~/components/ui/breadcrumbs";
 import { Image } from "~/components/ui/image";
 import { api, siteUrl } from "~/lib/api";
-import { defaultOgMetadata } from "~/lib/seo";
+import { pageMeta } from "~/lib/seo";
 import { institutionalPage } from "~/lib/institutional";
 
 async function loadPage(request: Request) {
   const slug =
     new URL(request.url).pathname
+      .replace(/\/+$/g, "")
+      .replace(/\.data$/g, "")
       .replace(/^\/+|\/+$/g, "")
       .split("/")
       .pop() ?? "";
@@ -45,26 +47,20 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
   const fallback = institutionalPage(loaderData?.slug ?? "");
 
   if (!page) {
-    return [
-      { title: `${fallback.title} — UP10` },
-      { name: "description", content: fallback.description },
-      { name: "robots", content: "noindex" },
-    ];
+    return pageMeta({
+      title: fallback.title,
+      description: fallback.description,
+      noindex: true,
+    });
   }
 
-  const canonical = `${siteUrl}/${page.slug}`;
-
-  return [
-    { title: `${page.seo.title} — UP10` },
-    { name: "description", content: page.seo.description },
-    { property: "og:type", content: "website" },
-    { property: "og:title", content: page.seo.title },
-    { property: "og:description", content: page.seo.description },
-    { property: "og:url", content: canonical },
-    ...(page.seo.noindex ? [{ name: "robots", content: "noindex" }] : []),
-    ...defaultOgMetadata(),
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
+  return pageMeta({
+    title: page.seo.title,
+    description: page.seo.description,
+    path: `/${page.slug}`,
+    image: page.hero.image,
+    noindex: page.seo.noindex,
+  });
 };
 
 export default function PageRoute({ loaderData }: Route.ComponentProps) {

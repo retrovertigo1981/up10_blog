@@ -1,8 +1,8 @@
 import type { Route } from "./+types/entrevistas";
 
 import { ArchivePage } from "~/components/archive-page";
-import { api, siteUrl } from "~/lib/api";
-import { defaultOgMetadata } from "~/lib/seo";
+import { api } from "~/lib/api";
+import { pageMeta } from "~/lib/seo";
 import { getPageFromRequest } from "~/lib/request";
 
 async function loadInterviews(page: number) {
@@ -22,21 +22,15 @@ clientLoader.hydrate = import.meta.env.VITE_LIVE_CONTENT !== "false";
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   const page = loaderData?.page ?? 1;
-  const title = page > 1 ? `Entrevistas — página ${page} — UP10` : "Entrevistas — UP10";
+  const title = page > 1 ? `Entrevistas musicales — página ${page}` : "Entrevistas musicales";
   const description =
-    "Conversaciones con artistas, productores y protagonistas de la industria musical.";
-  const canonical = `${siteUrl}/entrevistas${page > 1 ? `?page=${page}` : ""}`;
+    "Conversaciones con artistas, productores y protagonistas de la industria musical chilena y latinoamericana.";
 
-  return [
-    { title },
-    { name: "description", content: description },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: canonical },
-    ...defaultOgMetadata(),
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
+  return pageMeta({
+    title,
+    description,
+    path: `/entrevistas${page > 1 ? `?page=${page}` : ""}`,
+  });
 };
 
 export default function Entrevistas({ loaderData }: Route.ComponentProps) {

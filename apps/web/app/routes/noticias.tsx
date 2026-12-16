@@ -1,8 +1,8 @@
 import type { Route } from "./+types/noticias";
 
 import { ArchivePage } from "~/components/archive-page";
-import { api, siteUrl } from "~/lib/api";
-import { defaultOgMetadata } from "~/lib/seo";
+import { api } from "~/lib/api";
+import { pageMeta } from "~/lib/seo";
 import { getPageFromRequest } from "~/lib/request";
 
 async function loadPosts(page: number) {
@@ -22,21 +22,15 @@ clientLoader.hydrate = import.meta.env.VITE_LIVE_CONTENT !== "false";
 
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   const page = loaderData?.page ?? 1;
-  const title = page > 1 ? `Noticias — página ${page} — UP10` : "Noticias — UP10";
+  const title = page > 1 ? `Noticias — página ${page}` : "Noticias";
   const description =
     "Toda la actualidad musical, entrevistas, lanzamientos y conciertos de la escena chilena y latinoamericana.";
-  const canonical = `${siteUrl}/noticias${page > 1 ? `?page=${page}` : ""}`;
 
-  return [
-    { title },
-    { name: "description", content: description },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: canonical },
-    ...defaultOgMetadata(),
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
+  return pageMeta({
+    title,
+    description,
+    path: `/noticias${page > 1 ? `?page=${page}` : ""}`,
+  });
 };
 
 export default function Noticias({ loaderData }: Route.ComponentProps) {

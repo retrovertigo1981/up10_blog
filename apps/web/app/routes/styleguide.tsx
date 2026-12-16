@@ -1,9 +1,13 @@
 import type { Route } from "./+types/styleguide";
 
-export const meta: Route.MetaFunction = () => [
-  { title: "Style guide — UP10" },
-  { name: "robots", content: "noindex" },
-];
+import { pageMeta } from "~/lib/seo";
+
+export const meta: Route.MetaFunction = () =>
+  pageMeta({
+    title: "Style guide",
+    description: "Referencia interna de tokens y componentes de UP10.",
+    noindex: true,
+  });
 
 const colors = [
   { name: "cream", value: "#FAE3B9", className: "bg-cream", text: "text-ink" },

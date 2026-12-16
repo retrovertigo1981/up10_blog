@@ -3,7 +3,8 @@ import type { Route } from "./+types/newsletter";
 import { useEffect, useRef, useState } from "react";
 import { ApiClientError } from "@up10/api-client";
 
-import { api, siteUrl } from "~/lib/api";
+import { api } from "~/lib/api";
+import { pageMeta } from "~/lib/seo";
 
 async function loadIssue(number: string) {
   const parsed = Number(number);
@@ -33,21 +34,22 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
   const issue = loaderData?.issue;
 
   if (!issue) {
-    return [{ title: "Newsletter — UP10" }];
+    return pageMeta({
+      title: "Newsletter no encontrada",
+      description: "La edición de la newsletter que buscas no existe.",
+      noindex: true,
+    });
   }
 
-  const canonical = `${siteUrl}/newsletter/${issue.number}`;
   const description = issue.preheader || issue.subject;
 
-  return [
-    { title: `${issue.subject} — UP10` },
-    { name: "description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:title", content: issue.subject },
-    { property: "og:description", content: description },
-    { property: "og:url", content: canonical },
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
+  return pageMeta({
+    title: issue.subject,
+    description,
+    path: `/newsletter/${issue.number}`,
+    // Las ediciones web duplican notas ya publicadas: no compiten en buscadores.
+    noindex: true,
+  });
 };
 
 export default function Newsletter({ loaderData }: Route.ComponentProps) {

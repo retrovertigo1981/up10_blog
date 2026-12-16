@@ -5,8 +5,9 @@ import { Form } from "react-router";
 import { ArticleCard } from "~/components/article-card";
 import { EmptyState } from "~/components/ui/empty-state";
 import { api } from "~/lib/api";
+import { pageMeta } from "~/lib/seo";
 
-export async function clientLoader({ request }: Route.ClientLoaderArgs) {
+async function loadSearch(request: Request) {
   const query = (new URL(request.url).searchParams.get("q") ?? "").trim();
 
   if (!query) {
@@ -18,15 +19,23 @@ export async function clientLoader({ request }: Route.ClientLoaderArgs) {
   return { query, posts: data };
 }
 
+export async function loader({ request }: Route.LoaderArgs) {
+  return loadSearch(request);
+}
+
+export async function clientLoader({ request }: Route.ClientLoaderArgs) {
+  return loadSearch(request);
+}
+clientLoader.hydrate = import.meta.env.VITE_LIVE_CONTENT !== "false";
+
 export const meta: Route.MetaFunction = ({ loaderData }) => {
   const query = loaderData?.query;
-  const title = query ? `Buscar: ${query} — UP10` : "Buscar — UP10";
 
-  return [
-    { title },
-    { name: "robots", content: "noindex" },
-    { name: "description", content: "Busca noticias, entrevistas y artistas en UP10." },
-  ];
+  return pageMeta({
+    title: query ? `Buscar: ${query}` : "Buscar",
+    description: "Busca noticias, entrevistas y artistas en UP10.",
+    noindex: true,
+  });
 };
 
 export default function Buscar({ loaderData }: Route.ComponentProps) {

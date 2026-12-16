@@ -7,25 +7,17 @@ import { Breadcrumbs } from "~/components/ui/breadcrumbs";
 import { buttonClasses } from "~/components/ui/button";
 import { CONTACT } from "~/lib/contact";
 import { siteUrl } from "~/lib/api";
-import { defaultOgMetadata } from "~/lib/seo";
+import { pageMeta } from "~/lib/seo";
 
 const description =
   "Solicita una propuesta para tu música, una cobertura de evento o una colaboración con UP10. También puedes escribirnos por correo o WhatsApp.";
 
-export const meta = () => {
-  const canonical = `${siteUrl}/contacto`;
-
-  return [
-    { title: "Contacto — UP10" },
-    { name: "description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:title", content: "Contacto — UP10" },
-    { property: "og:description", content: description },
-    { property: "og:url", content: canonical },
-    ...defaultOgMetadata(),
-    { tagName: "link", rel: "canonical", href: canonical },
-  ];
-};
+export const meta = () =>
+  pageMeta({
+    title: "Contacto",
+    description,
+    path: "/contacto",
+  });
 
 const benefits = [
   { value: "136.000", label: "seguidores en Instagram" },
@@ -52,7 +44,9 @@ export default function ContactoRoute() {
             <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Contacto" }]} />
 
             <div className="mt-6">
-              <p className="font-heading text-wine text-sm uppercase tracking-[0.12em]">/ Contacto</p>
+              <p className="font-heading text-wine text-sm uppercase tracking-[0.12em]">
+                / Contacto
+              </p>
 
               <h1 className="font-heading text-wine mt-3 text-[clamp(2.6rem,6vw,5rem)] font-normal uppercase leading-[0.95]">
                 Hablemos de tu próximo proyecto
@@ -75,7 +69,11 @@ export default function ContactoRoute() {
           </div>
         </header>
 
-        <section id="canales" aria-labelledby="canales-title" className="container-up10 pb-8 lg:pb-12">
+        <section
+          id="canales"
+          aria-labelledby="canales-title"
+          className="container-up10 pb-8 lg:pb-12"
+        >
           <div className="mx-auto max-w-4xl">
             <h2
               id="canales-title"
