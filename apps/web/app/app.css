@@ -217,10 +217,15 @@
 
   .article-body {
     @apply font-reading text-ink/85 text-[1.0625rem] leading-[1.75] sm:text-[1.125rem];
+    overflow-wrap: break-word;
   }
 
   .article-body > * + * {
     @apply mt-6;
+  }
+
+  .article-body p:empty {
+    display: none;
   }
 
   .article-body > p:first-child {
@@ -239,6 +244,11 @@
     @apply font-heading text-wine mt-6 text-xl font-normal uppercase;
   }
 
+  .article-body h5,
+  .article-body h6 {
+    @apply font-heading text-wine mt-6 text-lg font-normal uppercase leading-tight;
+  }
+
   .article-body a {
     @apply text-wine underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70;
   }
@@ -251,13 +261,37 @@
     @apply italic;
   }
 
+  .article-body mark {
+    background: color-mix(in srgb, var(--color-cream) 60%, transparent);
+    color: inherit;
+    padding: 0 0.15em;
+  }
+
+  .article-body del {
+    @apply text-ink/50;
+  }
+
   .article-body blockquote {
     @apply border-wine text-ink/75 my-8 border-l-4 pl-5 text-[1.15em] italic;
   }
 
+  .article-body blockquote p {
+    @apply my-0;
+  }
+
+  .article-body blockquote p + p {
+    @apply mt-3;
+  }
+
+  .article-body cite,
+  .article-body blockquote cite,
+  .article-body blockquote footer {
+    @apply font-ui text-ink/50 mt-3 block text-xs uppercase not-italic tracking-[0.08em];
+  }
+
   .article-body ul,
   .article-body ol {
-    @apply ml-6 space-y-2;
+    @apply space-y-2 pl-6;
   }
 
   .article-body ul {
@@ -268,16 +302,132 @@
     @apply list-decimal;
   }
 
+  .article-body ul ul {
+    @apply mt-2 pl-5;
+    list-style-type: circle;
+  }
+
+  .article-body ol ol {
+    @apply mt-2 pl-5;
+    list-style-type: lower-alpha;
+  }
+
+  .article-body ul ol,
+  .article-body ol ul {
+    @apply mt-2 pl-5;
+  }
+
+  .article-body li {
+    @apply pl-1;
+  }
+
+  .article-body li::marker {
+    color: var(--color-wine);
+    font-weight: 600;
+  }
+
+  .article-body li > p {
+    @apply my-2;
+  }
+
+  .article-body li > p:first-child {
+    @apply mt-0;
+  }
+
+  .article-body li > p:last-child {
+    @apply mb-0;
+  }
+
   .article-body img {
-    @apply rounded-card my-8 h-auto w-full;
+    @apply rounded-card h-auto max-w-full;
+  }
+
+  .article-body > img,
+  .article-body p > img {
+    @apply my-8 w-full;
   }
 
   .article-body figure {
     @apply my-8;
   }
 
+  .article-body figure.wp-block-image img,
+  .article-body figure.wp-block-gallery img {
+    @apply my-0 w-full;
+  }
+
+  .article-body figure.wp-block-gallery {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+
+  .article-body .wp-block-gallery figure {
+    @apply my-0;
+  }
+
   .article-body figcaption {
     @apply text-ink/50 mt-2 text-sm;
+  }
+
+  .article-body figure.wp-block-table {
+    @apply border-wine/20 bg-paper rounded-card my-8 overflow-x-auto border;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .article-body table {
+    @apply w-full border-collapse text-left;
+    min-width: 36rem;
+    font-size: 0.95em;
+    line-height: 1.55;
+  }
+
+  .article-body thead th {
+    @apply bg-wine text-cream font-heading px-4 py-3 text-left text-[0.8rem] font-normal uppercase tracking-[0.12em];
+    vertical-align: middle;
+  }
+
+  .article-body tbody th,
+  .article-body tbody td {
+    @apply border-wine/15 border-b px-4 py-3 align-top;
+  }
+
+  .article-body tbody th {
+    @apply text-ink font-semibold;
+  }
+
+  .article-body tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--color-cream) 35%, transparent);
+  }
+
+  .article-body tbody tr:last-child th,
+  .article-body tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .article-body table caption,
+  .article-body figure.wp-block-table figcaption {
+    @apply font-ui text-ink/50 mt-0 block px-4 py-3 text-sm;
+  }
+
+  .article-body figure.wp-block-table figcaption {
+    @apply border-wine/15 border-t;
+  }
+
+  .article-body code {
+    @apply bg-paper border-wine/15 text-wine rounded-button font-ui border px-1.5 py-0.5 text-[0.85em] font-medium;
+    overflow-wrap: anywhere;
+  }
+
+  .article-body pre {
+    @apply bg-paper border-wine/20 rounded-card font-ui my-8 overflow-x-auto border p-4 text-sm leading-relaxed;
+  }
+
+  .article-body pre code {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    white-space: pre;
   }
 
   .article-body iframe {
@@ -286,6 +436,19 @@
 
   .article-body hr {
     @apply border-wine/20 my-10;
+  }
+
+  .article-body .wp-block-button__link {
+    @apply bg-wine text-cream rounded-button font-display hover:bg-wine/90 hover:text-cream inline-flex min-h-11 items-center justify-center px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] no-underline transition-colors;
+    opacity: 1;
+  }
+
+  .article-body details {
+    @apply border-wine/20 bg-paper rounded-card border p-4;
+  }
+
+  .article-body summary {
+    @apply font-ui text-wine cursor-pointer font-semibold;
   }
 }
 
