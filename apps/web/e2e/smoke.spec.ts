@@ -2,6 +2,14 @@ import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
 async function gotoHome(page: Page) {
+  // Evita que la intro cinematográfica bloquee la interacción en cada prueba.
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem("up10:intro:v1", "1");
+    } catch {
+      /* Sin almacenamiento: la prueba sigue con la intro visible. */
+    }
+  });
   await page.goto("/");
   await page.waitForSelector("html[data-hydrated]");
 }
@@ -29,7 +37,10 @@ test("la portada muestra las secciones principales", async ({ page }) => {
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
   }
 
-  await expect(page.getByRole("heading", { name: "SUSCRÍBETE AL PULSO" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Suscríbete al universo up10" })).toBeAttached();
+  await expect(
+    page.getByRole("region", { name: "UP10 Podcast" }).locator('img[src="/logo_up10_podcast.png"]'),
+  ).toBeAttached();
 });
 
 test("la cifra 2018 aparece fija y la noticia de última hora abre el hero", async ({ page }) => {
@@ -109,9 +120,10 @@ test("la página Nosotros muestra quiénes somos y el CTA de contacto", async ({
     "href",
     "mailto:prensa@up10.cl",
   );
-  await expect(
-    page.getByRole("link", { name: /WhatsApp al \+56 9 8817 7778/ }),
-  ).toHaveAttribute("href", "https://wa.me/56988177778");
+  await expect(page.getByRole("link", { name: /WhatsApp al \+56 9 8817 7778/ })).toHaveAttribute(
+    "href",
+    "https://wa.me/56988177778",
+  );
 
   const marcas = page.getByRole("region", { name: "Marcas que confían en nosotros" });
   await expect(marcas.locator('img[alt="Warner Music Group"]')).toBeVisible();
@@ -191,7 +203,7 @@ test("el menú se abre y se cierra con teclado", async ({ page }) => {
 
   const dialog = page.getByRole("dialog", { name: "Menú de navegación" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("link", { name: "UP10 Unplugged" })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Podcast", exact: true })).toBeVisible();
 
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();

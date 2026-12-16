@@ -127,7 +127,6 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
         <div className="order-1 lg:order-2">
           <PodcastBand
-            episode={home.latestPodcastEpisode ?? null}
             page={home.projects.find((project) => project.slug === "podcast") ?? null}
           />
         </div>
