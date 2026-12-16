@@ -6,7 +6,7 @@ import { HeroCarousel } from "~/components/hero-carousel";
 import { InstagramGrid } from "~/components/instagram-grid";
 import { NewsletterSection } from "~/components/newsletter-section";
 import { PartnerMarquee } from "~/components/partner-marquee";
-import { ProjectBand } from "~/components/project-band";
+import { PodcastBand } from "~/components/podcast-band";
 import { ProjectCards } from "~/components/project-cards";
 import { StatsBar } from "~/components/stats-bar";
 import { PlaylistSection } from "~/components/playlist-section";
@@ -126,16 +126,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </div>
 
         <div className="order-1 lg:order-2">
-          {home.unplugged ? (
-            <ProjectBand page={home.unplugged} />
-          ) : (
-            <ComingSoon
-              variant="band"
-              title="Unplugged vuelve pronto"
-              description="Más de 50 sesiones íntimas. Estamos preparando una nueva etapa con grabaciones propias."
-              cta={{ label: "Ver Instagram", href: "https://www.instagram.com/up10.cl/" }}
-            />
-          )}
+          <PodcastBand
+            episode={home.latestPodcastEpisode ?? null}
+            page={home.projects.find((project) => project.slug === "podcast") ?? null}
+          />
         </div>
       </div>
 

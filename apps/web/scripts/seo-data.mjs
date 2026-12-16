@@ -48,21 +48,13 @@ const MOCK_PODCAST = [
   },
 ];
 
-const MOCK_PAGES = ["nosotros", "unplugged", "podcast", "awards"].map((slug) => ({
+const MOCK_PAGES = ["nosotros", "podcast"].map((slug) => ({
   slug,
   title: slug,
   seo: { noindex: false },
 }));
 
-export const INSTITUTIONAL_PATHS = [
-  "nosotros",
-  "unplugged",
-  "podcast",
-  "awards",
-  "contacto",
-  "privacidad",
-  "terminos",
-];
+export const INSTITUTIONAL_PATHS = ["nosotros", "podcast", "contacto", "privacidad", "terminos"];
 
 async function getJson(path) {
   const response = await fetch(`${API_URL}${path}`, {

@@ -13,9 +13,7 @@ const sections = [
 
 const institutional = [
   { label: "Nosotros", href: "/nosotros" },
-  { label: "Unplugged", href: "/unplugged" },
   { label: "Podcast", href: "/podcast" },
-  { label: "Awards", href: "/awards" },
   { label: "Contacto", href: "/contacto" },
 ];
 

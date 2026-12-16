@@ -3,6 +3,8 @@ import { Link } from "react-router";
 
 import { cn } from "~/lib/cn";
 
+const HIDDEN_PROJECTS = new Set(["unplugged", "awards"]);
+
 export function ProjectCards({
   projects,
   latestPodcastEpisode,
@@ -10,7 +12,9 @@ export function ProjectCards({
   projects: Page[];
   latestPodcastEpisode?: PodcastEpisodeSummary | null;
 }) {
-  if (projects.length === 0) return null;
+  const visibleProjects = projects.filter((project) => !HIDDEN_PROJECTS.has(project.slug));
+
+  if (visibleProjects.length === 0) return null;
 
   return (
     <section aria-labelledby="projects-title" className="container-up10 py-16 lg:py-24">
@@ -19,7 +23,7 @@ export function ProjectCards({
       </h2>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {projects.slice(0, 2).map((project, index) => {
+        {visibleProjects.slice(0, 2).map((project, index) => {
           const latestEpisode = project.slug === "podcast" ? (latestPodcastEpisode ?? null) : null;
           const badge = latestEpisode ? "Nuevo episodio" : "Próximamente";
 

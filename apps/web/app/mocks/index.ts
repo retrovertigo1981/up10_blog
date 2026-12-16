@@ -530,14 +530,6 @@ const podcast: Page = {
   },
 };
 
-const awards: Page = {
-  slug: "awards",
-  title: "UP10 Awards",
-  hero: { title: "UP10 Awards", subtitle: "10 categorías, 10 nominados." },
-  html: html("Próximamente"),
-  seo: seo("UP10 Awards"),
-};
-
 const nosotros: Page = {
   slug: "nosotros",
   title: "Nosotros",
@@ -653,9 +645,9 @@ export const mockHome: HomePayload = {
   stats,
   partners,
   unplugged,
-  projects: [podcast, awards],
+  projects: [podcast],
   latestPodcastEpisode: mockPodcastSummaries[0] ?? null,
 };
 
 export const mockCategories = categories;
-export const mockPages = { nosotros, unplugged, podcast, awards };
+export const mockPages = { nosotros, podcast };

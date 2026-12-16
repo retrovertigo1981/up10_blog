@@ -26,9 +26,7 @@ const secondaryNav = [
   { label: "Lanzamientos", href: "/categoria/lanzamientos" },
   { label: "Industria musical", href: "/categoria/industria-musical" },
   { label: "Cultura y entretenimiento", href: "/categoria/cultura-entretenimiento" },
-  { label: "UP10 Unplugged", href: "/unplugged" },
   { label: "Podcast", href: "/podcast" },
-  { label: "Awards", href: "/awards" },
   { label: "Nosotros", href: "/nosotros" },
   { label: "Contacto", href: "/contacto" },
 ] as const;
