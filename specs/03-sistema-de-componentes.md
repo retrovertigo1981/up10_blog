@@ -210,6 +210,7 @@ Variante `chart` usada por `/top10`:
 - 4 columnas desktop: marca · secciones · UP10 · redes.
 - Móvil: acordeón o columnas apiladas; se prefiere apilado simple.
 - Incluye contacto, WhatsApp, legales y copyright dinámico.
+- Incluye la firma `Desarrollado por Hexagono 8.` enlazada a la página de la agencia (`https://hexagono8.vercel.app/`) en pestaña nueva con `rel="noopener noreferrer"`. Mantiene la marca común: JetBrains Mono 800, mayúsculas, tracking amplio y punto final `#F05500`. El nombre usa `wine` sobre `cream` y el prefijo `ink/60`, integrándose con los colores de UP10.
 
 ---
 

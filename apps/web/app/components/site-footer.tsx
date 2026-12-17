@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import { CONTACT } from "~/lib/contact";
 
+import { AgencySignature } from "./agency-signature";
 import { SocialLinks } from "./social-links";
 
 const sections = [
@@ -84,11 +85,12 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div className="border-wine-soft container-up10 flex flex-col gap-2 border-t py-6 text-[13px] md:flex-row md:items-center md:justify-between">
-        <p className="text-ink/60">
+      <div className="border-wine-soft container-up10 flex flex-col items-center gap-3 border-t py-6 text-[13px] md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <p className="text-ink/60 text-center md:text-left">
           © {new Date().getFullYear()} UP10. Todos los derechos reservados.
         </p>
-        <div className="flex gap-5">
+        <AgencySignature />
+        <div className="flex justify-center gap-5 md:justify-end">
           <Link to="/privacidad" className="font-ui text-ink/60 hover:text-wine font-medium">
             Privacidad
           </Link>

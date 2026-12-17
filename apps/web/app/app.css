@@ -17,6 +17,7 @@
   --font-ui: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Gelasio", Georgia, "Times New Roman", serif;
   --font-reading: "Gelasio", Georgia, "Times New Roman", serif;
+  --font-jetbrains: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radios (brief: 10 px de referencia) */
   --radius-button: 10px;
